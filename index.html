@@ -1579,18 +1579,14 @@
         document.body.appendChild(banner);
 
         try {
-          var resp = await fetch(COCKPIT_API_URL, {
+         var resp = await fetch("https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec", {
             method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               aktion: "fastbill_uebergeben",
               projekt: projektName.trim(),
-              rechnungsNr: rechnungsNr,
-              authUser: SK_AUTH_USER,
-              authPin: SK_AUTH_PIN
+              rechnungsNr: rechnungsNr
             })
-          });
-          var text = await resp.text();
+          });          var text = await resp.text();
           var res;
           try {
             res = JSON.parse(text);

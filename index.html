@@ -1206,7 +1206,7 @@
           '<td>' + r['Netto (€)'] + '</td><td><b>' + r['Brutto (€)'] + '</b></td><td><span class="badge ' + badgeCls + '">' + st + '</span></td><td>' + aktionen + '</td></tr>';
       });
       document.getElementById('tbl-rechnungen').innerHTML = hRech;
-      async function sendeAnFastBill(projektName, rechnungsNr, btn) {
+     async function sendeAnFastBill(projektName, rechnungsNr, btn) {
   if (!confirm("Rechnung " + rechnungsNr + " (" + projektName.trim() + ") als Entwurf inkl. PDF an FastBill übergeben?")) return;
   var altText = btn.innerHTML;
   btn.disabled = true;

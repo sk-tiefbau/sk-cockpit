@@ -1139,10 +1139,13 @@
       document.getElementById('tbl-container').innerHTML = (d.containerListe && d.containerListe.length > 0) ? hBox : '<tr><td style="padding:16px;color:#64748b;">Keine Container-Vorgänge.</td></tr>';
 
       if (d.einsatzSheetUrl) document.getElementById('lnk-einsatz-sheet').href = d.einsatzSheetUrl;
-      var auswahlHtml = '';
+  var auswahlHtml = '';
       (d.einsatzAuswahl || []).forEach(function(p) {
         var pClean = (p.projekt || '').replace(/'/g, "");
         var bClean = (p.beschreibung || '').replace(/'/g, "");
+        var beauftragtBtn = (p.bereich === '02_Angebote')
+          ? '<button type="button" class="btn btn-green" style="padding:4px 8px; min-height:30px; font-size:11.5px; white-space:nowrap;" onclick="angebotJetztBeauftragen(\'' + pClean + '\')">✅ Beauftragt</button>'
+          : '';
         auswahlHtml += '<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; background:#f8fafc; border:1px solid #cbd5e1; padding:10px 12px; border-radius:8px;">' +
           '<label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; flex:1;">' +
           '<input type="checkbox" class="chk-projekt-14t" value="' + p.projekt + '" ' + (p.aktiv ? 'checked' : '') + ' style="width:20px; height:20px; margin-top:2px; accent-color:#16a34a;">' +
@@ -1150,8 +1153,10 @@
           '<div style="font-size:11.5px; color:#64748b;">' + p.bereich + ' · Stand: ' + p.stand + '</div>' +
           (p.beschreibung ? '<div style="font-size:12px; color:#1e293b; margin-top:3px;">📝 ' + p.beschreibung + '</div>' : '') +
           '</div></label>' +
+          '<div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">' +
+          beauftragtBtn +
           '<button type="button" class="btn btn-gray" style="padding:4px 8px; min-height:30px; font-size:12px;" onclick="projektInfoBearbeiten(\'' + pClean + '\', \'' + bClean + '\')">✏️</button>' +
-          '</div>';
+          '</div></div>';
       });
       document.getElementById('projekt-auswahl-liste').innerHTML = auswahlHtml;
 
@@ -1430,10 +1435,13 @@
       });
     }
 
-    function projektInfoBearbeiten(projektName, aktuelleInfo) {
-      var neu = prompt("Kurze Projektbeschreibung für '" + projektName + "':", aktuelleInfo || "");
-      if (neu === null) return;
-      callBackend('speichereProjektKurzbeschreibungImCockpit', [projektName, neu], function(res) { meldung(res); laden(true); });
+   function angebotJetztBeauftragen(projektName) {
+      if (!confirm("Angebot '" + projektName + "' als BEAUFTRAGT übernehmen und kompletten Ordner von 02_Angebote nach 01_Ausfuehrung verschieben?")) return;
+      meldung("🚚 Verschiebe '" + projektName + "' nach 01_Ausfuehrung...");
+      callBackend('angebotBeauftragtVerschiebenImCockpit', [projektName], function(res) {
+        meldung(res);
+        laden(true);
+      });
     }
 
     function pdfAusSheetNeuErstellen(rowIndex, reNr, projektNr, projektName) {

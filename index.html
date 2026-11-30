@@ -1206,61 +1206,7 @@
           '<td>' + r['Netto (€)'] + '</td><td><b>' + r['Brutto (€)'] + '</b></td><td><span class="badge ' + badgeCls + '">' + st + '</span></td><td>' + aktionen + '</td></tr>';
       });
       document.getElementById('tbl-rechnungen').innerHTML = hRech;
-     async function sendeAnFastBill(projektName, rechnungsNr, btn) {
-        if (!confirm("Rechnung " + rechnungsNr + " (" + projektName.trim() + ") als Entwurf inkl. PDF an FastBill übergeben?")) return;
-
-        var altText = btn.innerHTML;
-        btn.disabled = true;
-        btn.style.background = "#e65100";
-        btn.innerHTML = "⏳ Läuft...";
-
-        var altBanner = document.getElementById("fb-ladebalken");
-        if (altBanner) altBanner.remove();
-        var banner = document.createElement("div");
-        banner.id = "fb-ladebalken";
-        banner.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#1b365d;color:#fff;padding:15px 20px;font-family:sans-serif;font-size:15px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.35);text-align:center;";
-        banner.innerHTML = "⏳ Übergabe an FastBill läuft (" + rechnungsNr + " · " + projektName.trim() + ") – Kunde, Positionen & PDF werden übertragen...";
-        document.body.appendChild(banner);
-
-        try {
-          var resp = await fetch(COCKPIT_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              aktion: "fastbill_uebergeben",
-              projekt: projektName.trim(),
-              rechnungsNr: rechnungsNr,
-              authUser: SK_AUTH_USER,
-              authPin: SK_AUTH_PIN
-            })
-          });
-          var text = await resp.text();
-          var res;
-          try {
-            res = JSON.parse(text);
-          } catch (parseErr) {
-            throw new Error("Server-Antwort kein JSON: " + text.substring(0, 120));
-          }
-
-          if (res.ok) {
-            btn.style.background = "#16a34a";
-            btn.innerHTML = "✅ FB OK";
-            banner.style.background = "#16a34a";
-            banner.innerHTML = "✅ Fertig! Rechnung " + (res.rechnungsNr || rechnungsNr) + " wurde als Entwurf inkl. PDF an FastBill übergeben" + (res.fastbillInvoiceId ? " (FB-ID: " + res.fastbillInvoiceId + ")" : "") + ".";
-            setTimeout(function() { if (banner) banner.remove(); }, 8000);
-          } else {
-            throw new Error(res.fehler || res.error || "Unbekannter Fehler bei FastBill-Übergabe");
-          }
-        } catch (e) {
-          btn.disabled = false;
-          btn.style.background = "#1b365d";
-          btn.innerHTML = altText;
-          banner.style.background = "#dc2626";
-          banner.innerHTML = "❌ FastBill-Fehler: " + e.message;
-          setTimeout(function() { if (banner) banner.remove(); }, 12000);
-        }
-      }
-
+     
       var h1 = '<tr><th>ID</th><th>Modul</th><th>Projekt</th><th>Status</th><th>Protokoll</th><th>PDF</th><th>Aktion</th></tr>';
       d.auftraege.forEach(function(r) {
         var pdfLink = r['Link Ergebnis-PDF / Sheet'] ? '<a class="btn btn-gray" href="' + r['Link Ergebnis-PDF / Sheet'] + '" target="_blank">📄 PDF</a>' : '–';
@@ -1616,6 +1562,61 @@
     if (SK_AUTH_PIN) {
       submitSkLogin(true);
     }
+    async function sendeAnFastBill(projektName, rechnungsNr, btn) {
+        if (!confirm("Rechnung " + rechnungsNr + " (" + projektName.trim() + ") als Entwurf inkl. PDF an FastBill übergeben?")) return;
+
+        var altText = btn.innerHTML;
+        btn.disabled = true;
+        btn.style.background = "#e65100";
+        btn.innerHTML = "⏳ Läuft...";
+
+        var altBanner = document.getElementById("fb-ladebalken");
+        if (altBanner) altBanner.remove();
+        var banner = document.createElement("div");
+        banner.id = "fb-ladebalken";
+        banner.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#1b365d;color:#fff;padding:15px 20px;font-family:sans-serif;font-size:15px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.35);text-align:center;";
+        banner.innerHTML = "⏳ Übergabe an FastBill läuft (" + rechnungsNr + " · " + projektName.trim() + ") – Kunde, Positionen & PDF werden übertragen...";
+        document.body.appendChild(banner);
+
+        try {
+          var resp = await fetch(COCKPIT_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              aktion: "fastbill_uebergeben",
+              projekt: projektName.trim(),
+              rechnungsNr: rechnungsNr,
+              authUser: SK_AUTH_USER,
+              authPin: SK_AUTH_PIN
+            })
+          });
+          var text = await resp.text();
+          var res;
+          try {
+            res = JSON.parse(text);
+          } catch (parseErr) {
+            throw new Error("Server-Antwort kein JSON: " + text.substring(0, 120));
+          }
+
+          if (res.ok) {
+            btn.style.background = "#16a34a";
+            btn.innerHTML = "✅ FB OK";
+            banner.style.background = "#16a34a";
+            banner.innerHTML = "✅ Fertig! Rechnung " + (res.rechnungsNr || rechnungsNr) + " wurde als Entwurf inkl. PDF an FastBill übergeben" + (res.fastbillInvoiceId ? " (FB-ID: " + res.fastbillInvoiceId + ")" : "") + ".";
+            setTimeout(function() { if (banner) banner.remove(); }, 8000);
+          } else {
+            throw new Error(res.fehler || res.error || "Unbekannter Fehler bei FastBill-Übergabe");
+          }
+        } catch (e) {
+          btn.disabled = false;
+          btn.style.background = "#1b365d";
+          btn.innerHTML = altText;
+          banner.style.background = "#dc2626";
+          banner.innerHTML = "❌ FastBill-Fehler: " + e.message;
+          setTimeout(function() { if (banner) banner.remove(); }, 12000);
+        }
+      }
+
   </script>
 </body>
 </html>

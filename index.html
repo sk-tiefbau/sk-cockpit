@@ -1583,7 +1583,7 @@
             method: "POST",
             body: JSON.stringify({
               aktion: "fastbill_uebergeben",
-              projekt: projektName.trim(),
+              projekt: projektName.replace(/\s+_/g, "_").trim(),
               rechnungsNr: rechnungsNr
             })
           });          var text = await resp.text();

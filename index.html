@@ -329,13 +329,12 @@
           <h2>📋 2. Tages-Arbeitsaufträge, Wetter-AV &amp; LKW-Logistik</h2>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-gray" onclick="kalleRegelBeibringen()">🧠 Kalle Regel beibringen</button>
-            <button class="btn" onclick="oeffneAuftragModal(0, '', '', 'Kolonne 1 (Philipp/Frank)', '', '', 'Transporter: ')">➕ Kolonnen-Auftrag</button>
-            <button class="btn btn-amber" onclick="openPlanModal('Philipp Sturm')">➕ Philipp</button>
-          <button class="btn btn-amber" onclick="openPlanModal('Frank Geißler')">➕ Frank</button>
-          <button class="btn btn-amber" onclick="openPlanModal('Jürgen Gerhardt')">➕ Jürgen</button>
-          <button class="btn btn-amber" onclick="openPlanModal('Thomas Schreiber')">➕ Thomas</button>
-          <button class="btn btn-amber" onclick="openPlanModal('Tilo Keller')">➕ Tilo</button>
-            <button class="btn btn-amber" onclick="openPlanModal('Philipp Sturm')">➕ Einzel-Einteilung</button>
+            <button class="btn" onclick="oeffneAuftragModal('', '', 'Philipp Sturm', '', '', 'Transporter: ')">➕ Philipp</button>
+          <button class="btn" onclick="oeffneAuftragModal('', '', 'Frank Geißler', '', '', 'Transporter: ')">➕ Frank</button>
+          <button class="btn" onclick="oeffneAuftragModal('', '', 'Jürgen Gerhardt', '', '', 'Transporter: ')">➕ Jürgen</button>
+          <button class="btn" onclick="oeffneAuftragModal('', '', 'Thomas Schreiber', '', '', 'Transporter: ')">➕ Thomas</button>
+          <button class="btn" onclick="oeffneAuftragModal('', '', 'Tilo Keller', '', '', 'Transporter: ')">➕ Tilo</button>
+          <button class="btn btn-gray" onclick="oeffneAuftragModal('', '', 'Kolonne 1 (Philipp & Frank)', '', '', 'Transporter: ')">➕ Kolonne</button>
             <button class="btn btn-green" onclick="auftraegeAnChatPosten()">✅ Geprüft &amp; für 06:30 Uhr freigeben</button>
           </div>
         </div>

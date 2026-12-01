@@ -330,6 +330,12 @@
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-gray" onclick="kalleRegelBeibringen()">🧠 Kalle Regel beibringen</button>
             <button class="btn" onclick="oeffneAuftragModal(0, '', '', 'Kolonne 1 (Philipp/Frank)', '', '', 'Transporter: ')">➕ Kolonnen-Auftrag</button>
+            <button class="btn btn-amber" onclick="openPlanModal('Philipp Sturm')">➕ Philipp</button>
+          <button class="btn btn-amber" onclick="openPlanModal('Frank Geißler')">➕ Frank</button>
+          <button class="btn btn-amber" onclick="openPlanModal('Jürgen Gerhardt')">➕ Jürgen</button>
+          <button class="btn btn-amber" onclick="openPlanModal('Thomas Schreiber')">➕ Thomas</button>
+          <button class="btn btn-amber" onclick="openPlanModal('Tilo Keller')">➕ Tilo</button>
+            <button class="btn btn-amber" onclick="openPlanModal('Philipp Sturm')">➕ Einzel-Einteilung</button>
             <button class="btn btn-green" onclick="auftraegeAnChatPosten()">✅ Geprüft &amp; für 06:30 Uhr freigeben</button>
           </div>
         </div>
@@ -362,11 +368,16 @@
         <div style="margin-bottom:10px;">
           <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Kolonne / Einheit</label>
           <select id="mod-kolonne" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff;">
-            <option value="Kolonne 1 (Philipp/Frank)">Kolonne 1 (Philipp/Frank) → Kalender Team 1</option>
-            <option value="Kolonne 2 (Jürgen/Thomas)">Kolonne 2 (Jürgen/Thomas) → Kalender Team 2</option>
-            <option value="Transport: 3-Achs Volvo (Tilo Keller)">Transport: 3-Achs Volvo (Tilo Keller)</option>
-            <option value="Transport: 14t MAN">Transport: 14t MAN</option>
-            <option value="Transport: Multicar">Transport: Multicar</option>
+           <option value="Philipp Sturm">👤 Philipp (Einzeln)</option>
+       <option value="Frank Geißler">👤 Frank (Einzeln)</option>
+       <option value="Jürgen Gerhardt">👤 Jürgen (Einzeln)</option>
+       <option value="Thomas Schreiber">👤 Thomas (Einzeln)</option>
+       <option value="Tilo Keller">👤 Tilo (Baustelle / Transport)</option>
+       <option value="Kolonne 1 (Philipp & Frank)">👷 Kolonne 1 (Philipp &amp; Frank)</option>
+       <option value="Kolonne 2 (Jürgen & Thomas)">👷 Kolonne 2 (Jürgen &amp; Thomas)</option>
+       <option value="Transport: 3-Achs Volvo (Tilo)">🚛 3-Achs Volvo (Tilo)</option>
+       <option value="Transport: 14t MAN">🚛 14t MAN</option>
+       <option value="Transport: Multicar">🚛 Multicar</option>
           </select>
         </div>
         <div style="margin-bottom:10px;">

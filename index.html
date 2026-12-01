@@ -157,6 +157,7 @@
       <button class="btn btn-indigo" onclick="ablageJetztSortieren()">🗂️ <span>Meine Ablage sortieren</span></button>
       <a class="btn btn-amber" href="https://sk-tiefbau.github.io/kalle-box/" target="_blank">📦 <span>Kalle Box App</span></a>
       <a class="btn btn-green" href="https://script.google.com/macros/s/AKfycbwYhPaTibES9CtiejBetpfZmrW96TraiK4ECUox8VuFryT7KG2i_IF3MoXbWoFbwvejCw/exec" target="_blank">🧮 <span>Kalle Kalk</span></a>
+      <a class="btn" style="background:#2563eb;" href="https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec" target="_blank">💶 <span>Kalle Kasse</span></a>
       <button class="btn" onclick="laden(true)">🔄 <span>Aktualisieren</span></button>
     </div>
   </header>
@@ -402,79 +403,13 @@
 
     <!-- TAB: RECHNUNGSAUSGANGSBUCH & KALLE KASSE RECHNUNGSLAUF -->
     <div id="tab-rechnungen" class="hidden">
-      <div class="card" style="border-top: 4px solid #2563eb;">
-        <div class="card-head">
-          <h2>🧾 Aufmaß- &amp; Rechnungslauf starten (Kalle Kasse · inkl. Soll-Ist &amp; § 13b UStG)</h2>
-          <button class="btn" onclick="kalleKasseVorschauLaden()">🔍 Leistungsstand, Fotos &amp; Soll-Ist prüfen</button>
+    <div class="card" style="border-top: 4px solid #2563eb; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0; font-size:16px;">💶 VOB-Abrechnung, Aufmaß &amp; FastBill-Übergabe</h2>
+          <span style="font-size:12.5px; color:#64748b;">Wochentags-Verteilung, Pauschal-% und Rechnungserstellung direkt in Kalle Kasse öffnen</span>
         </div>
-        <div class="kasse-grid">
-          <div>
-            <label>Projekt auswählen (01_Ausfuehrung)</label>
-            <select id="kasse-projekt"></select>
-          </div>
-          <div>
-            <label>Rechnungsart</label>
-            <select id="kasse-rechnungsart">
-              <option value="">Automatisch (nächster Abschlag)</option>
-              <option value="1. Abschlagsrechnung">1. Abschlagsrechnung</option>
-              <option value="2. Abschlagsrechnung">2. Abschlagsrechnung</option>
-              <option value="3. Abschlagsrechnung">3. Abschlagsrechnung</option>
-              <option value="Schlussrechnung">Schlussrechnung (→ verschiebt nach 99_Abgerechnet)</option>
-              <option value="Rechnung">Einzelrechnung</option>
-            </select>
-          </div>
-          <div>
-            <label>Steuerregelung (MwSt.)</label>
-            <select id="kasse-steuerart">
-              <option value="19">Regelbesteuerung (19 % MwSt.)</option>
-              <option value="13b">§ 13b UStG (0 % – ohne Mehrwertsteuer)</option>
-            </select>
-          </div>
-          <div>
-            <label>Soll-Std. (optional)</label>
-            <input type="text" id="kasse-soll-std" placeholder="z. B. 120">
-          </div>
-          <div>
-            <label>Soll-Mat. € (optional)</label>
-            <input type="text" id="kasse-soll-mat" placeholder="z. B. 4500">
-          </div>
-        </div>
-        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-amber" onclick="kalleKasseLaufStarten(true)">📊 Nur Soll-Ist-Vergleich erstellen</button>
-          <button class="btn btn-green" onclick="kalleKasseLaufStarten(false)">🚀 Aufmaß &amp; Rechnungslauf starten</button>
-        </div>
-        <div id="kasse-ergebnis-box" class="hidden" style="margin-top:12px; background:#f0fdf4; border:1px solid #bbf7d0; padding:12px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div id="kasse-ergebnis-text" style="font-size:13.5px; font-weight:bold;"></div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <a id="kasse-lnk-sheet" class="btn btn-gray" href="#" target="_blank">📊 Master-Sheet</a>
-            <a id="kasse-lnk-pdf" class="btn hidden" href="#" target="_blank">📄 Fertige Rechnung (PDF)</a>
-          </div>
-        </div>
-        <div id="kasse-vorschau-box" class="hidden" style="margin-top:14px; border-top:1px solid #e2e8f0; padding-top:14px;">
-          <div class="dash-grid">
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px;">
-              <h3 style="margin:0 0 8px 0; font-size:14.5px;">📊 Soll-Ist-Vergleich</h3>
-              <div id="kasse-sollist-html" style="font-size:13px; line-height:1.6;"></div>
-            </div>
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px;">
-              <h3 style="margin:0 0 8px 0; font-size:14.5px;">💶 Bisherige Rechnungen &amp; Abschläge</h3>
-              <div id="kasse-abschlaege-html" style="font-size:13px; line-height:1.6;"></div>
-            </div>
-          </div>
-          <div class="dash-grid">
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px;">
-              <h3 style="margin:0 0 8px 0; font-size:14.5px;">📋 Leistungsstand</h3>
-              <div id="kasse-berichte-html" style="font-size:12.5px; max-height:220px; overflow-y:auto;"></div>
-            </div>
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px;">
-              <h3 style="margin:0 0 8px 0; font-size:14.5px;">📸 Baustellenfotos</h3>
-              <div id="kasse-fotos-html" style="font-size:12.5px; display:flex; flex-wrap:wrap; gap:6px;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
+        <a class="btn" style="background:#2563eb; font-size:14px; padding:10px 18px;" href="https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec" target="_blank">🚀 Kalle Kasse öffnen</a>
+      </div>      <div class="card">
         <div class="card-head">
           <h2>💶 Rechnungsausgangsbuch (2026)</h2>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">

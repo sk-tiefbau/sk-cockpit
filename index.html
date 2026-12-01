@@ -366,18 +366,17 @@
         </div>
         <div style="margin-bottom:10px;">
           <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Kolonne / Einheit</label>
-          <select id="mod-kolonne" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff;">
-           <option value="Philipp Sturm">👤 Philipp (Einzeln)</option>
-       <option value="Frank Geißler">👤 Frank (Einzeln)</option>
-       <option value="Jürgen Gerhardt">👤 Jürgen (Einzeln)</option>
-       <option value="Thomas Schreiber">👤 Thomas (Einzeln)</option>
-       <option value="Tilo Keller">👤 Tilo (Baustelle / Transport)</option>
-       <option value="Kolonne 1 (Philipp & Frank)">👷 Kolonne 1 (Philipp &amp; Frank)</option>
-       <option value="Kolonne 2 (Jürgen & Thomas)">👷 Kolonne 2 (Jürgen &amp; Thomas)</option>
-       <option value="Transport: 3-Achs Volvo (Tilo)">🚛 3-Achs Volvo (Tilo)</option>
-       <option value="Transport: 14t MAN">🚛 14t MAN</option>
-       <option value="Transport: Multicar">🚛 Multicar</option>
-          </select>
+         <input type="hidden" id="mod-kolonne" value="">
+        <div id="mod-kolonne-chips" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+          <button type="button" class="btn btn-gray" data-val="Philipp Sturm" onclick="toggleEinheitChip(this)">👤 Philipp</button>
+          <button type="button" class="btn btn-gray" data-val="Frank Geißler" onclick="toggleEinheitChip(this)">👤 Frank</button>
+          <button type="button" class="btn btn-gray" data-val="Jürgen Gerhardt" onclick="toggleEinheitChip(this)">👤 Jürgen</button>
+          <button type="button" class="btn btn-gray" data-val="Thomas Schreiber" onclick="toggleEinheitChip(this)">👤 Thomas</button>
+          <button type="button" class="btn btn-gray" data-val="Tilo Keller" onclick="toggleEinheitChip(this)">👤 Tilo</button>
+          <button type="button" class="btn btn-gray" data-val="3-Achs Volvo" onclick="toggleEinheitChip(this)">🚛 3-Achs Volvo</button>
+          <button type="button" class="btn btn-gray" data-val="14t MAN" onclick="toggleEinheitChip(this)">🚛 14t MAN</button>
+          <button type="button" class="btn btn-gray" data-val="Multicar" onclick="toggleEinheitChip(this)">🚛 Multicar</button>
+        </div>
         </div>
         <div style="margin-bottom:10px;">
           <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Baustelle / Projekt</label>
@@ -1331,21 +1330,61 @@
       return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear();
     }
 
+   function toggleEinheitChip(btn) {
+      var aktiv = btn.classList.contains('btn-blue');
+      btn.classList.toggle('btn-blue', !aktiv);
+      btn.classList.toggle('btn-gray', aktiv);
+      aktualisiereEinheitAusChips();
+    }
+
+    function aktualisiereEinheitAusChips() {
+      var gewaehlt = [];
+      document.querySelectorAll('#mod-kolonne-chips button.btn-blue').forEach(function(b) {
+        gewaehlt.push(b.getAttribute('data-val'));
+      });
+      document.getElementById('mod-kolonne').value = gewaehlt.join(', ');
+    }
+
+    function setzeChipsAusText(kolText) {
+      var low = String(kolText || '').toLowerCase();
+      document.querySelectorAll('#mod-kolonne-chips button').forEach(function(b) {
+        var val = b.getAttribute('data-val').toLowerCase();
+        var vorname = val.split(' ')[0];
+        var match = (low.indexOf(val) !== -1) ||
+                    (vorname.length >= 4 && low.indexOf(vorname) !== -1) ||
+                    (low.indexOf('kolonne 1') !== -1 && (vorname === 'philipp' || vorname === 'frank')) ||
+                    (low.indexOf('kolonne 2') !== -1 && (vorname === 'jürgen' || vorname === 'thomas'));
+        b.classList.toggle('btn-blue', match);
+        b.classList.toggle('btn-gray', !match);
+      });
+      aktualisiereEinheitAusChips();
+    }
+
     function oeffneAuftragModal(row, dat, tag, kol, bau, auf, wkz) {
-      var mo = berechneNaechstenMontag_();
+      var startTag = new Date();
+      startTag.setDate(startTag.getDate() + 1); // Standard: Morgen!
+      if (startTag.getDay() === 6) startTag.setDate(startTag.getDate() + 2);
+      if (startTag.getDay() === 0) startTag.setDate(startTag.getDate() + 1);
+
       var tageNamen = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
       var btnsHtml = '';
-      for (var i = 0; i < 5; i++) {
-        var tDate = new Date(mo.getFullYear(), mo.getMonth(), mo.getDate() + i);
-        var dStr = formatDatumDe_(tDate);
-        var tKurz = tageNamen[tDate.getDay()];
-        btnsHtml += '<button type="button" class="btn btn-gray" style="padding:5px 9px; min-height:32px; font-size:12px;" onclick="setzeModalTag(\'' + dStr + '\', \'' + tKurz + '\')">' + tKurz + ' ' + dStr.slice(0, 5) + '</button>';
+      var dLauf = new Date(startTag.getFullYear(), startTag.getMonth(), startTag.getDate());
+      var anzahl = 0;
+      while (anzahl < 5) {
+        if (dLauf.getDay() !== 0 && dLauf.getDay() !== 6) {
+          var dStr = formatDatumDe_(dLauf);
+          var tKurz = tageNamen[dLauf.getDay()];
+          btnsHtml += '<button type="button" class="btn btn-gray" style="padding:5px 9px; min-height:32px; font-size:12px;" onclick="document.getElementById(\'mod-datum\').value=\'' + dStr + '\'; document.getElementById(\'mod-tag\').value=\'' + tKurz + '\';">' + tKurz + ' ' + dStr.substring(0, 5) + '</button>';
+          anzahl++;
+        }
+        dLauf.setDate(dLauf.getDate() + 1);
       }
+
       document.getElementById('mod-tage-btns').innerHTML = btnsHtml;
       document.getElementById('mod-row').value = row || 0;
-      document.getElementById('mod-datum').value = dat || formatDatumDe_(mo);
-      document.getElementById('mod-tag').value = tag || 'Mo';
-      document.getElementById('mod-kolonne').value = kol || 'Kolonne 1 (Philipp/Frank)';
+      document.getElementById('mod-datum').value = dat || formatDatumDe_(startTag);
+      document.getElementById('mod-tag').value = (tag && tageNamen.indexOf(tag) !== -1) ? tag : tageNamen[startTag.getDay()];
+      setzeChipsAusText(kol || 'Philipp Sturm');
       document.getElementById('mod-baustelle').value = bau || '';
       document.getElementById('mod-auftrag').value = auf || '';
       document.getElementById('mod-werkzeug').value = wkz || 'Transporter: ';

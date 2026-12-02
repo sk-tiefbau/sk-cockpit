@@ -164,29 +164,28 @@
     <div class="tab" onclick="zeigeTab('personal', this)">⏱️ Stunden &amp; VMA</div>
     <div class="tab" onclick="zeigeTab('urlaub', this)">🏖️ Urlaub &amp; Krank</div>
     <div class="tab" onclick="zeigeTab('stempel', this)">📍 GPS &amp; Kontrolle</div>
-    <div class="tab" onclick="zeigeTab('tickets', this)">🎫 Kalle Tic</div>
-  </div>
+   </div>
 
   <div class="container">
     <!-- TAB 0: DASHBOARD (GELD & ARBEIT) + 6-MONATS-RADAR + NEUES ANGEBOT -->
     <div id="tab-dashboard">
       <div class="kpi-grid">
-        <div class="kpi green" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[3].click()">
+        <div class="kpi green" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[4].click()">
           <div class="lbl">💶 Geld Eingang (Offen)</div>
           <div class="val" id="kpi-reoffen">–</div>
           <div class="sub" id="kpi-reueber">Überfällig: 0,00 €</div>
         </div>
-        <div class="kpi red" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[3].click()">
+        <div class="kpi red" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[4].click()">
           <div class="lbl">💸 Geld Ausgang (Offen)</div>
           <div class="val" id="kpi-eingang">0,00 €</div>
           <div class="sub" id="kpi-eingang-sub">0 Lieferantenrechnungen</div>
         </div>
-        <div class="kpi" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[1].click()">
+        <div class="kpi" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[2].click()">
           <div class="lbl">🏗️ Arbeit: Aktive Baustellen</div>
           <div class="val" id="kpi-baustellen">–</div>
           <div class="sub" id="kpi-angebote-sub">Offene Angebote: –</div>
         </div>
-        <div class="kpi orange" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[2].click()">
+        <div class="kpi orange" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[3].click()">
           <div class="lbl">📦 Container draußen</div>
           <div class="val" id="kpi-box">–</div>
           <div class="sub" id="kpi-box-sub">Standzeit &gt; 5 Tage: 0</div>
@@ -1173,15 +1172,59 @@
       });
       document.getElementById('tbl-kontrolle-info').innerHTML = hK;
 
-      var h5 = '<tr><th>ID</th><th>Datum</th><th>Projekt</th><th>Bereich</th><th>Prio</th><th>Aufgabe / Mangel</th><th>Zuständig</th><th>Status</th><th>Aktion</th></tr>';
-      d.tickets.forEach(function(t) {
-        var st = String(t['Status'] || '').toUpperCase();
-        var badgeCls = st === 'ERLEDIGT' ? 'badge-done' : (t['Priorität'] === 'HOCH' ? 'badge-high' : 'badge-open');
-        var aktionBtn = st === 'ERLEDIGT' ? '<span style="color:#16a34a;font-weight:bold;">✔ Erledigt</span>' : '<button class="btn btn-green" onclick="ticketErledigen(' + t._row + ')">✅ Abhaken</button>';
-        h5 += '<tr><td><b>' + t['Ticket-ID'] + '</b></td><td>' + t['Erstellt am'] + '</td><td><b>' + t['Projekt / Objekt'] + '</b></td>' +
-          '<td>' + t['Kategorie'] + '</td><td>' + t['Priorität'] + '</td><td>' + t['Aufgabe / Mangel / Reklamation'] + '</td>' +
-          '<td>' + t['Zuständig'] + '</td><td><span class="badge ' + badgeCls + '">' + st + '</span></td><td>' + aktionBtn + '</td></tr>';
+      function parseDeDatum(str) {
+        var m = String(str || '').match(/(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})/);
+        if (!m) return 0;
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5])).getTime();
+      }
+      function formatLaufzeit(msStart) {
+        if (!msStart) return '–';
+        var diffMin = Math.max(1, Math.floor((Date.now() - msStart) / 60000));
+        var tage = Math.floor(diffMin / 1440);
+        var std = Math.floor((diffMin % 1440) / 60);
+        var min = diffMin % 60;
+        var txt = tage > 0 ? (tage + 'd ' + std + 'h') : (std > 0 ? (std + 'h ' + min + 'm') : (min + ' Min.'));
+        var cls = tage >= 3 ? 'badge-high' : (tage >= 1 ? 'badge-open' : 'badge-done');
+        return '<span class="badge ' + cls + '" title="Offen seit Anlage">⏱️ ' + txt + '</span>';
+      }
+
+      var ticketsSortiert = (d.tickets || []).slice().sort(function(a, b) {
+        var offA = String(a['Status'] || '').toUpperCase() === 'OFFEN' ? 0 : 1;
+        var offB = String(b['Status'] || '').toUpperCase() === 'OFFEN' ? 0 : 1;
+        if (offA !== offB) return offA - offB;
+        return parseDeDatum(a['Erstellt am']) - parseDeDatum(b['Erstellt am']);
       });
+
+      var offeneCount = 0;
+      var h5 = '<tr><th>ID / Datum</th><th>Offen seit</th><th>Projekt / Bereich</th><th>Prio</th><th>Aufgabe / Mangel</th><th>Zuständig</th><th>Foto</th><th>Status</th><th>Aktion</th></tr>';
+      ticketsSortiert.forEach(function(t) {
+        var st = String(t['Status'] || '').toUpperCase();
+        var istOffen = st === 'OFFEN';
+        if (istOffen) offeneCount++;
+        var badgeCls = st === 'ERLEDIGT' ? 'badge-done' : (t['Priorität'] === 'HOCH' ? 'badge-high' : 'badge-open');
+        var laufzeitHtml = istOffen ? formatLaufzeit(parseDeDatum(t['Erstellt am'])) : '<span class="badge badge-done">✔ Erledigt</span>';
+        var fotoUrl = String(t['Foto_URL'] || '').trim();
+        var tid = String(t['Ticket-ID'] || '').replace(/'/g, "");
+        var fotoHtml = fotoUrl
+          ? '<a class="btn btn-gray" href="' + fotoUrl + '" target="_blank">📸 Foto</a>'
+          : '<label class="btn btn-gray" style="cursor:pointer;margin:0;" title="Foto nachreichen">➕📸<input type="file" accept="image/*" style="display:none;" onchange="ticketFotoHochladen(\'' + tid + '\', this)"></label>';
+        var aktionBtn = st === 'ERLEDIGT'
+          ? '<span style="color:#16a34a;font-weight:bold;">✔ Erledigt</span>'
+          : '<button class="btn btn-green" onclick="ticketErledigen(' + t._row + ')">✅ Abhaken</button>';
+
+        h5 += '<tr style="' + (istOffen ? 'background:#fffbeb;' : 'opacity:0.75;') + '">' +
+          '<td><b>' + tid + '</b><br><span style="font-size:11px;color:#64748b;">' + (t['Erstellt am'] || '') + '</span></td>' +
+          '<td>' + laufzeitHtml + '</td>' +
+          '<td><b>' + (t['Projekt / Objekt'] || '') + '</b><br><span style="font-size:11px;color:#475569;">' + (t['Kategorie'] || '') + '</span></td>' +
+          '<td>' + (t['Priorität'] || '') + '</td>' +
+          '<td>' + (t['Aufgabe / Mangel / Reklamation'] || '') + '</td>' +
+          '<td>' + (t['Zuständig'] || '') + '</td>' +
+          '<td>' + fotoHtml + '</td>' +
+          '<td><span class="badge ' + badgeCls + '">' + st + '</span></td>' +
+          '<td>' + aktionBtn + '</td></tr>';
+      });
+      var badgeEl = document.getElementById('badge-offene-tickets');
+      if (badgeEl) badgeEl.innerText = offeneCount;
       document.getElementById('tbl-tickets').innerHTML = h5;
     }
 
@@ -1235,7 +1278,29 @@
     function ticketErledigen(row) {
       callBackend('schliesseCockpitTicket', [row], function(res) { meldung(res); laden(true); });
     }
+function ticketFotoHochladen(ticketId, inputEl) {
+      var file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      meldung('⏳ Foto für ' + ticketId + ' wird hochgeladen...');
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var c = document.createElement('canvas'), maxW = 1280, scale = Math.min(1, maxW / img.width);
+          c.width = img.width * scale; c.height = img.height * scale;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          var b64 = c.toDataURL('image/jpeg', 0.82).split(',')[1];
+          callBackend('ticketFotoNachreichenImCockpit', [ticketId, b64, 'image/jpeg', ticketId + '.jpg'], function(res) {
+            meldung(res);
+            laden(true);
+          });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
+    
     function neuesTicketDialog() {
       var projekt = prompt("Projekt / Objekt:", "Allgemein");
       if (projekt === null) return;

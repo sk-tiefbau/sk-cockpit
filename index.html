@@ -563,6 +563,57 @@
       </div>
     </div>
   </div>
+<!-- MODAL: ANGEBOT VERSENDEN & DRIVE-ANHÄNGE AUSWÄHLEN -->
+  <div id="angebot-versand-modal" class="hidden" style="position:fixed; inset:0; background:rgba(15,23,42,0.68); z-index:230; display:flex; align-items:center; justify-content:center; padding:12px;">
+    <div style="background:#fff; border-radius:12px; max-width:660px; width:100%; padding:18px; box-shadow:0 12px 32px rgba(0,0,0,0.35); border-top: 5px solid #16a34a; max-height:92vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
+        <h3 id="ang-vers-titel" style="margin:0; font-size:16px;">✉️ Angebot versenden</h3>
+        <button class="btn btn-gray" style="padding:4px 10px; min-height:30px;" onclick="schliesseAngebotVersandModal()">✖</button>
+      </div>
+      <input type="hidden" id="ang-vers-row" value="0">
+      <input type="hidden" id="ang-vers-projekt" value="">
+
+      <div style="margin-bottom:10px;">
+        <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Empfänger E-Mail-Adresse *</label>
+        <input type="email" id="ang-vers-mail" placeholder="kunde@beispiel.de" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Betreff</label>
+        <input type="text" id="ang-vers-betreff" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Begleittext</label>
+        <textarea id="ang-vers-text" rows="4" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;"></textarea>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:13px; font-weight:bold;">📄 Hauptdokument: Angebots-PDF</span>
+          <button type="button" class="btn btn-amber" onclick="oeffneDriveAnhangBrowser()">📎 Anhänge ans Angebot</button>
+        </div>
+        <div id="ang-vers-anhaenge-liste" style="margin-top:8px; font-size:12.5px; color:#334155;">Keine weiteren Anhänge ausgewählt.</div>
+      </div>
+
+      <!-- GOOGLE DRIVE ORDNER-BROWSER -->
+      <div id="drive-picker-box" class="hidden" style="border:2px solid #2563eb; border-radius:10px; padding:12px; background:#eff6ff; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+          <b id="drive-picker-pfad" style="font-size:13px; color:#1e3a8a;">📂 Lade Google Drive...</b>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-gray" style="padding:4px 8px; min-height:28px; font-size:11.5px;" onclick="driveBrowserZurueck()">⬅ Zurück</button>
+            <button type="button" class="btn btn-gray" style="padding:4px 8px; min-height:28px; font-size:11.5px;" onclick="driveBrowserZuAlleProjekte()">🗂️ Alle Projekte</button>
+            <button type="button" class="btn btn-green" style="padding:4px 8px; min-height:28px; font-size:11.5px;" onclick="document.getElementById('drive-picker-box').classList.add('hidden')">✔ Fertig</button>
+          </div>
+        </div>
+        <div id="drive-picker-inhalt" style="max-height:210px; overflow-y:auto; background:#fff; border:1px solid #bfdbfe; border-radius:6px; padding:6px;"></div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-gray" onclick="schliesseAngebotVersandModal()">Abbrechen</button>
+        <button type="button" class="btn btn-green" onclick="angebotJetztAbsenden()">🚀 Angebot &amp; Anhänge jetzt senden</button>
+      </div>
+    </div>
+  </div>
+  
   <div id="toast"></div>
   <script>
     const COCKPIT_API_URL = "https://script.google.com/macros/s/AKfycbyswXcqqVaSvVHXz6a-JieHvSGuPoNk4GMiSxRrEsrBEDGYY3-ozwICAZ5YTIYpdgD-/exec";
@@ -873,9 +924,6 @@
       meldung(forceRefresh ? '🔄 Aktualisiere Live-Daten...' : '⚡ Lade Cockpit...');
       callBackend('ladeCockpitDatenSchnell', [Boolean(forceRefresh)], function(d) {
         render(d);
-        if (d && d._fromCache && !forceRefresh) {
-          callBackend('ladeCockpitDatenSchnell', [true], function(frisch) { render(frisch); });
-        }
       }, function(err) {
         alert('Fehler beim Laden der Cockpit-Daten: ' + err.message);
       });
@@ -1207,11 +1255,115 @@
       });
     }
 
+    var GEWAEHLTE_DRIVE_ANHAENGE = [];
+    var DRIVE_BROWSER_HISTORY = [];
+    var DRIVE_ROOT_ANGEBOTE_ID = "";
+
     function auftragSenden(row, projekt) {
-      var mail = prompt("An welche E-Mail-Adresse soll '" + projekt + "' versendet werden?");
-      if (!mail) return;
-      var text = prompt("Begleittext:", "Sehr geehrte Damen und Herren,\n\nanbei erhalten Sie die Unterlagen zu Ihrem Bauvorhaben " + projekt + ".\n\nMit freundlichen Grüßen\nSK Erd- und Tiefbau GmbH");
-      callBackend('versendeAuftragEinzeln', [row, mail, "SK Erd- und Tiefbau GmbH – " + projekt, text], function(res) { meldung(res); laden(true); });
+      GEWAEHLTE_DRIVE_ANHAENGE = [];
+      DRIVE_BROWSER_HISTORY = [];
+      document.getElementById('ang-vers-row').value = row;
+      document.getElementById('ang-vers-projekt').value = projekt;
+      document.getElementById('ang-vers-titel').innerText = "✉️ Angebot versenden: " + projekt;
+      document.getElementById('ang-vers-mail').value = "";
+      document.getElementById('ang-vers-betreff').value = "SK Erd- und Tiefbau GmbH – Angebot " + projekt;
+      document.getElementById('ang-vers-text').value =
+        "Sehr geehrte Damen und Herren,\n\nanbei erhalten Sie unser Angebot sowie die zugehörigen Unterlagen zu Ihrem Bauvorhaben " + projekt + ".\n\nFür Rückfragen stehen wir Ihnen gerne zur Verfügung.\n\nMit freundlichen Grüßen\nSK Erd- und Tiefbau GmbH\nSören Grüneberg";
+      document.getElementById('drive-picker-box').classList.add('hidden');
+      renderGewaehlteAnhaengeListe();
+      document.getElementById('angebot-versand-modal').classList.remove('hidden');
+
+      callBackend('ermittleKundenMailFuerProjekt', [projekt], function(mail) {
+        if (mail && !document.getElementById('ang-vers-mail').value) {
+          document.getElementById('ang-vers-mail').value = mail;
+        }
+      }, function() {});
+    }
+
+    function schliesseAngebotVersandModal() {
+      document.getElementById('angebot-versand-modal').classList.add('hidden');
+    }
+
+    function oeffneDriveAnhangBrowser() {
+      var projekt = document.getElementById('ang-vers-projekt').value;
+      document.getElementById('drive-picker-box').classList.remove('hidden');
+      DRIVE_BROWSER_HISTORY = [];
+      ladeDriveOrdnerImBrowser(projekt, "");
+    }
+
+    function ladeDriveOrdnerImBrowser(projektName, ordnerId) {
+      document.getElementById('drive-picker-pfad').innerText = "⏳ Lade Google Drive Ordner...";
+      document.getElementById('drive-picker-inhalt').innerHTML = "<div style='padding:10px;color:#64748b;'>Bitte warten...</div>";
+      callBackend('ladeDriveOrdnerStrukturFuerAnhang', [projektName, ordnerId], function(res) {
+        if (res.rootAngeboteId) DRIVE_ROOT_ANGEBOTE_ID = res.rootAngeboteId;
+        if (DRIVE_BROWSER_HISTORY.length === 0 || DRIVE_BROWSER_HISTORY[DRIVE_BROWSER_HISTORY.length - 1].id !== res.ordnerId) {
+          DRIVE_BROWSER_HISTORY.push({ id: res.ordnerId, name: res.ordnerName });
+        }
+        document.getElementById('drive-picker-pfad').innerText = "📂 " + res.ordnerName;
+
+        var html = "";
+        (res.ordner || []).forEach(function(o) {
+          var oClean = o.name.replace(/'/g, "");
+          html += "<div onclick=\"ladeDriveOrdnerImBrowser('', '" + o.id + "')\" style='padding:7px 8px;border-bottom:1px solid #e2e8f0;cursor:pointer;font-weight:bold;color:#1d4ed8;'>📁 " + oClean + " ▸</div>";
+        });
+        (res.dateien || []).forEach(function(f) {
+          var istDrin = GEWAEHLTE_DRIVE_ANHAENGE.some(function(x) { return x.id === f.id; });
+          var fClean = f.name.replace(/'/g, "");
+          html += "<label style='display:flex;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px;'>" +
+            "<input type='checkbox' " + (istDrin ? "checked" : "") + " onchange=\"toggleDriveAnhang('" + f.id + "', '" + fClean + "', this.checked)\" style='width:17px;height:17px;accent-color:#16a34a;'>" +
+            "<span style='flex:1;'>📎 " + fClean + "</span>" +
+            "<span style='font-size:11px;color:#64748b;'>" + (f.datum || "") + "</span></label>";
+        });
+        document.getElementById('drive-picker-inhalt').innerHTML = html || "<div style='padding:10px;color:#64748b;'>Ordner ist leer.</div>";
+      });
+    }
+
+    function driveBrowserZurueck() {
+      if (DRIVE_BROWSER_HISTORY.length > 1) {
+        DRIVE_BROWSER_HISTORY.pop();
+        var prev = DRIVE_BROWSER_HISTORY.pop();
+        ladeDriveOrdnerImBrowser("", prev.id);
+      } else {
+        driveBrowserZuAlleProjekte();
+      }
+    }
+
+    function driveBrowserZuAlleProjekte() {
+      DRIVE_BROWSER_HISTORY = [];
+      ladeDriveOrdnerImBrowser("", DRIVE_ROOT_ANGEBOTE_ID);
+    }
+
+    function toggleDriveAnhang(id, name, checked) {
+      GEWAEHLTE_DRIVE_ANHAENGE = GEWAEHLTE_DRIVE_ANHAENGE.filter(function(x) { return x.id !== id; });
+      if (checked) GEWAEHLTE_DRIVE_ANHAENGE.push({ id: id, name: name });
+      renderGewaehlteAnhaengeListe();
+    }
+
+    function renderGewaehlteAnhaengeListe() {
+      var box = document.getElementById('ang-vers-anhaenge-liste');
+      if (GEWAEHLTE_DRIVE_ANHAENGE.length === 0) {
+        box.innerHTML = "<span style='color:#64748b;'>Keine weiteren Anhänge ausgewählt.</span>";
+        return;
+      }
+      box.innerHTML = GEWAEHLTE_DRIVE_ANHAENGE.map(function(a) {
+        return "<span class='badge badge-done' style='margin:2px;'>📎 " + a.name + " <b style='cursor:pointer;margin-left:4px;' onclick=\"toggleDriveAnhang('" + a.id + "', '', false)\">✖</b></span>";
+      }).join(" ");
+    }
+
+    function angebotJetztAbsenden() {
+      var row = Number(document.getElementById('ang-vers-row').value);
+      var mail = document.getElementById('ang-vers-mail').value.trim();
+      var betreff = document.getElementById('ang-vers-betreff').value.trim();
+      var text = document.getElementById('ang-vers-text').value;
+      if (!mail) return alert("Bitte eine Empfänger-E-Mail-Adresse eingeben!");
+
+      var ids = GEWAEHLTE_DRIVE_ANHAENGE.map(function(x) { return x.id; });
+      schliesseAngebotVersandModal();
+      meldung("⏳ Versende Angebot + " + ids.length + " Anhang/Anhänge...");
+      callBackend('versendeAuftragEinzeln', [row, mail, betreff, text, ids], function(res) {
+        meldung(res);
+        laden(true);
+      });
     }
 
     function nachweisSenden(name) {

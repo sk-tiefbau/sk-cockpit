@@ -422,11 +422,11 @@
     </div>
 
     <!-- TAB: AUFTRÄGE -->
-    <div id="tab-auftraege" class="card hidden">
+    <div id="tab-auftraege" class="card hidden" style="border-top: 4px solid #16a34a;">
       <div class="card-head">
-        <h2>📄 Angebote &amp; Rechnungen versenden</h2>
+        <h2>📄 Fertige Angebote &amp; 1-Klick-Kundenübergabe</h2>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-green" onclick="geminiAngebotUebernehmenDialog()">📥 Angebot → PDF &amp; Kalle Kalk/AV</button>
+          <a class="btn btn-amber" href="https://script.google.com/macros/s/AKfycbwYhPaTibES9CtiejBetpfZmrW9GTraiK4ECUox8VuFryT7KG2j_IF3MoXbWoFbwvejCw/exec" target="_blank">🧮 Zu Kalle Kalk (Werkbank)</a>
           <a id="lnk-uebergabe" class="btn btn-gray" href="#" target="_blank">📊 Auftrags-Zentrale</a>
         </div>
       </div>
@@ -1040,12 +1040,30 @@
       });
       document.getElementById('tbl-rechnungen').innerHTML = hRech;
 
-      var h1 = '<tr><th>ID</th><th>Modul</th><th>Projekt</th><th>Status</th><th>Protokoll</th><th>PDF</th><th>Aktion</th></tr>';
-      d.auftraege.forEach(function(r) {
-        var pdfLink = r['Link Ergebnis-PDF / Sheet'] ? '<a class="btn btn-gray" href="' + r['Link Ergebnis-PDF / Sheet'] + '" target="_blank">📄 PDF</a>' : '–';
-        h1 += '<tr><td><b>' + r['Auftrags-ID'] + '</b></td><td><span class="badge">' + r['Modul (KALK / BAU / KASSE)'] + '</span></td>' +
-          '<td>' + r['Projekt / Baustelle'] + '</td><td>' + (r['Prüf-Status'] || r['Ausführungs-Status']) + '</td><td>' + (r['Prüf-Protokoll'] || '') + '</td>' +
-          '<td>' + pdfLink + '</td><td><button class="btn btn-green" onclick="auftragSenden(' + r._row + ', \'' + r['Projekt / Baustelle'] + '\')">✉️ Senden</button></td></tr>';
+      var h1 = '<tr><th>ID / Zeit</th><th>Projekt / Bauvorhaben</th><th>Info &amp; Summe</th><th>Status</th><th>PDF</th><th>Kundenübergabe</th></tr>';
+      d.auftraege.slice().reverse().forEach(function(r) {
+        var mod = String(r['Modul (KALK / BAU / KASSE)'] || '').toUpperCase();
+        if (mod.indexOf('KALK') === -1 && mod.indexOf('ANG') === -1 && String(r['Auftrags-ID'] || '').indexOf('ANG') === -1) return;
+
+        var st = String(r['Prüf-Status'] || r['Ausführungs-Status'] || '').trim();
+        var istVersendet = st.toUpperCase().indexOf('VERSENDET') !== -1;
+        var badgeCls = istVersendet ? 'badge-done' : 'badge-open';
+        var pdfUrl = r['Link Ergebnis-PDF / Sheet'] || '';
+        var pdfLink = pdfUrl ? '<a class="btn btn-gray" href="' + pdfUrl + '" target="_blank">📄 PDF</a>' : '–';
+        var projClean = String(r['Projekt / Baustelle'] || '').replace(/'/g, "");
+        var versandBtn = istVersendet
+          ? '<span style="color:#16a34a;font-weight:bold;">✅ Versendet</span>'
+          : '<button class="btn btn-green" onclick="auftragSenden(' + r._row + ', \'' + projClean + '\')">✉️ Senden</button>';
+        var delBtn = '<button class="btn btn-red" onclick="auftragZeileLoeschen(' + r._row + ', \'' + projClean + '\')">🗑️</button>';
+
+        h1 += '<tr>' +
+          '<td><b>' + (r['Auftrags-ID'] || '') + '</b><br><span style="font-size:11px;color:#64748b;">' + (r['Zeitstempel'] || '') + '</span></td>' +
+          '<td><b>' + (r['Projekt / Baustelle'] || '') + '</b></td>' +
+          '<td style="font-size:12.5px;">' + (r['Befehl / Notiz aus Chat'] || r['Prüf-Protokoll'] || '') + '</td>' +
+          '<td><span class="badge ' + badgeCls + '">' + st + '</span></td>' +
+          '<td>' + pdfLink + '</td>' +
+          '<td style="white-space:nowrap;">' + versandBtn + ' ' + delBtn + '</td>' +
+        '</tr>';
       });
       document.getElementById('tbl-auftraege').innerHTML = h1;
 
@@ -1180,7 +1198,15 @@
       if (notiz === null) return;
       callBackend('bearbeiteTagesstunde', [row, ort, std, notiz], function(res) { meldung(res); laden(true); });
     }
+      function auftragZeileLoeschen(row, projekt) {
+      if (!confirm("Diesen Eintrag für '" + projekt + "' wirklich löschen?")) return;
+      callBackend('loescheAuftragZeileImCockpit', [row], function(res) {
+        meldung(res);
+        laden(true);
+      });
+    }
 
+    
     function auftragSenden(row, projekt) {
       var mail = prompt("An welche E-Mail-Adresse soll '" + projekt + "' versendet werden?");
       if (!mail) return;

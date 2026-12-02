@@ -1094,21 +1094,28 @@
         if (mod.indexOf('KALK') === -1 && mod.indexOf('ANG') === -1 && String(r['Auftrags-ID'] || '').indexOf('ANG') === -1) return;
 
         var st = String(r['Prüf-Status'] || r['Ausführungs-Status'] || '').trim();
-        var istVersendet = st.toUpperCase().indexOf('VERSENDET') !== -1;
-        var badgeCls = istVersendet ? 'badge-done' : 'badge-open';
+        var st = String(r['Prüf-Status'] || r['Ausführungs-Status'] || '').trim();
+        var stUp = st.toUpperCase();
+        var istVersendet = stUp.indexOf('VERSENDET') !== -1;
+        var istEntwurf = stUp.indexOf('ENTWURF') !== -1;
+        var badgeCls = istVersendet ? 'badge-done' : (stUp.indexOf('WARNUNG') !== -1 ? 'badge-high' : 'badge-open');
         var pdfUrl = r['Link Ergebnis-PDF / Sheet'] || '';
         var pdfLink = pdfUrl ? '<a class="btn btn-gray" href="' + pdfUrl + '" target="_blank">📄 PDF</a>' : '–';
         var projClean = String(r['Projekt / Baustelle'] || '').replace(/'/g, "");
+
+        var statusBadgeHtml = '<span class="badge ' + badgeCls + '" style="cursor:pointer;" title="Klicken zum Status-Wechsel" onclick="statusKlickWechseln(' + r._row + ', \'' + st.replace(/'/g, "") + '\')">' + st + ' ✏️</span>';
         var versandBtn = istVersendet
-          ? '<span style="color:#16a34a;font-weight:bold;">✅ Versendet</span>'
-          : '<button class="btn btn-green" onclick="auftragSenden(' + r._row + ', \'' + projClean + '\')">✉️ Senden</button>';
+          ? '<button class="btn btn-gray" style="padding:5px 8px;font-size:11.5px;" onclick="auftragSenden(' + r._row + ', \'' + projClean + '\')">🔁 Nochmal</button>'
+          : (istEntwurf
+              ? '<button class="btn btn-green" onclick="statusKlickWechseln(' + r._row + ', \'ENTWURF\')">✅ Als Versendet markieren</button>'
+              : '<button class="btn btn-green" onclick="auftragSenden(' + r._row + ', \'' + projClean + '\')">✉️ Senden</button>');
         var delBtn = '<button class="btn btn-red" onclick="auftragZeileLoeschen(' + r._row + ', \'' + projClean + '\')">🗑️</button>';
 
         h1 += '<tr>' +
           '<td><b>' + (r['Auftrags-ID'] || '') + '</b><br><span style="font-size:11px;color:#64748b;">' + (r['Zeitstempel'] || '') + '</span></td>' +
           '<td><b>' + (r['Projekt / Baustelle'] || '') + '</b></td>' +
           '<td style="font-size:12.5px;">' + (r['Befehl / Notiz aus Chat'] || r['Prüf-Protokoll'] || '') + '</td>' +
-          '<td><span class="badge ' + badgeCls + '">' + st + '</span></td>' +
+          '<td>' + statusBadgeHtml + '</td>' +
           '<td>' + pdfLink + '</td>' +
           '<td style="white-space:nowrap;">' + versandBtn + ' ' + delBtn + '</td>' +
         '</tr>';
@@ -1258,7 +1265,22 @@
     var GEWAEHLTE_DRIVE_ANHAENGE = [];
     var DRIVE_BROWSER_HISTORY = [];
     var DRIVE_ROOT_ANGEBOTE_ID = "";
+function statusKlickWechseln(row, aktuellerStatus) {
+      var up = String(aktuellerStatus || '').toUpperCase();
+      var zielStatus = "✉️ GEPRÜFT & VERSENDET";
+      if (up.indexOf("WARNUNG") !== -1) {
+        zielStatus = "✅ GEPRÜFT (BEREIT)";
+      } else if (up.indexOf("VERSENDET") !== -1) {
+        if (!confirm("Status wieder auf 'BEREIT ZUM VERSAND' zurücksetzen?")) return;
+        zielStatus = "BEREIT ZUM VERSAND";
+      }
+      callBackend('setzeAuftragStatusImCockpit', [row, zielStatus], function(res) {
+        meldung(res);
+        laden(true);
+      });
+    }
 
+    
     function auftragSenden(row, projekt) {
       GEWAEHLTE_DRIVE_ANHAENGE = [];
       DRIVE_BROWSER_HISTORY = [];

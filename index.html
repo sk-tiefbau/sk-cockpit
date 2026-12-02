@@ -24,7 +24,6 @@
 
     header { background: #0f172a; color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
     header h1 { margin: 0; font-size: 17px; line-height: 1.25; }
-    .hdr-sub { font-size: 11px; color: #94a3b8; font-weight: normal; display: block; }
 
     .tabs { display: flex; background: #1e293b; padding: 0 14px; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
@@ -35,7 +34,7 @@
     .subtab { background: #e2e8f0; color: #334155; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
     .subtab.active { background: #0f172a; color: #fff; }
 
-    .container { padding: 16px; max-width: 1340px; margin: auto; }
+    .container { padding: 16px; max-width: 1360px; margin: auto; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .kpi { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-left: 4px solid #2563eb; }
@@ -46,16 +45,25 @@
     .kpi .lbl { font-size: 11.5px; color: #64748b; text-transform: uppercase; font-weight: bold; }
     .kpi .sub { font-size: 12px; color: #475569; }
 
-    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-
     .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 16px; }
     .card-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
     .card-head h2 { margin: 0; font-size: 16px; }
 
+    /* 6-MONATS-RADAR (26 KW) */
+    .radar-alert { padding: 10px 14px; border-radius: 8px; background: #fef2f2; border-left: 4px solid #dc2626; color: #991b1b; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .radar-ok { padding: 10px 14px; border-radius: 8px; background: #f0fdf4; border-left: 4px solid #16a34a; color: #166534; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .kw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 8px; }
+    .kw-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; background: #f8fafc; font-size: 11px; }
+    .kw-head { display: flex; justify-content: space-between; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+    .bar-wrap { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex; margin: 5px 0; }
+    .bar-fix { background: #16a34a; height: 100%; }
+    .bar-ang { background: #f59e0b; height: 100%; }
+    .kw-wetter { font-size: 10.5px; color: #475569; margin-top: 3px; }
+    .kw-warn { font-size: 10.5px; color: #b91c1c; font-weight: 600; margin-top: 3px; }
+
     .stamm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; }
-    .kasse-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr 0.8fr; gap: 10px; align-items: end; }
-    .stamm-grid label, .kasse-grid label { display: block; font-size: 12px; font-weight: bold; color: #475569; margin-bottom: 4px; }
-    .stamm-grid input, .stamm-grid select, .kasse-grid input, .kasse-grid select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    .stamm-grid label { display: block; font-size: 12px; font-weight: bold; color: #475569; margin-bottom: 4px; }
+    .stamm-grid input, .stamm-grid select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
     .preview-bar { margin-top: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .kontakt-dropdown { position: relative; }
@@ -63,12 +71,7 @@
     .kontakt-item { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; cursor: pointer; font-size: 13px; }
     .kontakt-item:hover { background: #eff6ff; }
 
-    .donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
-    .legend { flex: 1; min-width: 200px; width: 100%; }
-    .leg-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13px; gap: 8px; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 8px; flex-shrink: 0; }
-
-    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
     .worker { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; background: #f8fafc; }
     .worker.krank { border-color: #fca5a5; background: #fef2f2; }
     .worker.urlaub { border-color: #fde047; background: #fefce8; }
@@ -78,7 +81,6 @@
     .badge-open { background: #fef08a; color: #854d0e; }
     .badge-high { background: #fecaca; color: #991b1b; }
     .badge-done { background: #bbf7d0; color: #166534; }
-    .badge-trans { background: #e0e7ff; color: #3730a3; }
 
     .btn { background: #2563eb; color: #fff; border: none; padding: 9px 13px; border-radius: 7px; cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin: 2px; min-height: 38px; }
     .btn:active { transform: scale(0.98); opacity: 0.9; }
@@ -87,14 +89,13 @@
     .btn-red { background: #dc2626; }
     .btn-gray { background: #475569; }
     .btn-indigo { background: #4338ca; }
+    .btn-blue { background: #2563eb; }
 
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e2e8f0; border-radius: 8px; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 680px; }
     th, td { padding: 10px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
     th { background: #f8fafc; color: #475569; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
-    tr.row-transport { background: #eef2ff; }
-    tr.row-transport td:first-child { border-left: 4px solid #4338ca; }
 
     .hidden { display: none !important; }
     #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 13px 18px; border-radius: 10px; display: none; z-index: 999; max-width: 92vw; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.28); font-size: 13.5px; }
@@ -102,20 +103,12 @@
     .sk-u-btn { flex: 1; padding: 11px 8px; border-radius: 8px; border: 2px solid #334155; background: #0f172a; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; transition: all 0.15s; }
     .sk-u-btn.selected { border-color: #22c55e; background: #14532d; }
 
-    @media (max-width: 950px) {
-      .stamm-grid, .kasse-grid { grid-template-columns: 1fr 1fr; }
-      .dash-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 950px) { .stamm-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 600px) {
-      header { padding: 10px 14px; }
-      header h1 { font-size: 15.5px; }
       .container { padding: 12px 10px; }
       .card { padding: 13px; border-radius: 8px; }
-      .stamm-grid, .kasse-grid { grid-template-columns: 1fr; }
+      .stamm-grid { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .kpi { padding: 11px 12px; }
-      .kpi .val { font-size: 18px; }
-      .btn { min-height: 40px; padding: 8px 12px; }
     }
   </style>
 </head>
@@ -156,7 +149,7 @@
     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
       <button class="btn btn-indigo" onclick="ablageJetztSortieren()">🗂️ <span>Meine Ablage sortieren</span></button>
       <a class="btn btn-amber" href="https://sk-tiefbau.github.io/kalle-box/" target="_blank">📦 <span>Kalle Box App</span></a>
-      <a class="btn btn-green" href="https://script.google.com/macros/s/AKfycbwYhPaTibES9CtiejBetpfZmrW96TraiK4ECUox8VuFryT7KG2i_IF3MoXbWoFbwvejCw/exec" target="_blank">🧮 <span>Kalle Kalk</span></a>
+      <a class="btn btn-green" href="https://script.google.com/macros/s/AKfycbwYhPaTibES9CtiejBetpfZmrW96TraiK4ECUox8VuFryT7KG2j_IF3MoXbWoFbwvejCw/exec" target="_blank">🧮 <span>Kalle Kalk</span></a>
       <a class="btn" style="background:#2563eb;" href="https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec" target="_blank">💶 <span>Kalle Kasse</span></a>
       <button class="btn" onclick="laden(true)">🔄 <span>Aktualisieren</span></button>
     </div>
@@ -175,9 +168,8 @@
   </div>
 
   <div class="container">
-    <!-- TAB 0: DASHBOARD (GELD & ARBEIT) + NEUES ANGEBOT MIT STAMMDATEN -->
+    <!-- TAB 0: DASHBOARD (GELD & ARBEIT) + 6-MONATS-RADAR + NEUES ANGEBOT -->
     <div id="tab-dashboard">
-      <!-- GELD & ARBEIT AUF EINEN BLICK -->
       <div class="kpi-grid">
         <div class="kpi green" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[3].click()">
           <div class="lbl">💶 Geld Eingang (Offen)</div>
@@ -211,7 +203,7 @@
         </div>
       </div>
 
-      <!-- NEUES PROJEKT / ANGEBOT ANLEGEN (IMMER IN 02_Angebote + GOOGLE KONTAKTE) -->
+      <!-- NEUES PROJEKT / ANGEBOT ANLEGEN -->
       <div class="card" style="border-top: 4px solid #16a34a;">
         <div class="card-head">
           <h2>🆕 Neues Angebot / Projekt anlegen (immer in 02_Angebote · inkl. Stammdaten)</h2>
@@ -270,7 +262,7 @@
         <div class="preview-bar">
           <div>
             <span style="font-size:12px; color:#475569;">Ordner in <b>02_Angebote</b>: </span>
-            <b id="gen-vorschau" style="font-size:15px; color:#0f172a;">26-101 ...</b>
+            <b id="gen-vorschau" style="font-size:15px; color:#0f172a;">26-107 ...</b>
             <span id="gen-counter" style="font-size:12px; font-weight:bold; color:#16a34a; margin-left:8px;">6 / 21 Zeichen</span>
           </div>
           <button class="btn btn-green" onclick="projektMitStammdatenAnlegen()">🚀 Angebot-Ordner &amp; Stammdaten anlegen</button>
@@ -282,22 +274,21 @@
         </div>
       </div>
 
-      <!-- WER MACHT WAS? (INCL. KALENDER URLAUB/KRANK) -->
-      <div class="card">
-        <div class="card-head"><h2>👷 Wer macht was? (Heute, Urlaub &amp; Krank)</h2></div>
-        <div id="kalender-heute-box" style="margin-bottom:12px;"></div>
-        <div class="team-grid" id="wer-macht-was"></div>
+      <!-- 6-MONATS-AUSLASTUNGS-DASHBOARD (26 KW · AUS KALLE BAU) -->
+      <div class="card" style="border-top: 4px solid #2563eb;">
+        <div class="card-head">
+          <h2>📊 6-Monats-Auslastungs-Dashboard (26 Kalenderwochen · 🟢 Beauftragt | 🟡 Angebot | Brücken Kalle Sub &amp; Zeug)</h2>
+          <span id="cockpit-radar-stand" style="font-size:12px; color:#64748b;"></span>
+        </div>
+        <div id="cockpit-radar-hinweis"></div>
+        <div id="cockpit-kw-grid" class="kw-grid"></div>
       </div>
 
-      <div class="dash-grid">
-        <div class="card">
-          <div class="card-head"><h2>🥧 Stunden nach Baustelle</h2></div>
-          <div class="donut-wrap" id="chart-baustellen">Lade Grafik...</div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h2>🥧 Arbeitszeit-Aufteilung</h2></div>
-          <div class="donut-wrap" id="chart-zeit">Lade Grafik...</div>
-        </div>
+      <!-- WER MACHT WAS? (5 EINZELKALENDER + URLAUB/KRANK) -->
+      <div class="card">
+        <div class="card-head"><h2>👷 Wer macht was? (Heute, 5 Einzelkalender, Urlaub &amp; Krank)</h2></div>
+        <div id="kalender-heute-box" style="margin-bottom:12px;"></div>
+        <div class="team-grid" id="wer-macht-was"></div>
       </div>
     </div>
 
@@ -326,16 +317,15 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>📋 2. Tages-Arbeitsaufträge, Wetter-AV &amp; LKW-Logistik</h2>
+          <h2>📋 2. Tages-Arbeitsaufträge, Wetter-AV &amp; 5 Einzelkalender</h2>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-gray" onclick="kalleRegelBeibringen()">🧠 Kalle Regel beibringen</button>
             <button class="btn" onclick="oeffneAuftragModal('', '', 'Philipp Sturm', '', '', 'Transporter: ')">➕ Philipp</button>
-          <button class="btn" onclick="oeffneAuftragModal('', '', 'Frank Geißler', '', '', 'Transporter: ')">➕ Frank</button>
-          <button class="btn" onclick="oeffneAuftragModal('', '', 'Jürgen Gerhardt', '', '', 'Transporter: ')">➕ Jürgen</button>
-          <button class="btn" onclick="oeffneAuftragModal('', '', 'Thomas Schreiber', '', '', 'Transporter: ')">➕ Thomas</button>
-          <button class="btn" onclick="oeffneAuftragModal('', '', 'Tilo Keller', '', '', 'Transporter: ')">➕ Tilo</button>
-          <button class="btn btn-gray" onclick="oeffneAuftragModal('', '', 'Kolonne 1 (Philipp & Frank)', '', '', 'Transporter: ')">➕ Kolonne</button>
-            <button class="btn btn-green" onclick="auftraegeAnChatPosten()">✅ Geprüft &amp; für 06:30 Uhr freigeben</button>
+            <button class="btn" onclick="oeffneAuftragModal('', '', 'Frank Geisler', '', '', 'Transporter: ')">➕ Frank</button>
+            <button class="btn" onclick="oeffneAuftragModal('', '', 'Jürgen Gerhardt', '', '', 'Transporter: ')">➕ Jürgen</button>
+            <button class="btn" onclick="oeffneAuftragModal('', '', 'Thomas Schreiber', '', '', 'Transporter: ')">➕ Thomas</button>
+            <button class="btn" onclick="oeffneAuftragModal('', '', 'Tilo Bau', '', '', 'Transporter: ')">➕ Tilo</button>
+            <button class="btn btn-green" onclick="auftraegeAnChatPosten()">✅ Geprüft &amp; in 5 Einzelkalender freigeben</button>
           </div>
         </div>
         <div class="table-wrap"><table id="tbl-einsatzplan"></table></div>
@@ -365,18 +355,18 @@
           </div>
         </div>
         <div style="margin-bottom:10px;">
-          <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Kolonne / Einheit</label>
-         <input type="hidden" id="mod-kolonne" value="">
-        <div id="mod-kolonne-chips" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
-          <button type="button" class="btn btn-gray" data-val="Philipp Sturm" onclick="toggleEinheitChip(this)">👤 Philipp</button>
-          <button type="button" class="btn btn-gray" data-val="Frank Geißler" onclick="toggleEinheitChip(this)">👤 Frank</button>
-          <button type="button" class="btn btn-gray" data-val="Jürgen Gerhardt" onclick="toggleEinheitChip(this)">👤 Jürgen</button>
-          <button type="button" class="btn btn-gray" data-val="Thomas Schreiber" onclick="toggleEinheitChip(this)">👤 Thomas</button>
-          <button type="button" class="btn btn-gray" data-val="Tilo Keller" onclick="toggleEinheitChip(this)">👤 Tilo</button>
-          <button type="button" class="btn btn-gray" data-val="3-Achs Volvo" onclick="toggleEinheitChip(this)">🚛 3-Achs Volvo</button>
-          <button type="button" class="btn btn-gray" data-val="14t MAN" onclick="toggleEinheitChip(this)">🚛 14t MAN</button>
-          <button type="button" class="btn btn-gray" data-val="Multicar" onclick="toggleEinheitChip(this)">🚛 Multicar</button>
-        </div>
+          <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Mitarbeiter / Einheit</label>
+          <input type="hidden" id="mod-kolonne" value="">
+          <div id="mod-kolonne-chips" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+            <button type="button" class="btn btn-gray" data-val="Philipp Sturm" onclick="toggleEinheitChip(this)">👤 Philipp</button>
+            <button type="button" class="btn btn-gray" data-val="Frank Geisler" onclick="toggleEinheitChip(this)">👤 Frank</button>
+            <button type="button" class="btn btn-gray" data-val="Jürgen Gerhardt" onclick="toggleEinheitChip(this)">👤 Jürgen</button>
+            <button type="button" class="btn btn-gray" data-val="Thomas Schreiber" onclick="toggleEinheitChip(this)">👤 Thomas</button>
+            <button type="button" class="btn btn-gray" data-val="Tilo Bau" onclick="toggleEinheitChip(this)">👤 Tilo</button>
+            <button type="button" class="btn btn-gray" data-val="3-Achs Volvo" onclick="toggleEinheitChip(this)">🚛 3-Achs Volvo</button>
+            <button type="button" class="btn btn-gray" data-val="14t MAN" onclick="toggleEinheitChip(this)">🚛 14t MAN</button>
+            <button type="button" class="btn btn-gray" data-val="Multicar" onclick="toggleEinheitChip(this)">🚛 Multicar</button>
+          </div>
         </div>
         <div style="margin-bottom:10px;">
           <label style="display:block; font-size:12px; font-weight:bold; color:#475569; margin-bottom:4px;">Baustelle / Projekt</label>
@@ -412,13 +402,14 @@
 
     <!-- TAB: RECHNUNGSAUSGANGSBUCH & KALLE KASSE RECHNUNGSLAUF -->
     <div id="tab-rechnungen" class="hidden">
-    <div class="card" style="border-top: 4px solid #2563eb; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div class="card" style="border-top: 4px solid #2563eb; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <h2 style="margin:0; font-size:16px;">💶 VOB-Abrechnung, Aufmaß &amp; FastBill-Übergabe</h2>
           <span style="font-size:12.5px; color:#64748b;">Wochentags-Verteilung, Pauschal-% und Rechnungserstellung direkt in Kalle Kasse öffnen</span>
         </div>
         <a class="btn" style="background:#2563eb; font-size:14px; padding:10px 18px;" href="https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec" target="_blank">🚀 Kalle Kasse öffnen</a>
-      </div>      <div class="card">
+      </div>
+      <div class="card">
         <div class="card-head">
           <h2>💶 Rechnungsausgangsbuch (2026)</h2>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -579,12 +570,9 @@
     var SK_AUTH_USER = localStorage.getItem("sk_cockpit_user") || "Tilo";
     var SK_AUTH_PIN  = localStorage.getItem("sk_cockpit_pin")  || "";
 
-    var FARBEN = ['#2563eb', '#f59e0b', '#16a34a', '#8b5cf6', '#ef4444', '#06b6d4'];
-    var AKTUELLE_PROJEKT_NR = '26-101';
+    var AKTUELLE_PROJEKT_NR = '26-107';
     var AKTUELLE_RE_NR = '202611100';
-    var WETTER_MAP = {};
     var BOX_WEBAPP_URL = '';
-    var KASSE_TIMER = null;
     var KONTAKT_SUCH_TIMER = null;
     var KONTAKT_TREFFER_CACHE = [];
     var GEMINI_DOCS_CACHE = [];
@@ -688,7 +676,6 @@
       });
     }
 
-    // === GOOGLE KONTAKTE AUTO-VERVOLLSTÄNDIGUNG ===
     function kundeEingabeSuche() {
       aktualisiereVorschau();
       var val = document.getElementById('stamm-kunde').value.trim();
@@ -808,106 +795,6 @@
       });
     }
 
-    function starteKasseStatusAnzeige(text) {
-      if (KASSE_TIMER) clearInterval(KASSE_TIMER);
-      var sek = 0;
-      var box = document.getElementById('kasse-ergebnis-box');
-      box.classList.remove('hidden');
-      box.style.background = '#fef9c3';
-      box.style.borderColor = '#fde047';
-      document.getElementById('kasse-lnk-sheet').classList.add('hidden');
-      document.getElementById('kasse-lnk-pdf').classList.add('hidden');
-      var txtEl = document.getElementById('kasse-ergebnis-text');
-      txtEl.innerHTML = '⏳ <b>' + text + '</b> (0 Sek. läuft...)';
-      KASSE_TIMER = setInterval(function() {
-        sek++;
-        txtEl.innerHTML = '⏳ <b>' + text + '</b> (' + sek + ' Sek. – bitte nicht schließen)...';
-      }, 1000);
-    }
-
-    function stoppeKasseStatusAnzeige(text, istFehler) {
-      if (KASSE_TIMER) { clearInterval(KASSE_TIMER); KASSE_TIMER = null; }
-      var box = document.getElementById('kasse-ergebnis-box');
-      box.classList.remove('hidden');
-      box.style.background = istFehler ? '#fee2e2' : '#f0fdf4';
-      box.style.borderColor = istFehler ? '#fca5a5' : '#bbf7d0';
-      document.getElementById('kasse-ergebnis-text').innerHTML = text;
-    }
-
-    function kalleKasseVorschauLaden() {
-      var proj = document.getElementById('kasse-projekt').value;
-      if (!proj) return alert('Bitte zuerst ein Projekt auswählen.');
-
-      starteKasseStatusAnzeige('Prüfe Tagesberichte, LV, Fotos & Soll-Ist für ' + proj);
-      var vBox = document.getElementById('kasse-vorschau-box');
-      vBox.classList.remove('hidden');
-
-      callBackend('kalleKasseVorschauAusCockpit', [proj], function(daten) {
-        stoppeKasseStatusAnzeige('✅ Prüfung abgeschlossen für ' + daten.projektName + '!', false);
-
-        var si = daten.sollIst || {};
-        var diffColor = (si.stundenDifferenz || 0) >= 0 ? '#16a34a' : '#dc2626';
-        var dbColor = (si.deckungsbeitrag || 0) >= 0 ? '#16a34a' : '#dc2626';
-
-        document.getElementById('kasse-sollist-html').innerHTML =
-          '<div><b>Angebot / Leistungsstand (netto):</b> ' + (si.sollErloesNetto || 0).toFixed(2).replace('.', ',') + ' €</div>' +
-          '<div><b>Personalstunden:</b> Soll <b>' + (si.sollStunden || 0) + ' h</b> · Ist <b>' + (si.istStunden || 0) + ' h</b> ' +
-          '(<span style="color:' + diffColor + '; font-weight:bold;">Diff: ' + (si.stundenDifferenz || 0).toFixed(1).replace('.', ',') + ' h</span>)</div>' +
-          '<div><b>Deckungsbeitrag (netto):</b> <span style="color:' + dbColor + '; font-weight:bold;">' + (si.deckungsbeitrag || 0).toFixed(2).replace('.', ',') + ' €</span></div>';
-
-        var abs = daten.bisherigeRechnungen || { liste: [] };
-        document.getElementById('kasse-abschlaege-html').innerHTML = abs.liste.length === 0
-          ? '<span style="color:#64748b;">Noch keine vorherigen Rechnungen vorhanden.</span>'
-          : abs.liste.map(function(r) {
-              return '<div>• <b>' + r.rechnungsNr + '</b> (' + r.art + '): <b>' + r.netto.toFixed(2).replace('.', ',') + ' €</b> netto – ' + r.status + '</div>';
-            }).join('');
-
-        var ber = daten.tagesberichte || [];
-        document.getElementById('kasse-berichte-html').innerHTML = ber.length > 0
-          ? ber.map(function(b) { return '<div style="margin-bottom:4px;">• <b>' + b.datum + '</b>: ' + b.rohText + '</div>'; }).join('')
-          : '<span style="color:#64748b;">Keine Tagesberichte im Ordner gefunden.</span>';
-
-        var fotos = daten.fotos || [];
-        document.getElementById('kasse-fotos-html').innerHTML = fotos.length > 0
-          ? fotos.map(function(f) { return '<a class="btn btn-gray" href="' + f.url + '" target="_blank" style="font-size:11.5px; padding:5px 8px;">📷 ' + f.datum + '</a>'; }).join('')
-          : '<span style="color:#64748b;">Keine Baustellenfotos hinterlegt.</span>';
-      }, function(err) {
-        stoppeKasseStatusAnzeige('❌ Fehler beim Prüfen: ' + err.message, true);
-      });
-    }
-
-    function kalleKasseLaufStarten(nurSollIst) {
-      var proj = document.getElementById('kasse-projekt').value;
-      var reArt = document.getElementById('kasse-rechnungsart').value;
-      var steuerArt = document.getElementById('kasse-steuerart').value;
-      var sollStd = document.getElementById('kasse-soll-std').value.trim();
-      var sollMat = document.getElementById('kasse-soll-mat').value.trim();
-
-      if (!proj) return alert('Bitte zuerst ein Projekt auswählen.');
-      if (!confirm(nurSollIst ? 'Soll-Ist-Vergleich berechnen?' : 'Aufmaß & Rechnungslauf für ' + proj + ' starten?')) return;
-
-      starteKasseStatusAnzeige(nurSollIst ? 'Berechne Soll-Ist-Vergleich...' : 'Erstelle Aufmaß & Rechnung...');
-      callBackend('kalleKasseStartenAusCockpit', [proj, steuerArt, reArt, sollStd, sollMat, nurSollIst], function(res) {
-        var sheetBtn = document.getElementById('kasse-lnk-sheet');
-        sheetBtn.href = res.masterSheetUrl || '#';
-        sheetBtn.classList.remove('hidden');
-
-        if (nurSollIst) {
-          stoppeKasseStatusAnzeige('📊 Soll-Ist-Vergleich für ' + res.projektName + ' fertig!', false);
-        } else {
-          stoppeKasseStatusAnzeige('✅ RE-Nr. ' + res.rechnungsNr + ' (' + res.rechnungsArt + ') erstellt!', false);
-          var pdfBtn = document.getElementById('kasse-lnk-pdf');
-          if (res.pdfUrl) {
-            pdfBtn.href = res.pdfUrl;
-            pdfBtn.classList.remove('hidden');
-          }
-          laden(true);
-        }
-      }, function(err) {
-        stoppeKasseStatusAnzeige('❌ Fehler in Kalle Kasse: ' + err.message, true);
-      });
-    }
-
     function briefkopfKopieErstellen() {
       var betreff = prompt("Betreff / Empfänger für das neue Schreiben (optional):", "");
       if (betreff === null) return;
@@ -948,32 +835,38 @@
       setTimeout(function() { t.style.display = 'none'; }, 5000);
     }
 
-    function baueKreisdiagramm(containerId, items, einheit) {
-      var total = items.reduce(function(s, x) { return s + x.value; }, 0);
-      if (!total) {
-        document.getElementById(containerId).innerHTML = 'Keine Daten vorhanden.';
+    function render6MonatsRadarCockpit(v) {
+      var standEl = document.getElementById('cockpit-radar-stand');
+      var hinweisEl = document.getElementById('cockpit-radar-hinweis');
+      var gridEl = document.getElementById('cockpit-kw-grid');
+      if (!v || !v.wochen || v.wochen.length === 0) {
+        if (hinweisEl) hinweisEl.innerHTML = '<div style="font-size:13px;color:#64748b;">Noch keine Projektdaten in 3_Vorschau_Auslastung hinterlegt.</div>';
         return;
       }
-      var kumuliert = 0;
-      var r = 64, cx = 80, cy = 80, umfang = 2 * Math.PI * r;
-      var circles = '';
-      var legende = '<div class="legend">';
-
-      items.forEach(function(item, idx) {
-        var farbe = FARBEN[idx % FARBEN.length];
-        var anteil = item.value / total;
-        var laenge = anteil * umfang;
-        var offset = -kumuliert * umfang;
-        kumuliert += anteil;
-        circles += '<circle r="' + r + '" cx="' + cx + '" cy="' + cy + '" fill="transparent" stroke="' + farbe + '" stroke-width="26" stroke-dasharray="' + laenge + ' ' + umfang + '" stroke-dashoffset="' + offset + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"></circle>';
-        legende += '<div class="leg-item"><span><span class="dot" style="background:' + farbe + '"></span>' + item.label + '</span><b>' + item.value + einheit + ' (' + Math.round(anteil * 100) + '%)</b></div>';
-      });
-      legende += '</div>';
-
-      var svg = '<svg width="150" height="150" viewBox="0 0 160 160" style="flex-shrink:0;">' + circles +
-        '<text x="80" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">' + (Math.round(total * 10) / 10) + einheit + '</text>' +
-        '<text x="80" y="94" text-anchor="middle" font-size="10" fill="#64748b">Gesamt</text></svg>';
-      document.getElementById(containerId).innerHTML = svg + legende;
+      if (standEl) standEl.textContent = 'Stand: ' + (v.aktualisiertAm || '');
+      if (hinweisEl) {
+        hinweisEl.innerHTML = v.naechsteLuecke
+          ? '<div class="radar-alert">🚨 Auslastungs-Warnung: Ab ' + v.naechsteLuecke + ' wird die Auslastung dünn – jetzt in Kalle Kalk Angebote nachschieben!</div>'
+          : '<div class="radar-ok">✅ Gute Grundauslastung in den nächsten 10 Wochen!</div>';
+      }
+      if (gridEl) {
+        gridEl.innerHTML = v.wochen.map(function(w) {
+          var projTxt = w.projekteInKw.length > 0
+            ? w.projekteInKw.map(function(p) { return (p.status === 'BEAUFTRAGT' ? '🟢 ' : '🟡 ') + p.projekt + ' (' + p.tage + 'd)'; }).join('<br>')
+            : '<span style="color:#94a3b8;">Noch frei</span>';
+          var warnTxt = (w.warnungen && w.warnungen.length > 0)
+            ? '<div class="kw-warn">' + w.warnungen.join('<br>') + '</div>'
+            : '';
+          return '<div class="kw-box">' +
+            '<div class="kw-head"><span>' + w.kw + '</span><span>' + w.auslastungProzent + '%</span></div>' +
+            '<div style="color:#64748b;">' + w.zeitraum + '</div>' +
+            '<div class="bar-wrap"><div class="bar-fix" style="width:' + w.fixProzent + '%"></div><div class="bar-ang" style="width:' + w.angebotProzent + '%"></div></div>' +
+            '<div style="margin-top:4px; line-height:1.3;">' + projTxt + '</div>' +
+            '<div class="kw-wetter">' + w.wetterAmpel + '</div>' +
+            warnTxt +
+          '</div>';
+        }).join('');
+      }
     }
 
     function laden(forceRefresh) {
@@ -1029,16 +922,7 @@
       document.getElementById('kpi-url').innerText = d.dashboard.offeneUrlaube;
       document.getElementById('kpi-tic').innerText = d.dashboard.offeneTickets + ' / ' + d.tickets.length;
 
-      var selKasse = document.getElementById('kasse-projekt');
-      if (selKasse) {
-        var vorher = selKasse.value;
-        var ausfProjekte = (d.einsatzAuswahl || []).filter(function(p) { return p.bereich === '01_Ausfuehrung'; });
-        selKasse.innerHTML = ausfProjekte.map(function(p) { return '<option value="' + p.projekt + '">' + p.projekt + '</option>'; }).join('');
-        if (vorher) selKasse.value = vorher;
-      }
-
-      baueKreisdiagramm('chart-baustellen', d.dashboard.baustellenChart, ' h');
-      baueKreisdiagramm('chart-zeit', d.dashboard.zeitChart, ' h');
+      render6MonatsRadarCockpit(d.vorschau6M);
 
       var topBanner = [];
       if (d.abwesendHeute && d.abwesendHeute.length > 0) {
@@ -1083,7 +967,7 @@
       document.getElementById('tbl-container').innerHTML = (d.containerListe && d.containerListe.length > 0) ? hBox : '<tr><td style="padding:16px;color:#64748b;">Keine Container-Vorgänge.</td></tr>';
 
       if (d.einsatzSheetUrl) document.getElementById('lnk-einsatz-sheet').href = d.einsatzSheetUrl;
-  var auswahlHtml = '';
+      var auswahlHtml = '';
       (d.einsatzAuswahl || []).forEach(function(p) {
         var pClean = (p.projekt || '').replace(/'/g, "");
         var bClean = (p.beschreibung || '').replace(/'/g, "");
@@ -1120,7 +1004,7 @@
         }).join('') : '<span style="color:#64748b; font-size:13px;">Keine AV-Dateien gefunden.</span>';
       }
 
-      var hPlan = '<tr><th>Datum</th><th>Tag</th><th>Kolonne / Transport</th><th>Baustelle</th><th>Arbeitsauftrag</th><th>Werkzeug / Material</th><th>Aktion</th></tr>';
+      var hPlan = '<tr><th>Datum</th><th>Tag</th><th>Mitarbeiter / Transport</th><th>Baustelle</th><th>Arbeitsauftrag</th><th>Werkzeug / Material</th><th>Aktion</th></tr>';
       (d.einsatzAuftraege || []).forEach(function(a) {
         var dat = (a['Datum'] || '').replace(/'/g, "");
         var tag = (a['Tag'] || '').replace(/'/g, "");
@@ -1155,7 +1039,7 @@
           '<td>' + r['Netto (€)'] + '</td><td><b>' + r['Brutto (€)'] + '</b></td><td><span class="badge ' + badgeCls + '">' + st + '</span></td><td>' + aktionen + '</td></tr>';
       });
       document.getElementById('tbl-rechnungen').innerHTML = hRech;
-     
+
       var h1 = '<tr><th>ID</th><th>Modul</th><th>Projekt</th><th>Status</th><th>Protokoll</th><th>PDF</th><th>Aktion</th></tr>';
       d.auftraege.forEach(function(r) {
         var pdfLink = r['Link Ergebnis-PDF / Sheet'] ? '<a class="btn btn-gray" href="' + r['Link Ergebnis-PDF / Sheet'] + '" target="_blank">📄 PDF</a>' : '–';
@@ -1261,7 +1145,7 @@
     }
 
     function auftraegeAnChatPosten() {
-      if (!confirm("Alle Arbeitsaufträge jetzt in die Google Kalender eintragen & für 06:30 Uhr freigeben?")) return;
+      if (!confirm("Alle Arbeitsaufträge jetzt in die 5 Einzelkalender eintragen?")) return;
       callBackend('posteArbeitsauftraegeAusCockpit', [], function(res) { meldung(res); });
     }
 
@@ -1318,19 +1202,11 @@
       callBackend('bearbeiteUrlaubsantrag', [row, status], function(res) { meldung(res); laden(true); });
     }
 
-    function berechneNaechstenMontag_() {
-      var d = new Date();
-      var diff = (1 - d.getDay() + 7) % 7;
-      if (diff === 0) diff = 7;
-      d.setDate(d.getDate() + diff);
-      return d;
-    }
-
     function formatDatumDe_(d) {
       return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear();
     }
 
-   function toggleEinheitChip(btn) {
+    function toggleEinheitChip(btn) {
       var aktiv = btn.classList.contains('btn-blue');
       btn.classList.toggle('btn-blue', !aktiv);
       btn.classList.toggle('btn-gray', aktiv);
@@ -1351,9 +1227,7 @@
         var val = b.getAttribute('data-val').toLowerCase();
         var vorname = val.split(' ')[0];
         var match = (low.indexOf(val) !== -1) ||
-                    (vorname.length >= 4 && low.indexOf(vorname) !== -1) ||
-                    (low.indexOf('kolonne 1') !== -1 && (vorname === 'philipp' || vorname === 'frank')) ||
-                    (low.indexOf('kolonne 2') !== -1 && (vorname === 'jürgen' || vorname === 'thomas'));
+                    (vorname.length >= 4 && low.indexOf(vorname) !== -1);
         b.classList.toggle('btn-blue', match);
         b.classList.toggle('btn-gray', !match);
       });
@@ -1362,7 +1236,7 @@
 
     function oeffneAuftragModal(row, dat, tag, kol, bau, auf, wkz) {
       var startTag = new Date();
-      startTag.setDate(startTag.getDate() + 1); // Standard: Morgen!
+      startTag.setDate(startTag.getDate() + 1);
       if (startTag.getDay() === 6) startTag.setDate(startTag.getDate() + 2);
       if (startTag.getDay() === 0) startTag.setDate(startTag.getDate() + 1);
 
@@ -1391,11 +1265,6 @@
       document.getElementById('auftrag-modal').classList.remove('hidden');
     }
 
-    function setzeModalTag(dStr, tKurz) {
-      document.getElementById('mod-datum').value = dStr;
-      document.getElementById('mod-tag').value = tKurz;
-    }
-
     function schliesseAuftragModal() {
       document.getElementById('auftrag-modal').classList.add('hidden');
     }
@@ -1415,11 +1284,17 @@
 
     function avInMontagUebernehmen(projekt, beschreibung) {
       callBackend('holeAvDetailsZuProjekt', [projekt], function(av) {
-        oeffneAuftragModal(0, '', 'Mo', 'Kolonne 1 (Philipp/Frank)', projekt, av.auftrag || beschreibung, av.material || 'Transporter: ');
+        oeffneAuftragModal(0, '', 'Mo', 'Philipp Sturm, Frank Geisler', projekt, av.auftrag || beschreibung, av.material || 'Transporter: ');
       });
     }
 
-   function angebotJetztBeauftragen(projektName) {
+    function projektInfoBearbeiten(projektName, altText) {
+      var neu = prompt("Kurzbeschreibung für '" + projektName + "':", altText || "");
+      if (neu === null) return;
+      callBackend('speichereProjektKurzbeschreibungImCockpit', [projektName, neu], function(res) { meldung(res); laden(true); });
+    }
+
+    function angebotJetztBeauftragen(projektName) {
       if (!confirm("Angebot '" + projektName + "' als BEAUFTRAGT übernehmen und kompletten Ordner von 02_Angebote nach 01_Ausfuehrung verschieben?")) return;
       meldung("🚚 Verschiebe '" + projektName + "' nach 01_Ausfuehrung...");
       callBackend('angebotBeauftragtVerschiebenImCockpit', [projektName], function(res) {
@@ -1554,57 +1429,58 @@
     if (SK_AUTH_PIN) {
       submitSkLogin(true);
     }
+
     async function sendeAnFastBill(projektName, rechnungsNr, btn) {
-        if (!confirm("Rechnung " + rechnungsNr + " (" + projektName.trim() + ") als Entwurf inkl. PDF an FastBill übergeben?")) return;
+      if (!confirm("Rechnung " + rechnungsNr + " (" + projektName.trim() + ") als Entwurf inkl. PDF an FastBill übergeben?")) return;
 
-        var altText = btn.innerHTML;
-        btn.disabled = true;
-        btn.style.background = "#e65100";
-        btn.innerHTML = "⏳ Läuft...";
+      var altText = btn.innerHTML;
+      btn.disabled = true;
+      btn.style.background = "#e65100";
+      btn.innerHTML = "⏳ Läuft...";
 
-        var altBanner = document.getElementById("fb-ladebalken");
-        if (altBanner) altBanner.remove();
-        var banner = document.createElement("div");
-        banner.id = "fb-ladebalken";
-        banner.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#1b365d;color:#fff;padding:15px 20px;font-family:sans-serif;font-size:15px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.35);text-align:center;";
-        banner.innerHTML = "⏳ Übergabe an FastBill läuft (" + rechnungsNr + " · " + projektName.trim() + ") – Kunde, Positionen & PDF werden übertragen...";
-        document.body.appendChild(banner);
+      var altBanner = document.getElementById("fb-ladebalken");
+      if (altBanner) altBanner.remove();
+      var banner = document.createElement("div");
+      banner.id = "fb-ladebalken";
+      banner.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#1b365d;color:#fff;padding:15px 20px;font-family:sans-serif;font-size:15px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.35);text-align:center;";
+      banner.innerHTML = "⏳ Übergabe an FastBill läuft (" + rechnungsNr + " · " + projektName.trim() + ") – Kunde, Positionen & PDF werden übertragen...";
+      document.body.appendChild(banner);
 
+      try {
+        var resp = await fetch("https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec", {
+          method: "POST",
+          body: JSON.stringify({
+            aktion: "fastbill_uebergeben",
+            projekt: projektName.replace(/\s+_/g, "_").trim(),
+            rechnungsNr: rechnungsNr
+          })
+        });
+        var text = await resp.text();
+        var res;
         try {
-         var resp = await fetch("https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec", {
-            method: "POST",
-            body: JSON.stringify({
-              aktion: "fastbill_uebergeben",
-              projekt: projektName.replace(/\s+_/g, "_").trim(),
-              rechnungsNr: rechnungsNr
-            })
-          });          var text = await resp.text();
-          var res;
-          try {
-            res = JSON.parse(text);
-          } catch (parseErr) {
-            throw new Error("Server-Antwort kein JSON: " + text.substring(0, 120));
-          }
-
-          if (res.ok) {
-            btn.style.background = "#16a34a";
-            btn.innerHTML = "✅ FB OK";
-            banner.style.background = "#16a34a";
-            banner.innerHTML = "✅ Fertig! Rechnung " + (res.rechnungsNr || rechnungsNr) + " wurde als Entwurf inkl. PDF an FastBill übergeben" + (res.fastbillInvoiceId ? " (FB-ID: " + res.fastbillInvoiceId + ")" : "") + ".";
-            setTimeout(function() { if (banner) banner.remove(); }, 8000);
-          } else {
-            throw new Error(res.fehler || res.error || "Unbekannter Fehler bei FastBill-Übergabe");
-          }
-        } catch (e) {
-          btn.disabled = false;
-          btn.style.background = "#1b365d";
-          btn.innerHTML = altText;
-          banner.style.background = "#dc2626";
-          banner.innerHTML = "❌ FastBill-Fehler: " + e.message;
-          setTimeout(function() { if (banner) banner.remove(); }, 12000);
+          res = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error("Server-Antwort kein JSON: " + text.substring(0, 120));
         }
-      }
 
+        if (res.ok) {
+          btn.style.background = "#16a34a";
+          btn.innerHTML = "✅ FB OK";
+          banner.style.background = "#16a34a";
+          banner.innerHTML = "✅ Fertig! Rechnung " + (res.rechnungsNr || rechnungsNr) + " wurde als Entwurf inkl. PDF an FastBill übergeben" + (res.fastbillInvoiceId ? " (FB-ID: " + res.fastbillInvoiceId + ")" : "") + ".";
+          setTimeout(function() { if (banner) banner.remove(); }, 8000);
+        } else {
+          throw new Error(res.fehler || res.error || "Unbekannter Fehler bei FastBill-Übergabe");
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.style.background = "#1b365d";
+        btn.innerHTML = altText;
+        banner.style.background = "#dc2626";
+        banner.innerHTML = "❌ FastBill-Fehler: " + e.message;
+        setTimeout(function() { if (banner) banner.remove(); }, 12000);
+      }
+    }
   </script>
 </body>
 </html>

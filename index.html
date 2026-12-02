@@ -157,6 +157,7 @@
 
   <div class="tabs">
     <div class="tab active" onclick="zeigeTab('dashboard', this)">📊 Geld &amp; Arbeit (Start)</div>
+    <div class="tab" onclick="zeigeTab('tickets', this)">🎫 Kalle Tic <span id="badge-offene-tickets" class="badge badge-high" style="margin-left:4px;">0</span></div>
     <div class="tab" onclick="zeigeTab('einsatzplan', this)">🚜 Einsatzplan &amp; Logistik</div>
     <div class="tab" onclick="zeigeTab('container', this)">📦 Container (Kalle-Box)</div>
     <div class="tab" onclick="zeigeTab('rechnungen', this)">💶 Rechnungsbuch &amp; Kasse</div>
@@ -164,28 +165,28 @@
     <div class="tab" onclick="zeigeTab('personal', this)">⏱️ Stunden &amp; VMA</div>
     <div class="tab" onclick="zeigeTab('urlaub', this)">🏖️ Urlaub &amp; Krank</div>
     <div class="tab" onclick="zeigeTab('stempel', this)">📍 GPS &amp; Kontrolle</div>
-   </div>
+  </div>
 
   <div class="container">
     <!-- TAB 0: DASHBOARD (GELD & ARBEIT) + 6-MONATS-RADAR + NEUES ANGEBOT -->
     <div id="tab-dashboard">
       <div class="kpi-grid">
-        <div class="kpi green" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[4].click()">
+        <div class="kpi green" style="cursor:pointer;" onclick="zeigeTab('rechnungen', document.querySelectorAll('.tab')[4])">
           <div class="lbl">💶 Geld Eingang (Offen)</div>
           <div class="val" id="kpi-reoffen">–</div>
           <div class="sub" id="kpi-reueber">Überfällig: 0,00 €</div>
         </div>
-        <div class="kpi red" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[4].click()">
+        <div class="kpi red" style="cursor:pointer;" onclick="zeigeTab('rechnungen', document.querySelectorAll('.tab')[4])">
           <div class="lbl">💸 Geld Ausgang (Offen)</div>
           <div class="val" id="kpi-eingang">0,00 €</div>
           <div class="sub" id="kpi-eingang-sub">0 Lieferantenrechnungen</div>
         </div>
-        <div class="kpi" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[2].click()">
+        <div class="kpi" style="cursor:pointer;" onclick="zeigeTab('einsatzplan', document.querySelectorAll('.tab')[2])">
           <div class="lbl">🏗️ Arbeit: Aktive Baustellen</div>
           <div class="val" id="kpi-baustellen">–</div>
           <div class="sub" id="kpi-angebote-sub">Offene Angebote: –</div>
         </div>
-        <div class="kpi orange" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[3].click()">
+        <div class="kpi orange" style="cursor:pointer;" onclick="zeigeTab('container', document.querySelectorAll('.tab')[3])">
           <div class="lbl">📦 Container draußen</div>
           <div class="val" id="kpi-box">–</div>
           <div class="sub" id="kpi-box-sub">Standzeit &gt; 5 Tage: 0</div>
@@ -195,10 +196,15 @@
           <div class="val" id="kpi-renr">–</div>
           <div class="sub">Produktiv-Std.: <b id="kpi-std">–</b></div>
         </div>
-        <div class="kpi red" style="cursor:pointer;" onclick="document.querySelectorAll('.tab')[8].click()">
-          <div class="lbl">🎫 Kalle Tic / Urlaub</div>
+        <div class="kpi red" style="cursor:pointer;" onclick="zeigeTab('tickets', document.querySelectorAll('.tab')[1])">
+          <div class="lbl">🎫 Kalle Tic (Offen)</div>
           <div class="val" id="kpi-tic">–</div>
-          <div class="sub">Offene Urlaube: <b id="kpi-url">–</b></div>
+          <div class="sub">Klicken zum Öffnen</div>
+        </div>
+        <div class="kpi orange" style="cursor:pointer;" onclick="zeigeTab('urlaub', document.querySelectorAll('.tab')[7])">
+          <div class="lbl">🏖️ Offene Urlaube</div>
+          <div class="val" id="kpi-url">–</div>
+          <div class="sub">Anträge prüfen</div>
         </div>
       </div>
 
@@ -861,10 +867,12 @@
       });
     }
 
-    function zeigeTab(name, el) {
+   function zeigeTab(name, el) {
       document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
-      el.classList.add('active');
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (el) {
+        el.classList.add('active');
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
       ['dashboard','einsatzplan','container','rechnungen','auftraege','personal','urlaub','stempel','tickets'].forEach(function(id) {
         document.getElementById('tab-' + id).classList.toggle('hidden', id !== name);
       });

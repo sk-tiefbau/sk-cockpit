@@ -6,13 +6,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E3A3A">
-  <title>SK Büro-Cockpit</title>
+  <title>Kalle Chef | SK Erd- und Tiefbau GmbH</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #F6F4EF; margin: 0; color: #1E3A3A; padding-bottom: 30px; font-size: 15px; }
 
     header { background: #1E3A3A; color: #F6F4EF; padding: 14px 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(30,58,58,0.22); }
     .sk-header-left { text-align: left; }
+    .sk-brand-title { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.25; color: #FDE047; }
+    .sk-brand-sub { font-weight: 500; font-size: 13.5px; color: #E2E8E4; }
     .sk-header-center { text-align: center; max-width: 560px; }
     .sk-leitspruch { font-size: 13.5px; font-style: italic; font-weight: 600; color: #93C5FD; line-height: 1.4; }
     .sk-header-right { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
@@ -56,11 +58,13 @@
     .gantt-wrap { width: 100%; overflow-x: auto; border: 1px solid #DCD7CC; border-radius: 8px; background: #FFFFFF; }
     .gantt-table { width: 100%; border-collapse: collapse; min-width: 1450px; font-size: 12px; }
     .gantt-table th, .gantt-table td { border: 1px solid #E5E0D5; padding: 6px 5px; text-align: center; vertical-align: middle; }
-    .gantt-sticky { position: sticky; left: 0; z-index: 3; background: #FAF8F5; text-align: left !important; min-width: 215px; max-width: 215px; padding: 7px 10px !important; border-right: 2px solid #C5BEB0 !important; font-weight: 600; color: #1E3A3A; }
+    .gantt-sticky { position: sticky; left: 0; z-index: 3; background: #FAF8F5; text-align: left !important; min-width: 230px; max-width: 230px; padding: 7px 10px !important; border-right: 2px solid #C5BEB0 !important; font-weight: 600; color: #1E3A3A; cursor: pointer; }
+    .gantt-sticky:hover { background: #EFECE4; }
     .gantt-kw-head { background: #1E3A3A; color: #F6F4EF; font-weight: 700; min-width: 58px; font-size: 11.5px; }
     .gantt-kw-sub { display: block; font-weight: normal; font-size: 10px; color: #CBD5D1; }
     .gantt-cap-row td { background: #FAF8F5; font-size: 11px; font-weight: bold; }
-    .gantt-bar { display: block; height: 22px; line-height: 22px; border-radius: 5px; font-size: 11px; font-weight: 700; color: #fff; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gantt-bar { display: block; height: 24px; line-height: 24px; border-radius: 5px; font-size: 11px; font-weight: 700; color: #fff; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: transform 0.1s, opacity 0.15s; }
+    .gantt-bar:hover { opacity: 0.88; transform: scale(1.03); box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
     .gantt-bar.fix { background: #16a34a; }
     .gantt-bar.ang { background: #d97706; }
 
@@ -118,16 +122,16 @@
   </style>
 </head>
 <body>
-  <!-- === SK COCKPIT PIN-LOGIN OVERLAY === -->
+  <!-- === KALLE CHEF PIN-LOGIN OVERLAY === -->
   <div id="sk-login-overlay" style="position:fixed;inset:0;background:rgba(22,43,43,0.97);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;">
-    <div style="background:#1E3A3A;color:#F6F4EF;padding:26px 24px;border-radius:14px;width:100%;max-width:390px;box-shadow:0 20px 45px rgba(0,0,0,0.6);text-align:center;border-top:4px solid #D97706;">
-      <div style="font-size:20px;font-weight:bold;margin-bottom:4px;">SK Büro-Cockpit</div>
-      <div style="font-size:12.5px;color:#CBD5D1;margin-bottom:18px;">Bitte Namen wählen &amp; persönliche PIN eingeben</div>
+    <div style="background:#1E3A3A;color:#F6F4EF;padding:26px 24px;border-radius:14px;width:100%;max-width:390px;box-shadow:0 20px 45px rgba(0,0,0,0.6);text-align:center;border-top:4px solid #FDE047;">
+      <div style="font-size:22px;font-weight:800;color:#FDE047;margin-bottom:2px;">Kalle Chef</div>
+      <div style="font-size:12.5px;color:#CBD5D1;margin-bottom:16px;">SK Erd- und Tiefbau GmbH · Bitte PIN eingeben</div>
 
       <div style="display:flex;gap:8px;margin-bottom:16px;" id="sk-user-buttons">
-        <button type="button" onclick="selectSkUser('Tilo', this)" class="sk-u-btn selected" data-user="Tilo">Tilo</button>
-        <button type="button" onclick="selectSkUser('Sören', this)" class="sk-u-btn" data-user="Sören">Sören</button>
-        <button type="button" onclick="selectSkUser('Madeleine', this)" class="sk-u-btn" data-user="Madeleine">Madeleine</button>
+        <button type="button" onclick="selectSkUser('Tilo')" class="sk-u-btn selected" data-user="Tilo">Tilo</button>
+        <button type="button" onclick="selectSkUser('Sören')" class="sk-u-btn" data-user="Sören">Sören</button>
+        <button type="button" onclick="selectSkUser('Madeleine')" class="sk-u-btn" data-user="Madeleine">Madeleine</button>
       </div>
 
       <input id="sk-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
@@ -141,13 +145,13 @@
     </div>
   </div>
 
-  <!-- KOPFZEILE MIT FIRMEN-LEITSPRUCH IN DER MITTE -->
+  <!-- KOPFZEILE MIT HERVORGEHOBENEM NAMEN "KALLE CHEF | SK ERD- UND TIEFBAU GMBH" -->
   <header>
     <div class="sk-header-left">
-      <div style="font-size: 18px; font-weight: bold; letter-spacing: 0.3px; line-height: 1.25;">
-        SK COCKPIT <span style="font-weight: normal; font-size: 13px; color: #CBD5D1;">| SK Erd- und Tiefbau GmbH</span>
+      <div style="line-height: 1.25;">
+        <span class="sk-brand-title">Kalle Chef</span> <span class="sk-brand-sub">| SK Erd- und Tiefbau GmbH</span>
       </div>
-      <div id="cockpit-begruessung" style="font-size: 13px; font-weight: bold; color: #fde047; margin-top: 3px;"></div>
+      <div id="cockpit-begruessung" style="font-size: 13px; font-weight: bold; color: #E2E8E4; margin-top: 4px;"></div>
     </div>
 
     <div class="sk-header-center">
@@ -165,7 +169,7 @@
   <div class="sk-shell">
     <!-- LINKE PIKTOGRAMM-SEITENLEISTE (10 KALLE-MODULE + SCHNELLZUGRIFF) -->
     <aside class="sk-sidebar">
-      <button type="button" class="sk-nav-item active" data-modul="dashboard" onclick="waehleCockpitModul('dashboard', this)">
+      <button type="button" class="sk-nav-item active" data-modul="dashboard" onclick="waehleCockpitModul('dashboard')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         </span>
@@ -173,7 +177,7 @@
       </button>
 
       <!-- 1. KALLE KALK -->
-      <button type="button" class="sk-nav-item" data-modul="auftraege" onclick="waehleCockpitModul('auftraege', this)">
+      <button type="button" class="sk-nav-item" data-modul="auftraege" onclick="waehleCockpitModul('auftraege')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
         </span>
@@ -181,7 +185,7 @@
       </button>
 
       <!-- 2. KALLE BAU -->
-      <button type="button" class="sk-nav-item" data-modul="einsatzplan" onclick="waehleCockpitModul('einsatzplan', this)">
+      <button type="button" class="sk-nav-item" data-modul="einsatzplan" onclick="waehleCockpitModul('einsatzplan')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17h11l3-5h4"/><circle cx="6" cy="18" r="2.5"/><circle cx="13" cy="18" r="2.5"/><path d="M9 12V7h5l2 5"/></svg>
         </span>
@@ -189,7 +193,7 @@
       </button>
 
       <!-- 3. KALLE ZEUG -->
-      <button type="button" class="sk-nav-item" data-modul="zeug" onclick="waehleCockpitModul('zeug', this)">
+      <button type="button" class="sk-nav-item" data-modul="zeug" onclick="waehleCockpitModul('zeug')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
         </span>
@@ -197,7 +201,7 @@
       </button>
 
       <!-- 4. KALLE BOX -->
-      <button type="button" class="sk-nav-item" data-modul="container" onclick="waehleCockpitModul('container', this)">
+      <button type="button" class="sk-nav-item" data-modul="container" onclick="waehleCockpitModul('container')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8l2 10h16l2-10H2z"/><line x1="6" y1="8" x2="7" y2="18"/><line x1="18" y1="8" x2="17" y2="18"/></svg>
         </span>
@@ -205,7 +209,7 @@
       </button>
 
       <!-- 5. KALLE ZEIT -->
-      <button type="button" class="sk-nav-item" data-modul="personal" onclick="waehleCockpitModul('personal', this)">
+      <button type="button" class="sk-nav-item" data-modul="personal" onclick="waehleCockpitModul('personal')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
         </span>
@@ -213,7 +217,7 @@
       </button>
 
       <!-- 6. KALLE KASSE -->
-      <button type="button" class="sk-nav-item" data-modul="rechnungen" onclick="waehleCockpitModul('rechnungen', this)">
+      <button type="button" class="sk-nav-item" data-modul="rechnungen" onclick="waehleCockpitModul('rechnungen')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>
         </span>
@@ -221,7 +225,7 @@
       </button>
 
       <!-- 7. KALLE TIC -->
-      <button type="button" class="sk-nav-item" data-modul="tickets" onclick="waehleCockpitModul('tickets', this)">
+      <button type="button" class="sk-nav-item" data-modul="tickets" onclick="waehleCockpitModul('tickets')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         </span>
@@ -229,7 +233,7 @@
       </button>
 
       <!-- 8. KALLE SUB -->
-      <button type="button" class="sk-nav-item" data-modul="sub" onclick="waehleCockpitModul('sub', this)">
+      <button type="button" class="sk-nav-item" data-modul="sub" onclick="waehleCockpitModul('sub')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </span>
@@ -237,7 +241,7 @@
       </button>
 
       <!-- 9. KALLE FUNK -->
-      <button type="button" class="sk-nav-item" data-modul="funk" onclick="waehleCockpitModul('funk', this)">
+      <button type="button" class="sk-nav-item" data-modul="funk" onclick="waehleCockpitModul('funk')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
         </span>
@@ -245,7 +249,7 @@
       </button>
 
       <!-- 10. KALLE FIT -->
-      <button type="button" class="sk-nav-item" data-modul="fit" onclick="waehleCockpitModul('fit', this)">
+      <button type="button" class="sk-nav-item" data-modul="fit" onclick="waehleCockpitModul('fit')">
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
         </span>
@@ -273,7 +277,7 @@
     <!-- RECHTER HAUPTBEREICH -->
     <main class="sk-main">
       <div class="container">
-        <!-- KONTEXT-AKTIONSLEISTE (ERSCHEINT NUR BEIM GEWÄHLTEN MODUL) -->
+        <!-- KONTEXT-AKTIONSLEISTE -->
         <div id="sk-context-bar" class="sk-context-bar hidden"></div>
 
         <!-- TAB 0: DASHBOARD (STARTSEITE) -->
@@ -369,10 +373,10 @@
             </div>
           </div>
 
-          <!-- EIGENE KARTE: 6-MONATS-GANTT-BALKENPLAN -->
+          <!-- EIGENE KARTE: INTERAKTIVER 6-MONATS-GANTT-BALKENPLAN -->
           <div class="card" style="border-top: 4px solid #1E3A3A;">
             <div class="card-head">
-              <h2>📊 6-Monats-Gantt-Balkenplan (26 Kalenderwochen · 🟢 Beauftragt | 🟡 Angebot)</h2>
+              <h2>📊 6-Monats-Gantt-Balkenplan (26 KW · 🟢 Beauftragt | 🟡 Angebot · <span style="font-weight:normal;font-size:13px;">Balken anklicken zum Verschieben</span>)</h2>
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <span id="cockpit-radar-stand" style="font-size:12px; color:#64748b;"></span>
                 <button type="button" class="sk-btn-calm" onclick="waehleCockpitModul('einsatzplan')">🚜 Zu Einsatzplan &amp; Kalle Bau →</button>
@@ -461,7 +465,7 @@
           <div class="table-wrap"><table class="std-table" id="tbl-auftraege"></table></div>
         </div>
 
-        <!-- TAB: KALLE ZEIT (STUNDEN, VMA & STEUERBÜRO) -->
+        <!-- TAB: KALLE ZEIT -->
         <div id="tab-personal" class="card hidden">
           <div class="card-head">
             <h2>⏱️ Kalle Zeit · Stundenliste, VMA &amp; Steuerbüro</h2>
@@ -584,7 +588,50 @@
     </main>
   </div>
 
-  <!-- MODALS -->
+  <!-- MODAL: GANTT-PROJEKT VERSCHIEBEN & WOCHEN-DAUER EINSTELLEN -->
+  <div id="gantt-edit-modal" class="hidden" style="position:fixed; inset:0; background:rgba(22,43,43,0.72); z-index:240; display:flex; align-items:center; justify-content:center; padding:12px;">
+    <div style="background:#FFFFFF; border-radius:12px; max-width:460px; width:100%; padding:20px; box-shadow:0 12px 32px rgba(0,0,0,0.3); border-top: 5px solid #1E3A3A;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #E5E0D5; padding-bottom:10px; margin-bottom:14px;">
+        <h3 id="gantt-mod-titel" style="margin:0; font-size:16px; color:#1E3A3A;">📅 Projekt im Gantt-Plan verschieben</h3>
+        <button type="button" class="sk-btn-calm" style="padding:4px 10px;" onclick="schliesseGanttModal()">✖</button>
+      </div>
+      <input type="hidden" id="gantt-mod-projekt" value="">
+
+      <div style="margin-bottom:12px;">
+        <label style="display:block; font-size:12.5px; font-weight:bold; color:#3D5252; margin-bottom:5px;">1. Start-Kalenderwoche wählen:</label>
+        <select id="gantt-mod-kw" style="width:100%; padding:10px; border:1px solid #CBD5D1; border-radius:8px; font-size:14px; background:#FAF8F5; color:#1E3A3A;"></select>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="display:block; font-size:12.5px; font-weight:bold; color:#3D5252; margin-bottom:5px;">2. Projektdauer in Wochen (oder Tagen):</label>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <button type="button" class="sk-btn-calm" onclick="setzeGanttTage(3)">3 Tage</button>
+          <button type="button" class="sk-btn-calm" onclick="setzeGanttTage(5)">1 Wo. (5d)</button>
+          <button type="button" class="sk-btn-calm" onclick="setzeGanttTage(10)">2 Wo. (10d)</button>
+          <button type="button" class="sk-btn-calm" onclick="setzeGanttTage(20)">4 Wo. (20d)</button>
+          <button type="button" class="sk-btn-calm" onclick="setzeGanttTage(30)">6 Wo. (30d)</button>
+          <button type="button" class="sk-btn-calm" onclick="setzeGanttTage(35)">7 Wo. (35d)</button>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <div>
+            <span style="font-size:11.5px; color:#526666;">Wochen (à 5 Arbeitstage):</span>
+            <input type="number" step="0.5" min="0.5" max="26" id="gantt-mod-wochen" oninput="syncGanttWochenZuTagen()" style="width:100%; padding:9px; border:1px solid #CBD5D1; border-radius:8px; font-size:14px;">
+          </div>
+          <div>
+            <span style="font-size:11.5px; color:#526666;">Arbeitstage gesamt:</span>
+            <input type="number" step="1" min="1" max="130" id="gantt-mod-tage" oninput="syncGanttTageZuWochen()" style="width:100%; padding:9px; border:1px solid #CBD5D1; border-radius:8px; font-size:14px;">
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button type="button" class="sk-btn-calm" onclick="schliesseGanttModal()">Abbrechen</button>
+        <button type="button" class="sk-btn-calm primary" onclick="speichereGanttAenderung()">💾 Im Plan speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: KOLONNEN-ARBEITSAUFTRAG & AV -->
   <div id="auftrag-modal" class="hidden" style="position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:200; display:flex; align-items:center; justify-content:center; padding:12px;">
     <div style="background:#fff; border-radius:12px; max-width:620px; width:100%; padding:18px; box-shadow:0 12px 32px rgba(0,0,0,0.3); max-height:92vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
@@ -640,6 +687,7 @@
     </div>
   </div>
 
+  <!-- MODAL: RECHNUNGS-AUFMASS & PDF-NEUERZEUGUNG -->
   <div id="rechnung-modal" class="hidden" style="position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:210; display:flex; align-items:center; justify-content:center; padding:12px;">
     <div style="background:#fff; border-radius:12px; max-width:820px; width:100%; padding:18px; box-shadow:0 12px 32px rgba(0,0,0,0.3); max-height:92vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
@@ -690,6 +738,7 @@
     </div>
   </div>
 
+  <!-- MODAL: ANGEBOT VERSENDEN & DRIVE-ANHÄNGE AUSWÄHLEN -->
   <div id="angebot-versand-modal" class="hidden" style="position:fixed; inset:0; background:rgba(15,23,42,0.68); z-index:230; display:flex; align-items:center; justify-content:center; padding:12px;">
     <div style="background:#fff; border-radius:12px; max-width:660px; width:100%; padding:18px; box-shadow:0 12px 32px rgba(0,0,0,0.35); border-top: 5px solid #16a34a; max-height:92vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
@@ -750,6 +799,8 @@
     var AKTUELLE_RE_NR = '202611100';
     var KONTAKT_SUCH_TIMER = null;
     var KONTAKT_TREFFER_CACHE = [];
+    var GANTT_WOCHEN_CACHE = [];
+    var GANTT_PROJEKTE_MAP = {};
 
     function toggleNeuesProjektForm() {
       var card = document.getElementById('neues-projekt-card');
@@ -1050,7 +1101,15 @@
       setTimeout(function() { t.style.display = 'none'; }, 5000);
     }
 
-    /* === GANTT-BALKENPLAN RENDERER (PROJEKTE ALS ZEILEN, 26 KW ALS SPALTEN) === */
+    function formatDauerLabel(tage) {
+      if (tage >= 5) {
+        var wo = Math.round((tage / 5) * 10) / 10;
+        return String(wo).replace('.', ',') + ' Wo.';
+      }
+      return tage + 'd';
+    }
+
+    /* === INTERAKTIVER GANTT-BALKENPLAN RENDERER === */
     function render6MonatsGanttCockpit(v) {
       var standEl = document.getElementById('cockpit-radar-stand');
       var hinweisEl = document.getElementById('cockpit-radar-hinweis');
@@ -1060,6 +1119,7 @@
         if (ganttBox) ganttBox.innerHTML = '';
         return;
       }
+      GANTT_WOCHEN_CACHE = v.wochen;
       if (standEl) standEl.textContent = 'Stand: ' + (v.aktualisiertAm || '');
       if (hinweisEl) {
         hinweisEl.innerHTML = v.naechsteLuecke
@@ -1067,7 +1127,6 @@
           : '<div class="radar-ok">✅ Gute Grundauslastung in den nächsten 10 Wochen!</div>';
       }
 
-      // Eindeutige Projekte über alle 26 Wochen einsammeln
       var projMap = {};
       var projReihenfolge = [];
       v.wochen.forEach(function(w, wIdx) {
@@ -1078,7 +1137,7 @@
               status: p.status,
               tageProKw: {},
               gesamtTage: 0,
-              startKw: wIdx
+              startKwIdx: wIdx
             };
             projReihenfolge.push(p.projekt);
           }
@@ -1087,23 +1146,22 @@
           if (p.status === 'BEAUFTRAGT') projMap[p.projekt].status = 'BEAUFTRAGT';
         });
       });
+      GANTT_PROJEKTE_MAP = projMap;
 
       var html = '<table class="gantt-table"><thead><tr>' +
-        '<th class="gantt-sticky" style="background:#1E3A3A;color:#F6F4EF;">Projekt / Bauvorhaben</th>';
+        '<th class="gantt-sticky" style="background:#1E3A3A;color:#F6F4EF;cursor:default;">Projekt / Bauvorhaben (klicken)</th>';
       v.wochen.forEach(function(w) {
         html += '<th class="gantt-kw-head">' + w.kw + '<span class="gantt-kw-sub">' + w.zeitraum + '</span></th>';
       });
       html += '</tr></thead><tbody>';
 
-      // Zeile 1: Auslastung in %
-      html += '<tr class="gantt-cap-row"><td class="gantt-sticky">📊 Auslastung (10 Kol.-Tage/Wo)</td>';
+      html += '<tr class="gantt-cap-row"><td class="gantt-sticky" style="cursor:default;">📊 Auslastung (10 Kol.-Tage/Wo)</td>';
       v.wochen.forEach(function(w) {
         var col = w.auslastungProzent > 100 ? '#dc2626' : (w.auslastungProzent >= 70 ? '#16a34a' : '#d97706');
         html += '<td style="color:' + col + ';">' + w.auslastungProzent + '%</td>';
       });
       html += '</tr>';
 
-      // Projekt-Zeilen mit horizontalen Gantt-Balken
       if (projReihenfolge.length === 0) {
         html += '<tr><td colspan="' + (v.wochen.length + 1) + '" style="padding:14px;color:#64748b;">Keine eingeplanten Projekte in der 6-Monats-Vorschau.</td></tr>';
       } else {
@@ -1111,14 +1169,17 @@
           var p = projMap[pName];
           var istFix = p.status === 'BEAUFTRAGT';
           var icon = istFix ? '🟢' : '🟡';
-          html += '<tr><td class="gantt-sticky" title="' + pName + '">' + icon + ' ' + pName +
-            ' <span style="font-size:11px;font-weight:normal;color:#64748b;">(' + p.gesamtTage + 'd)</span></td>';
+          var pSafe = pName.replace(/'/g, "\\'");
+          var dauerTxt = formatDauerLabel(p.gesamtTage);
+
+          html += '<tr><td class="gantt-sticky" onclick="oeffneGanttModal(\'' + pSafe + '\')" title="Klicken zum Verschieben oder Verlängern">' +
+            icon + ' ' + pName + ' <span style="font-size:11px;font-weight:normal;color:#526666;">(' + dauerTxt + ') ✏️</span></td>';
 
           v.wochen.forEach(function(w, wIdx) {
             var tage = p.tageProKw[wIdx] || 0;
             if (tage > 0) {
               var cls = istFix ? 'fix' : 'ang';
-              html += '<td style="padding:3px 2px;"><span class="gantt-bar ' + cls + '" title="' + pName + ' (' + w.kw + ': ' + tage + ' Tage)">' + tage + 'd</span></td>';
+              html += '<td style="padding:3px 2px;"><span class="gantt-bar ' + cls + '" onclick="oeffneGanttModal(\'' + pSafe + '\')" title="Klicken: ' + pName + ' verschieben / Dauer ändern">' + formatDauerLabel(tage) + '</span></td>';
             } else {
               html += '<td></td>';
             }
@@ -1131,12 +1192,60 @@
       if (ganttBox) ganttBox.innerHTML = html;
     }
 
+    function oeffneGanttModal(projektName) {
+      var p = GANTT_PROJEKTE_MAP[projektName];
+      if (!p) return;
+      document.getElementById('gantt-mod-projekt').value = projektName;
+      document.getElementById('gantt-mod-titel').innerText = '📅 ' + projektName + ' planen';
+
+      var kwSel = document.getElementById('gantt-mod-kw');
+      kwSel.innerHTML = GANTT_WOCHEN_CACHE.map(function(w, idx) {
+        var sel = (idx === p.startKwIdx) ? 'selected' : '';
+        return '<option value="' + w.startIso + '" ' + sel + '>' + w.kw + ' (' + w.zeitraum + ')</option>';
+      }).join('');
+
+      setzeGanttTage(p.gesamtTage || 5);
+      document.getElementById('gantt-edit-modal').classList.remove('hidden');
+    }
+
+    function schliesseGanttModal() {
+      document.getElementById('gantt-edit-modal').classList.add('hidden');
+    }
+
+    function setzeGanttTage(tage) {
+      var t = Math.max(1, Number(tage) || 5);
+      document.getElementById('gantt-mod-tage').value = t;
+      document.getElementById('gantt-mod-wochen').value = Math.round((t / 5) * 10) / 10;
+    }
+
+    function syncGanttWochenZuTagen() {
+      var wo = parseFloat(document.getElementById('gantt-mod-wochen').value) || 1;
+      document.getElementById('gantt-mod-tage').value = Math.max(1, Math.round(wo * 5));
+    }
+
+    function syncGanttTageZuWochen() {
+      var t = parseInt(document.getElementById('gantt-mod-tage').value, 10) || 1;
+      document.getElementById('gantt-mod-wochen').value = Math.round((t / 5) * 10) / 10;
+    }
+
+    function speichereGanttAenderung() {
+      var projekt = document.getElementById('gantt-mod-projekt').value;
+      var startIso = document.getElementById('gantt-mod-kw').value;
+      var tage = parseInt(document.getElementById('gantt-mod-tage').value, 10) || 5;
+      schliesseGanttModal();
+      meldung('⏳ Verschiebe ' + projekt + ' im Gantt-Plan...');
+      callBackend('aktualisiereGanttProjektImCockpit', [projekt, startIso, tage], function(res) {
+        meldung(res);
+        laden(true);
+      });
+    }
+
     function laden(forceRefresh) {
-      meldung(forceRefresh ? '🔄 Aktualisiere Live-Daten...' : '⚡ Lade Cockpit...');
+      meldung(forceRefresh ? '🔄 Aktualisiere Live-Daten...' : '⚡ Lade Kalle Chef...');
       callBackend('ladeCockpitDatenSchnell', [Boolean(forceRefresh)], function(d) {
         render(d);
       }, function(err) {
-        alert('Fehler beim Laden der Cockpit-Daten: ' + err.message);
+        alert('Fehler beim Laden der Daten: ' + err.message);
       });
     }
 

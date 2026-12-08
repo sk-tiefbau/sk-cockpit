@@ -11,10 +11,13 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #F6F4EF; margin: 0; color: #1E3A3A; padding-bottom: 30px; font-size: 15px; }
 
-    header { background: #1E3A3A; color: #F6F4EF; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(30,58,58,0.22); flex-wrap: wrap; }
-    header h1 { margin: 0; font-size: 18px; line-height: 1.25; }
+    header { background: #1E3A3A; color: #F6F4EF; padding: 14px 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(30,58,58,0.22); }
+    .sk-header-left { text-align: left; }
+    .sk-header-center { text-align: center; max-width: 560px; }
+    .sk-leitspruch { font-size: 13.5px; font-style: italic; font-weight: 600; color: #93C5FD; line-height: 1.4; }
+    .sk-header-right { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
 
-    .sk-shell { display: flex; min-height: calc(100vh - 76px); }
+    .sk-shell { display: flex; min-height: calc(100vh - 82px); }
     .sk-sidebar { width: 255px; background: #1E3A3A; color: #F6F4EF; padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; box-shadow: 2px 0 8px rgba(30,58,58,0.12); border-top: 1px solid rgba(246,244,239,0.12); }
     .sk-nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; cursor: pointer; color: #E2E8E4; text-decoration: none; font-weight: 600; font-size: 14.5px; transition: all 0.15s; border: 1px solid transparent; background: transparent; width: 100%; text-align: left; }
     .sk-nav-item:hover { background: rgba(246,244,239,0.12); color: #FFFFFF; }
@@ -26,20 +29,23 @@
     .sk-main { flex: 1; padding: 18px 22px; min-width: 0; }
     .sk-context-bar { background: #FFFFFF; border: 1px solid #DCD7CC; border-left: 5px solid #1E3A3A; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
+    /* EINHEITLICHE RUHIGE SCHNELLSTART- & STATUSZEILE (KEINE GROSSEN KACHELN, KEINE BUNTEN BUTTONS) */
+    .sk-top-bar { background: #FFFFFF; border: 1px solid #DCD7CC; border-radius: 10px; padding: 11px 15px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; box-shadow: 0 1px 3px rgba(30,58,58,0.06); }
+    .sk-btn-calm { background: #F6F4EF; color: #1E3A3A; border: 1px solid #C5BEB0; padding: 8px 13px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
+    .sk-btn-calm:hover { background: #E9E4D8; border-color: #1E3A3A; }
+    .sk-btn-calm.primary { background: #1E3A3A; color: #F6F4EF; border-color: #1E3A3A; }
+    .sk-btn-calm.primary:hover { background: #2A4F4F; }
+
+    .sk-status-line { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; padding: 8px 14px; background: #FAF8F5; border: 1px solid #E5E0D5; border-radius: 8px; font-size: 13px; color: #3D5252; align-items: center; }
+    .sk-status-item { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .sk-status-item:hover { text-decoration: underline; color: #1E3A3A; }
+    .sk-status-dot { color: #CBD5D1; }
+
     .subtabs { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 2px solid #DCD7CC; padding-bottom: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .subtab { background: #E9E4D8; color: #1E3A3A; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
     .subtab.active { background: #1E3A3A; color: #F6F4EF; }
 
     .container { max-width: 1360px; margin: auto; }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .kpi { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(30,58,58,0.08); border: 1px solid #E5E0D5; border-left: 4px solid #1E3A3A; }
-    .kpi.orange { border-left-color: #D97706; }
-    .kpi.green { border-left-color: #16a34a; }
-    .kpi.red { border-left-color: #dc2626; }
-    .kpi .val { font-size: 21px; font-weight: bold; margin: 4px 0; color: #1E3A3A; }
-    .kpi .lbl { font-size: 11.5px; color: #526666; text-transform: uppercase; font-weight: bold; }
-    .kpi .sub { font-size: 12px; color: #475569; }
 
     .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(30,58,58,0.08); border: 1px solid #E5E0D5; margin-bottom: 16px; }
     .card-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E5E0D5; padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
@@ -57,10 +63,10 @@
     .kw-wetter { font-size: 10.5px; color: #475569; margin-top: 3px; }
     .kw-warn { font-size: 10.5px; color: #b91c1c; font-weight: 600; margin-top: 3px; }
 
-    .stamm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
-    .stamm-grid label { display: block; font-size: 12.5px; font-weight: bold; color: #3D5252; margin-bottom: 4px; }
+    .stamm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; }
+    .stamm-grid label { display: block; font-size: 12px; font-weight: bold; color: #3D5252; margin-bottom: 4px; }
     .stamm-grid input, .stamm-grid select { width: 100%; padding: 10px 12px; border: 1px solid #CBD5D1; border-radius: 8px; font-size: 14px; background: #fff; color: #1E3A3A; }
-    .preview-bar { margin-top: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .preview-bar { margin-top: 12px; background: #FAF8F5; border: 1px solid #DCD7CC; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .kontakt-dropdown { position: relative; }
     .kontakt-treffer { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #94a3b8; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); z-index: 80; max-height: 220px; overflow-y: auto; }
@@ -99,6 +105,11 @@
     .sk-u-btn { flex: 1; padding: 11px 8px; border-radius: 8px; border: 2px solid #3D5252; background: #162B2B; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; transition: all 0.15s; }
     .sk-u-btn.selected { border-color: #22c55e; background: #14532d; }
 
+    @media (max-width: 1050px) {
+      header { grid-template-columns: 1fr; text-align: center; }
+      .sk-header-left, .sk-header-right { text-align: center; justify-content: center; }
+    }
+    @media (max-width: 950px) { .stamm-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 820px) {
       .sk-shell { flex-direction: column; }
       .sk-sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 8px; }
@@ -108,7 +119,6 @@
       .sk-main { padding: 12px 10px; }
       .card { padding: 13px; border-radius: 8px; }
       .stamm-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
     }
   </style>
 </head>
@@ -136,17 +146,24 @@
     </div>
   </div>
 
-  <!-- SCHLANKE KOPFZEILE -->
+  <!-- KOPFZEILE MIT FIRMEN-LEITSPRUCH IN DER MITTE -->
   <header>
-    <div>
-      <div style="font-size: 19px; font-weight: bold; letter-spacing: 0.4px; line-height: 1.25;">
-        SK COCKPIT – Kommandozentrale <span style="font-weight: normal; font-size: 13.5px; color: #CBD5D1;">| SK Erd- und Tiefbau GmbH</span>
+    <div class="sk-header-left">
+      <div style="font-size: 18px; font-weight: bold; letter-spacing: 0.3px; line-height: 1.25;">
+        SK COCKPIT <span style="font-weight: normal; font-size: 13px; color: #CBD5D1;">| SK Erd- und Tiefbau GmbH</span>
       </div>
-      <div id="cockpit-begruessung" style="font-size: 13.5px; font-weight: bold; color: #fde047; margin-top: 4px;"></div>
+      <div id="cockpit-begruessung" style="font-size: 13px; font-weight: bold; color: #fde047; margin-top: 3px;"></div>
     </div>
-    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+
+    <div class="sk-header-center">
+      <div class="sk-leitspruch">
+        „Technik soll dem Menschen dienen – nicht umgekehrt.<br>Starkes Team, kluges Werkzeug – gemeinsam bauen wir Zukunft.“
+      </div>
+    </div>
+
+    <div class="sk-header-right">
       <button class="btn btn-indigo" onclick="ablageJetztSortieren()">🗂️ <span>Meine Ablage sortieren</span></button>
-      <button class="btn btn-amber" onclick="laden(true)">🔄 <span>Aktualisieren</span></button>
+      <button class="btn btn-gray" onclick="laden(true)">🔄 <span>Aktualisieren</span></button>
     </div>
   </header>
 
@@ -157,7 +174,7 @@
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         </span>
-        <span>Start / Übersicht<span class="sk-nav-sub">Geld, Radar &amp; Heute</span></span>
+        <span>Start / Übersicht<span class="sk-nav-sub">Tagesblick &amp; Radar</span></span>
       </button>
 
       <!-- 1. KALLE KALK -->
@@ -264,63 +281,102 @@
         <!-- KONTEXT-AKTIONSLEISTE (ERSCHEINT NUR BEIM GEWÄHLTEN MODUL) -->
         <div id="sk-context-bar" class="sk-context-bar hidden"></div>
 
-        <!-- TAB 0: DASHBOARD (AUFGERÄUMTE STARTSEITE) -->
+        <!-- TAB 0: DASHBOARD (STARTSEITE) -->
         <div id="tab-dashboard">
-          <!-- SCHLANKER SCHNELLSTART-BALKEN (STATT GROSSER FORMULAR-WAND) -->
-          <div class="card" style="border-left: 5px solid #16a34a; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <div>
-              <b style="font-size: 15.5px; color: #1E3A3A;">Schnellstart Büro</b>
-              <span style="font-size: 13px; color: #526666; margin-left: 8px;">Nächste Projekt-Nr.: <b id="start-proj-nr">26-107</b></span>
+          <!-- EINHEITLICHE RUHIGE SCHNELLSTART-ZEILE -->
+          <div class="sk-top-bar">
+            <div style="font-size:14px; color:#1E3A3A;">
+              <b>Schnellstart Büro</b> · Nächste Projekt-Nr.: <b id="lbl-naechste-pnr">26-107</b>
             </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button class="btn btn-green" style="font-size: 14px; padding: 10px 16px;" onclick="oeffneNeuesProjektModal()">➕ Neues Angebot / Projekt anlegen</button>
-              <button class="btn btn-amber" onclick="briefkopfKopieErstellen()">📝 Briefkopf-Vorlage</button>
-              <a id="lnk-generator" class="btn btn-gray" href="#" target="_blank">📊 Generator</a>
-              <a id="lnk-rechnungsbuch-top" class="btn btn-gray" href="#" target="_blank">💶 Rechnungsbuch</a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="sk-btn-calm primary" onclick="toggleNeuesProjektForm()">🆕 Neues Angebot / Projekt anlegen</button>
+              <button type="button" class="sk-btn-calm" onclick="briefkopfKopieErstellen()">📝 Briefkopf-Vorlage</button>
+              <a id="lnk-generator" class="sk-btn-calm" href="#" target="_blank">📊 Generator</a>
+              <a id="lnk-rechnungsbuch-top" class="sk-btn-calm" href="#" target="_blank">💶 Rechnungsbuch (Excel)</a>
             </div>
           </div>
 
-          <div id="neu-projekt-linkbox" class="hidden" style="margin-bottom:14px; background:#f0fdf4; border:1px solid #86efac; padding:10px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span id="neu-projekt-text" style="font-weight:bold; font-size:13.5px; color:#166534;"></span>
-            <a id="neu-projekt-url" class="btn btn-green" href="#" target="_blank">📂 Projektordner in 02_Angebote öffnen</a>
+          <!-- EINZIGE RUHIGE STATUSZEILE (OHNE GROSSE KACHELN) -->
+          <div class="sk-status-line">
+            <span class="sk-status-item" onclick="waehleCockpitModul('rechnungen')">💶 Offen: <b id="kpi-reoffen">–</b> <span id="kpi-reueber"></span></span>
+            <span class="sk-status-dot">•</span>
+            <span class="sk-status-item" onclick="waehleCockpitModul('rechnungen')">💸 Ausgang: <b id="kpi-eingang">0,00 €</b></span>
+            <span class="sk-status-dot">•</span>
+            <span class="sk-status-item" onclick="waehleCockpitModul('einsatzplan')">🏗️ Baustellen: <b id="kpi-baustellen">–</b></span>
+            <span class="sk-status-dot">•</span>
+            <span class="sk-status-item" onclick="waehleCockpitModul('container')">📦 Boxen: <b id="kpi-box">–</b></span>
+            <span class="sk-status-dot">•</span>
+            <span class="sk-status-item" onclick="waehleCockpitModul('tickets')">🎫 Tickets: <b id="kpi-tic">–</b></span>
+            <span class="sk-status-dot">•</span>
+            <span class="sk-status-item" onclick="waehleCockpitModul('urlaub')">🏖️ Urlaub: <b id="kpi-url">–</b></span>
+            <span class="sk-status-dot">•</span>
+            <span class="sk-status-item" onclick="rechnungsNummerAnpassen()">🔢 RE-Nr.: <b id="kpi-renr">–</b> ✏️</span>
           </div>
 
-          <!-- KOMPAKTE KENNZAHLEN -->
-          <div class="kpi-grid">
-            <div class="kpi green" style="cursor:pointer;" onclick="waehleCockpitModul('rechnungen')">
-              <div class="lbl">💶 Geld Eingang (Offen)</div>
-              <div class="val" id="kpi-reoffen">–</div>
-              <div class="sub" id="kpi-reueber">Überfällig: 0,00 €</div>
+          <!-- NEUES PROJEKT / ANGEBOT ANLEGEN (KLAPPBAR, DAMIT DIE STARTSEITE NOCH RUHIGER IST) -->
+          <div id="neues-projekt-card" class="card hidden" style="border-top: 4px solid #1E3A3A;">
+            <div class="card-head">
+              <h2>🆕 Neues Angebot / Projekt anlegen (immer in 02_Angebote · inkl. Stammdaten)</h2>
+              <button type="button" class="sk-btn-calm" onclick="toggleNeuesProjektForm()">✖ Schließen</button>
             </div>
-            <div class="kpi red" style="cursor:pointer;" onclick="waehleCockpitModul('rechnungen')">
-              <div class="lbl">💸 Geld Ausgang (Offen)</div>
-              <div class="val" id="kpi-eingang">0,00 €</div>
-              <div class="sub" id="kpi-eingang-sub">0 Lieferantenrechnungen</div>
+
+            <div class="stamm-grid">
+              <div class="kontakt-dropdown">
+                <label>Auftraggeber (Firma / Name) * 🔍 Kontakte</label>
+                <input type="text" id="stamm-kunde" placeholder="Tippen für Google-Kontakte..." oninput="kundeEingabeSuche()">
+                <div id="kontakt-treffer-box" class="kontakt-treffer hidden"></div>
+              </div>
+              <div>
+                <label>Ansprechpartner</label>
+                <input type="text" id="stamm-ansprechpartner" placeholder="z. B. Herr Putzi">
+              </div>
+              <div>
+                <label>Kurztitel / Bauvorhaben *</label>
+                <input type="text" id="stamm-kurztitel" placeholder="z. B. Zaunbau Tierpark" oninput="aktualisiereVorschau()">
+              </div>
+              <div>
+                <label>Steuerschlüssel *</label>
+                <select id="stamm-steuer">
+                  <option value="19">Normale Rechnung (19 % MwSt.)</option>
+                  <option value="13b">Bauleistung (§ 13b UStG · 0 %)</option>
+                </select>
+              </div>
+              <div>
+                <label>Straße &amp; Hausnummer</label>
+                <input type="text" id="stamm-strasse" placeholder="z. B. Hauptstraße 12">
+              </div>
+              <div style="display:grid; grid-template-columns: 95px 1fr; gap:8px;">
+                <div>
+                  <label>PLZ</label>
+                  <input type="text" id="stamm-plz" placeholder="06686">
+                </div>
+                <div>
+                  <label>Ort *</label>
+                  <input type="text" id="stamm-ort" placeholder="z. B. Lützen" oninput="aktualisiereVorschau()">
+                </div>
+              </div>
+              <div>
+                <label>E-Mail (für Angebot &amp; Rechnung)</label>
+                <input type="email" id="stamm-email" placeholder="kunde@beispiel.de">
+              </div>
+              <div>
+                <label>Telefon</label>
+                <input type="text" id="stamm-telefon" placeholder="0171 ...">
+              </div>
             </div>
-            <div class="kpi" style="cursor:pointer;" onclick="waehleCockpitModul('einsatzplan')">
-              <div class="lbl">🏗️ Aktive Baustellen</div>
-              <div class="val" id="kpi-baustellen">–</div>
-              <div class="sub" id="kpi-angebote-sub">Offene Angebote: –</div>
+
+            <div class="preview-bar">
+              <div>
+                <span style="font-size:12px; color:#475569;">Ordner in <b>02_Angebote</b>: </span>
+                <b id="gen-vorschau" style="font-size:15px; color:#1E3A3A;">26-107 ...</b>
+                <span id="gen-counter" style="font-size:12px; font-weight:bold; color:#1E3A3A; margin-left:8px;">6 / 21 Zeichen</span>
+              </div>
+              <button class="sk-btn-calm primary" onclick="projektMitStammdatenAnlegen()">🚀 Angebot-Ordner &amp; Stammdaten anlegen</button>
             </div>
-            <div class="kpi orange" style="cursor:pointer;" onclick="waehleCockpitModul('container')">
-              <div class="lbl">📦 Container draußen</div>
-              <div class="val" id="kpi-box">–</div>
-              <div class="sub" id="kpi-box-sub">Standzeit &gt; 5 Tage: 0</div>
-            </div>
-            <div class="kpi" style="cursor:pointer;" onclick="rechnungsNummerAnpassen()">
-              <div class="lbl">🔢 Nächste RE-Nr. ✏️</div>
-              <div class="val" id="kpi-renr">–</div>
-              <div class="sub">Produktiv-Std.: <b id="kpi-std">–</b></div>
-            </div>
-            <div class="kpi red" style="cursor:pointer;" onclick="waehleCockpitModul('tickets')">
-              <div class="lbl">🎫 Kalle Tic (Offen)</div>
-              <div class="val" id="kpi-tic">–</div>
-              <div class="sub">Klicken zum Öffnen</div>
-            </div>
-            <div class="kpi orange" style="cursor:pointer;" onclick="waehleCockpitModul('urlaub')">
-              <div class="lbl">🏖️ Offene Urlaube</div>
-              <div class="val" id="kpi-url">–</div>
-              <div class="sub">Anträge prüfen</div>
+
+            <div id="neu-projekt-linkbox" class="hidden" style="margin-top:10px; background:#eff6ff; border:1px solid #bfdbfe; padding:10px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span id="neu-projekt-text" style="font-weight:bold; font-size:13.5px;"></span>
+              <a id="neu-projekt-url" class="sk-btn-calm primary" href="#" target="_blank">📂 Projektordner in 02_Angebote öffnen</a>
             </div>
           </div>
 
@@ -352,13 +408,13 @@
             <div id="av-vorlagen-liste" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:10px;"></div>
           </div>
 
-          <div class="card" style="border-top: 4px solid #f59e0b;">
+          <div class="card" style="border-top: 4px solid #1E3A3A;">
             <div class="card-head">
               <h2>☑️ 1. Projekte für die nächsten 14 Tage auswählen</h2>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <a id="lnk-einsatz-sheet" class="btn btn-gray" href="#" target="_blank">📊 Planungs-Sheet</a>
-                <button class="btn btn-green" onclick="auswahlSpeichern()">💾 Auswahl speichern</button>
-                <button class="btn btn-amber" onclick="wocheAutoPlanen()">🤖 Woche automatisch planen</button>
+                <a id="lnk-einsatz-sheet" class="sk-btn-calm" href="#" target="_blank">📊 Planungs-Sheet</a>
+                <button class="sk-btn-calm" onclick="auswahlSpeichern()">💾 Auswahl speichern</button>
+                <button class="sk-btn-calm primary" onclick="wocheAutoPlanen()">🤖 Woche automatisch planen</button>
               </div>
             </div>
             <p style="font-size:13px; color:#475569; margin-top:0;">Hake hier die <b>Projekte</b> an und tippe auf <b>„🤖 Woche automatisch planen“</b>:</p>
@@ -369,13 +425,13 @@
             <div class="card-head">
               <h2>📋 2. Tages-Arbeitsaufträge, Wetter-AV &amp; 5 Einzelkalender</h2>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-gray" onclick="kalleRegelBeibringen()">🧠 Kalle Regel beibringen</button>
-                <button class="btn" onclick="oeffneAuftragModal('', '', 'Philipp Sturm', '', '', 'Transporter: ')">➕ Philipp</button>
-                <button class="btn" onclick="oeffneAuftragModal('', '', 'Frank Geisler', '', '', 'Transporter: ')">➕ Frank</button>
-                <button class="btn" onclick="oeffneAuftragModal('', '', 'Jürgen Gerhardt', '', '', 'Transporter: ')">➕ Jürgen</button>
-                <button class="btn" onclick="oeffneAuftragModal('', '', 'Thomas Schreiber', '', '', 'Transporter: ')">➕ Thomas</button>
-                <button class="btn" onclick="oeffneAuftragModal('', '', 'Tilo Bau', '', '', 'Transporter: ')">➕ Tilo</button>
-                <button class="btn btn-green" onclick="auftraegeAnChatPosten()">✅ Geprüft &amp; in 5 Einzelkalender freigeben</button>
+                <button class="sk-btn-calm" onclick="kalleRegelBeibringen()">🧠 Kalle Regel beibringen</button>
+                <button class="sk-btn-calm" onclick="oeffneAuftragModal('', '', 'Philipp Sturm', '', '', 'Transporter: ')">➕ Philipp</button>
+                <button class="sk-btn-calm" onclick="oeffneAuftragModal('', '', 'Frank Geisler', '', '', 'Transporter: ')">➕ Frank</button>
+                <button class="sk-btn-calm" onclick="oeffneAuftragModal('', '', 'Jürgen Gerhardt', '', '', 'Transporter: ')">➕ Jürgen</button>
+                <button class="sk-btn-calm" onclick="oeffneAuftragModal('', '', 'Thomas Schreiber', '', '', 'Transporter: ')">➕ Thomas</button>
+                <button class="sk-btn-calm" onclick="oeffneAuftragModal('', '', 'Tilo Bau', '', '', 'Transporter: ')">➕ Tilo</button>
+                <button class="sk-btn-calm primary" onclick="auftraegeAnChatPosten()">✅ Geprüft &amp; in 5 Einzelkalender freigeben</button>
               </div>
             </div>
             <div class="table-wrap"><table id="tbl-einsatzplan"></table></div>
@@ -383,13 +439,13 @@
         </div>
 
         <!-- TAB: CONTAINERDIENST & KALLE-BOX -->
-        <div id="tab-container" class="card hidden" style="border-top: 4px solid #f59e0b;">
+        <div id="tab-container" class="card hidden" style="border-top: 4px solid #1E3A3A;">
           <div class="card-head">
             <h2>📦 Containerdienst, Schüttgüter &amp; Online-Bestellungen (Kalle Box)</h2>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <a class="btn btn-amber" href="https://sk-tiefbau.github.io/kalle-box/" target="_blank">📦 Kalle Box App öffnen</a>
-              <a id="lnk-box-webapp" class="btn btn-green hidden" href="#" target="_blank">🌐 Online-Bestellformular</a>
-              <a id="lnk-box-sheet" class="btn btn-gray" href="#" target="_blank">📊 Kalle_Box_Log</a>
+              <a class="sk-btn-calm primary" href="https://sk-tiefbau.github.io/kalle-box/" target="_blank">📦 Kalle Box App öffnen</a>
+              <a id="lnk-box-webapp" class="sk-btn-calm hidden" href="#" target="_blank">🌐 Online-Bestellformular</a>
+              <a id="lnk-box-sheet" class="sk-btn-calm" href="#" target="_blank">📊 Kalle_Box_Log</a>
             </div>
           </div>
           <div class="table-wrap"><table id="tbl-container"></table></div>
@@ -401,8 +457,8 @@
             <div class="card-head">
               <h2>💶 Rechnungsausgangsbuch (2026)</h2>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-amber" onclick="rechnungsNummerAnpassen()">🔢 RE-Nr. ändern</button>
-                <a id="lnk-rechnungsbuch" class="btn btn-gray" href="#" target="_blank">📊 Sheet öffnen</a>
+                <button class="sk-btn-calm" onclick="rechnungsNummerAnpassen()">🔢 RE-Nr. ändern</button>
+                <a id="lnk-rechnungsbuch" class="sk-btn-calm" href="#" target="_blank">📊 Sheet öffnen</a>
               </div>
             </div>
             <div class="table-wrap"><table id="tbl-rechnungen"></table></div>
@@ -410,12 +466,11 @@
         </div>
 
         <!-- TAB: AUFTRÄGE & KALLE KALK -->
-        <div id="tab-auftraege" class="card hidden" style="border-top: 4px solid #16a34a;">
+        <div id="tab-auftraege" class="card hidden" style="border-top: 4px solid #1E3A3A;">
           <div class="card-head">
             <h2>📄 Fertige Angebote &amp; 1-Klick-Kundenübergabe (Kalle Kalk)</h2>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-green" onclick="oeffneNeuesProjektModal()">➕ Neues Angebot / Projekt</button>
-              <a id="lnk-uebergabe" class="btn btn-gray" href="#" target="_blank">📊 Auftrags-Zentrale</a>
+              <a id="lnk-uebergabe" class="sk-btn-calm" href="#" target="_blank">📊 Auftrags-Zentrale</a>
             </div>
           </div>
           <div class="table-wrap"><table id="tbl-auftraege"></table></div>
@@ -426,8 +481,8 @@
           <div class="card-head">
             <h2>⏱️ Kalle Zeit · Stundenliste, VMA &amp; Steuerbüro</h2>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <a id="lnk-personal" class="btn btn-gray" href="#" target="_blank">📊 Stunden-Sheet</a>
-              <button class="btn btn-green" onclick="steuerbueroSenden()">📧 An Steuerbüro</button>
+              <a id="lnk-personal" class="sk-btn-calm" href="#" target="_blank">📊 Stunden-Sheet</a>
+              <button class="sk-btn-calm primary" onclick="steuerbueroSenden()">📧 An Steuerbüro</button>
             </div>
           </div>
           <div class="subtabs">
@@ -444,7 +499,7 @@
         <div id="tab-urlaub" class="card hidden">
           <div class="card-head">
             <h2>🏖️ Urlaubs- &amp; Krankheitsanträge</h2>
-            <a id="lnk-urlaub" class="btn btn-gray" href="#" target="_blank">📊 Urlaubs-Tabelle</a>
+            <a id="lnk-urlaub" class="sk-btn-calm" href="#" target="_blank">📊 Urlaubs-Tabelle</a>
           </div>
           <div class="table-wrap"><table id="tbl-urlaub"></table></div>
         </div>
@@ -465,15 +520,15 @@
           <div class="card-head">
             <h2>🎫 Kalle Tic · Mängel &amp; Aufgaben</h2>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn" onclick="neuesTicketDialog()">➕ Neues Ticket</button>
-              <a id="lnk-tickets" class="btn btn-gray" href="#" target="_blank">📊 Ticket-Sheet</a>
+              <button class="sk-btn-calm primary" onclick="neuesTicketDialog()">➕ Neues Ticket</button>
+              <a id="lnk-tickets" class="sk-btn-calm" href="#" target="_blank">📊 Ticket-Sheet</a>
             </div>
           </div>
           <div class="table-wrap"><table id="tbl-tickets"></table></div>
         </div>
 
         <!-- TAB: KALLE ZEUG (FUHRPARK, GERÄTE & WERKZEUG) -->
-        <div id="tab-zeug" class="card hidden" style="border-top: 4px solid #D97706;">
+        <div id="tab-zeug" class="card hidden" style="border-top: 4px solid #1E3A3A;">
           <div class="card-head">
             <h2>🚜 Kalle Zeug · Fuhrpark, Bagger, Geräte &amp; Werkzeug</h2>
             <span class="badge">Maschinen- &amp; Geräteübersicht</span>
@@ -482,8 +537,8 @@
             Hier laufen Fahrzeugzuordnung (3-Achs Volvo, 14t MAN, Multicar, Transporter), Bagger-Einsätze, Rüttelplatten, Laser und Werkzeug-Ladelisten zusammen.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="waehleCockpitModul('einsatzplan')">🚜 Zu Einsatzplan &amp; Fahrzeug-Disposition</button>
-            <button class="btn btn-amber" onclick="waehleCockpitModul('fit')">🛡️ Zu UVV- &amp; Geräte-Prüflisten (Kalle Fit)</button>
+            <button class="sk-btn-calm primary" onclick="waehleCockpitModul('einsatzplan')">🚜 Zu Einsatzplan &amp; Fahrzeug-Disposition</button>
+            <button class="sk-btn-calm" onclick="waehleCockpitModul('fit')">🛡️ Zu UVV- &amp; Geräte-Prüflisten (Kalle Fit)</button>
           </div>
         </div>
 
@@ -497,13 +552,13 @@
             Anfragen, Angebotsvergleiche und Terminabstimmung für Subunternehmer bei Auslastungsspitzen (siehe 6-Monats-Radar auf der Startseite).
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="waehleCockpitModul('dashboard')">📊 6-Monats-Auslastungsradar prüfen</button>
-            <a class="btn btn-gray" href="https://contacts.google.com" target="_blank">👤 Subunternehmer-Kontakte öffnen</a>
+            <button class="sk-btn-calm primary" onclick="waehleCockpitModul('dashboard')">📊 6-Monats-Auslastungsradar prüfen</button>
+            <a class="sk-btn-calm" href="https://contacts.google.com" target="_blank">👤 Subunternehmer-Kontakte öffnen</a>
           </div>
         </div>
 
         <!-- TAB: KALLE FUNK (SOCIAL MEDIA & WERBUNG) -->
-        <div id="tab-funk" class="card hidden" style="border-top: 4px solid #D97706;">
+        <div id="tab-funk" class="card hidden" style="border-top: 4px solid #1E3A3A;">
           <div class="card-head">
             <h2>📢 Kalle Funk · Social Media Autopilot &amp; Baustellen-Werbung</h2>
             <span class="badge badge-done">Aktiv im Google Chat</span>
@@ -512,12 +567,12 @@
             Kalle Funk erstellt automatisch Baustellen-Beiträge, 2er-Fotocollagen mit SK-Logo und Recruiting-Texte über den Kalle-Funk-Chat.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn btn-green" href="https://chat.google.com" target="_blank">💬 Kalle Funk in Google Chat öffnen</a>
+            <a class="sk-btn-calm primary" href="https://chat.google.com" target="_blank">💬 Kalle Funk in Google Chat öffnen</a>
           </div>
         </div>
 
         <!-- TAB: KALLE FIT (ARBEITSSCHUTZ, UVV & GRILL-FREITAG) -->
-        <div id="tab-fit" class="card hidden" style="border-top: 4px solid #16a34a;">
+        <div id="tab-fit" class="card hidden" style="border-top: 4px solid #1E3A3A;">
           <div class="card-head">
             <h2>🛡️ Kalle Fit · Arbeitsschutz, UVV-Prüflisten &amp; Grill-Freitag-Schulungen</h2>
             <span class="badge badge-done">BG BAU &amp; Unterweisung</span>
@@ -526,90 +581,22 @@
             <div style="background:#FAF8F5; border:1px solid #DCD7CC; border-radius:8px; padding:14px;">
               <h3 style="margin:0 0 6px 0; font-size:15px;">🎬 1. Grill-Freitag (15-Min-Schulung)</h3>
               <p style="font-size:13px; color:#475569; margin:0 0 10px 0;">Kurze Praxis-Videos &amp; Einweisungen am Monitor (z. B. Schachtanbindung, Grabenverbau, Anschlagen von Lasten) mit Teilnehmer-Haken.</p>
-              <button class="btn btn-green" onclick="meldung('🎬 Kalle Fit Schulungs-Modul wird im nächsten Ausbauschritt angebunden.')">▶️ Präsentation / Video starten</button>
+              <button class="sk-btn-calm primary" onclick="meldung('🎬 Kalle Fit Schulungs-Modul wird im nächsten Ausbauschritt angebunden.')">▶️ Präsentation / Video starten</button>
             </div>
             <div style="background:#FAF8F5; border:1px solid #DCD7CC; border-radius:8px; padding:14px;">
               <h3 style="margin:0 0 6px 0; font-size:15px;">🔧 2. Geräte- &amp; UVV-Prüflisten</h3>
               <p style="font-size:13px; color:#475569; margin:0 0 10px 0;">Prüffristen für Bagger, Rüttelplatten, Stampfer, Leitern, Anschlagmittel und Laser auf einen Blick.</p>
-              <button class="btn" onclick="meldung('🔧 UVV-Prüfliste wird aus Drive verknüpft.')">📋 Prüflisten öffnen</button>
+              <button class="sk-btn-calm" onclick="meldung('🔧 UVV-Prüfliste wird aus Drive verknüpft.')">📋 Prüflisten öffnen</button>
             </div>
             <div style="background:#FAF8F5; border:1px solid #DCD7CC; border-radius:8px; padding:14px;">
               <h3 style="margin:0 0 6px 0; font-size:15px;">📢 3. Neuerungen &amp; Sicherheits-Infos</h3>
               <p style="font-size:13px; color:#475569; margin:0 0 10px 0;">Aktuelle BG-BAU-Hinweise, neue Maschinen im Fuhrpark und saisonale Schutzmaßnahmen.</p>
-              <button class="btn btn-amber" onclick="neuesTicketDialog()">➕ Sicherheits-Info / Aufgabe anlegen</button>
+              <button class="sk-btn-calm" onclick="neuesTicketDialog()">➕ Sicherheits-Info / Aufgabe anlegen</button>
             </div>
           </div>
         </div>
       </div>
     </main>
-  </div>
-
-  <!-- NEUES POP-UP MODAL: NEUES ANGEBOT / PROJEKT ANLEGEN -->
-  <div id="neues-projekt-modal" class="hidden" style="position:fixed; inset:0; background:rgba(22,43,43,0.72); z-index:240; display:flex; align-items:center; justify-content:center; padding:14px;">
-    <div style="background:#FFFFFF; border-radius:14px; max-width:720px; width:100%; padding:22px; box-shadow:0 16px 40px rgba(0,0,0,0.35); border-top:5px solid #16a34a; max-height:92vh; overflow-y:auto;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #E5E0D5; padding-bottom:12px; margin-bottom:16px;">
-        <h3 style="margin:0; font-size:18px; color:#1E3A3A;">🆕 Neues Angebot / Projekt anlegen (in 02_Angebote)</h3>
-        <button type="button" class="btn btn-gray" style="padding:5px 11px; min-height:32px;" onclick="schliesseNeuesProjektModal()">✖</button>
-      </div>
-
-      <div class="stamm-grid">
-        <div class="kontakt-dropdown">
-          <label>Auftraggeber (Firma / Name) * 🔍 Kontakte</label>
-          <input type="text" id="stamm-kunde" placeholder="Tippen für Google-Kontakte..." oninput="kundeEingabeSuche()">
-          <div id="kontakt-treffer-box" class="kontakt-treffer hidden"></div>
-        </div>
-        <div>
-          <label>Ansprechpartner</label>
-          <input type="text" id="stamm-ansprechpartner" placeholder="z. B. Herr Putzi">
-        </div>
-        <div>
-          <label>Kurztitel / Bauvorhaben *</label>
-          <input type="text" id="stamm-kurztitel" placeholder="z. B. Zaunbau Tierpark" oninput="aktualisiereVorschau()">
-        </div>
-        <div>
-          <label>Steuerschlüssel *</label>
-          <select id="stamm-steuer">
-            <option value="19">Normale Rechnung (19 % MwSt.)</option>
-            <option value="13b">Bauleistung (§ 13b UStG · 0 %)</option>
-          </select>
-        </div>
-        <div>
-          <label>Straße &amp; Hausnummer</label>
-          <input type="text" id="stamm-strasse" placeholder="z. B. Hauptstraße 12">
-        </div>
-        <div style="display:grid; grid-template-columns: 100px 1fr; gap:8px;">
-          <div>
-            <label>PLZ</label>
-            <input type="text" id="stamm-plz" placeholder="06686">
-          </div>
-          <div>
-            <label>Ort *</label>
-            <input type="text" id="stamm-ort" placeholder="z. B. Lützen" oninput="aktualisiereVorschau()">
-          </div>
-        </div>
-        <div>
-          <label>E-Mail (für Angebot &amp; Rechnung)</label>
-          <input type="email" id="stamm-email" placeholder="kunde@beispiel.de">
-        </div>
-        <div>
-          <label>Telefon</label>
-          <input type="text" id="stamm-telefon" placeholder="0171 ...">
-        </div>
-      </div>
-
-      <div class="preview-bar">
-        <div>
-          <span style="font-size:12.5px; color:#475569;">Ordner in <b>02_Angebote</b>: </span>
-          <b id="gen-vorschau" style="font-size:15px; color:#1E3A3A;">26-107 ...</b>
-          <span id="gen-counter" style="font-size:12px; font-weight:bold; color:#16a34a; margin-left:8px;">6 / 21 Zeichen</span>
-        </div>
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
-        <button type="button" class="btn btn-gray" onclick="schliesseNeuesProjektModal()">Abbrechen</button>
-        <button type="button" class="btn btn-green" style="font-size:14.5px; padding:10px 18px;" onclick="projektMitStammdatenAnlegen()">🚀 Angebot-Ordner &amp; Stammdaten anlegen</button>
-      </div>
-    </div>
   </div>
 
   <!-- MODAL 1: KOLONNEN-ARBEITSAUFTRAG & AV -->
@@ -812,17 +799,9 @@
     var KONTAKT_TREFFER_CACHE = [];
     var GEMINI_DOCS_CACHE = [];
 
-    function oeffneNeuesProjektModal() {
-      aktualisiereVorschau();
-      document.getElementById('neues-projekt-modal').classList.remove('hidden');
-      setTimeout(function() {
-        var inp = document.getElementById('stamm-kunde');
-        if (inp) inp.focus();
-      }, 60);
-    }
-
-    function schliesseNeuesProjektModal() {
-      document.getElementById('neues-projekt-modal').classList.add('hidden');
+    function toggleNeuesProjektForm() {
+      var card = document.getElementById('neues-projekt-card');
+      if (card) card.classList.toggle('hidden');
     }
 
     function selectSkUser(name, btnEl) {
@@ -993,7 +972,7 @@
       document.getElementById('gen-vorschau').innerText = gekuerzt;
       var cnt = document.getElementById('gen-counter');
       cnt.innerText = gekuerzt.length + ' / 21 Zeichen' + (roh.length > 21 ? ' (gekürzt)' : '');
-      cnt.style.color = roh.length > 21 ? '#d97706' : '#16a34a';
+      cnt.style.color = roh.length > 21 ? '#d97706' : '#1E3A3A';
     }
 
     function projektMitStammdatenAnlegen() {
@@ -1013,7 +992,6 @@
         return alert('Bitte mindestens Auftraggeber, Ort oder Kurztitel eingeben!');
       }
 
-      schliesseNeuesProjektModal();
       meldung('⏳ Lege Angebot-Ordner in 02_Angebote & Stammdaten an...');
       callBackend('erstelleProjektMitStammdaten', [daten], function(res) {
         meldung(res.meldung);
@@ -1022,8 +1000,8 @@
         });
         document.getElementById('stamm-steuer').value = '19';
         AKTUELLE_PROJEKT_NR = res.naechsteNr;
-        var spNr = document.getElementById('start-proj-nr');
-        if (spNr) spNr.innerText = AKTUELLE_PROJEKT_NR;
+        var lblPnr = document.getElementById('lbl-naechste-pnr');
+        if (lblPnr) lblPnr.innerText = res.naechsteNr;
         aktualisiereVorschau();
         if (res.url) {
           var box = document.getElementById('neu-projekt-linkbox');
@@ -1053,10 +1031,6 @@
       callBackend('erstelleBriefkopfKopieAusCockpit', [betreff], function(res) {
         meldung(res.meldung);
         if (res.url) {
-          var box = document.getElementById('neu-projekt-linkbox');
-          box.classList.remove('hidden');
-          document.getElementById('neu-projekt-text').innerText = '📝 Neue Briefkopf-Kopie: ' + res.name;
-          document.getElementById('neu-projekt-url').href = res.url;
           window.open(res.url, '_blank');
         }
       });
@@ -1079,22 +1053,22 @@
       if (name === 'rechnungen') {
         bar.innerHTML = '<div><b>💶 Kalle Kasse &amp; Rechnungen</b><div style="font-size:12px;color:#526666;">Rechnungsausgangsbuch, VOB-Abrechnung &amp; FastBill-Übergabe</div></div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<a class="btn btn-green" href="https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec" target="_top">🚀 Kalle Kasse App öffnen</a>' +
-          '<button class="btn btn-amber" onclick="rechnungsNummerAnpassen()">🔢 RE-Nr. anpassen</button>' +
+          '<a class="sk-btn-calm primary" href="https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec" target="_top">🚀 Kalle Kasse App öffnen</a>' +
+          '<button class="sk-btn-calm" onclick="rechnungsNummerAnpassen()">🔢 RE-Nr. anpassen</button>' +
           '</div>';
         bar.classList.remove('hidden');
       } else if (name === 'personal' || name === 'urlaub' || name === 'stempel') {
         bar.innerHTML = '<div><b>⏱️ Kalle Zeit · Personal, Urlaub &amp; Steuerbüro</b></div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<button class="btn ' + (name === 'personal' ? 'btn-green' : 'btn-gray') + '" onclick="waehleCockpitModul(\'personal\')">⏱️ Stunden &amp; VMA</button>' +
-          '<button class="btn ' + (name === 'urlaub' ? 'btn-green' : 'btn-gray') + '" onclick="waehleCockpitModul(\'urlaub\')">🏖️ Urlaub &amp; Krank</button>' +
-          '<button class="btn ' + (name === 'stempel' ? 'btn-green' : 'btn-gray') + '" onclick="waehleCockpitModul(\'stempel\')">📍 GPS &amp; Tageskontrolle</button>' +
+          '<button class="sk-btn-calm ' + (name === 'personal' ? 'primary' : '') + '" onclick="waehleCockpitModul(\'personal\')">⏱️ Stunden &amp; VMA</button>' +
+          '<button class="sk-btn-calm ' + (name === 'urlaub' ? 'primary' : '') + '" onclick="waehleCockpitModul(\'urlaub\')">🏖️ Urlaub &amp; Krank</button>' +
+          '<button class="sk-btn-calm ' + (name === 'stempel' ? 'primary' : '') + '" onclick="waehleCockpitModul(\'stempel\')">📍 GPS &amp; Tageskontrolle</button>' +
           '</div>';
         bar.classList.remove('hidden');
       } else if (name === 'auftraege') {
         bar.innerHTML = '<div><b>🧮 Kalle Kalk · Angebote &amp; Kalkulation</b></div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<a class="btn btn-green" href="https://script.google.com/macros/s/AKfycbwYhPaTibES9CtiejBetpfZmrW96TraiK4ECUox8VuFryT7KG2i_IF3MoXbWoFbwvejCw/exec" target="_top">🧮 Kalle Kalk Werkbank öffnen</a>' +
+          '<a class="sk-btn-calm primary" href="https://script.google.com/macros/s/AKfycbwYhPaTibES9CtiejBetpfZmrW96TraiK4ECUox8VuFryT7KG2i_IF3MoXbWoFbwvejCw/exec" target="_top">🧮 Kalle Kalk Werkbank öffnen</a>' +
           '</div>';
         bar.classList.remove('hidden');
       } else {
@@ -1170,8 +1144,8 @@
     function render(d) {
       if (d.naechsteProjektNr) {
         AKTUELLE_PROJEKT_NR = d.naechsteProjektNr;
-        var spNr = document.getElementById('start-proj-nr');
-        if (spNr) spNr.innerText = AKTUELLE_PROJEKT_NR;
+        var lblPnr = document.getElementById('lbl-naechste-pnr');
+        if (lblPnr) lblPnr.innerText = d.naechsteProjektNr;
         aktualisiereVorschau();
       }
       if (d.links) {
@@ -1197,16 +1171,12 @@
         AKTUELLE_RE_NR = d.rechInfo.naechsteReNr;
         document.getElementById('kpi-renr').innerText = d.rechInfo.naechsteReNr;
         document.getElementById('kpi-reoffen').innerText = d.rechInfo.offenBrutto;
-        document.getElementById('kpi-reueber').innerText = 'Überfällig: ' + d.rechInfo.ueberfaellig;
+        document.getElementById('kpi-reueber').innerText = '(Überfällig: ' + d.rechInfo.ueberfaellig + ')';
         document.getElementById('kpi-eingang').innerText = d.rechInfo.eingangOffen || '0,00 €';
-        document.getElementById('kpi-eingang-sub').innerText = (d.rechInfo.eingangAnzahl || 0) + ' offene Eingangsrechnungen';
       }
 
-      document.getElementById('kpi-baustellen').innerText = (d.dashboard.aktiveBaustellen || 0) + ' Baustellen';
-      document.getElementById('kpi-angebote-sub').innerText = 'Offene Angebote: ' + (d.dashboard.offeneAngebote || 0);
+      document.getElementById('kpi-baustellen').innerText = (d.dashboard.aktiveBaustellen || 0) + ' aktiv';
       document.getElementById('kpi-box').innerText = d.dashboard.aktiveContainer || 0;
-      document.getElementById('kpi-box-sub').innerText = 'Standzeit > 5 Tage: ' + (d.dashboard.ueberfaelligeContainer || 0);
-      document.getElementById('kpi-std').innerText = d.dashboard.gesamtProduktiv + ' h';
       document.getElementById('kpi-url').innerText = d.dashboard.offeneUrlaube;
       document.getElementById('kpi-tic').innerText = d.dashboard.offeneTickets + ' / ' + d.tickets.length;
 

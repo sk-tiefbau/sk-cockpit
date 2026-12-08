@@ -29,7 +29,7 @@
     .sk-main { flex: 1; padding: 18px 22px; min-width: 0; }
     .sk-context-bar { background: #FFFFFF; border: 1px solid #DCD7CC; border-left: 5px solid #1E3A3A; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-    /* EINHEITLICHE RUHIGE SCHNELLSTART- & STATUSZEILE (KEINE GROSSEN KACHELN, KEINE BUNTEN BUTTONS) */
+    /* EINHEITLICHE RUHIGE SCHNELLSTART- & STATUSZEILE */
     .sk-top-bar { background: #FFFFFF; border: 1px solid #DCD7CC; border-radius: 10px; padding: 11px 15px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; box-shadow: 0 1px 3px rgba(30,58,58,0.06); }
     .sk-btn-calm { background: #F6F4EF; color: #1E3A3A; border: 1px solid #C5BEB0; padding: 8px 13px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
     .sk-btn-calm:hover { background: #E9E4D8; border-color: #1E3A3A; }
@@ -72,12 +72,6 @@
     .kontakt-treffer { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #94a3b8; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); z-index: 80; max-height: 220px; overflow-y: auto; }
     .kontakt-item { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; cursor: pointer; font-size: 13px; }
     .kontakt-item:hover { background: #eff6ff; }
-
-    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-    .worker { border: 1px solid #DCD7CC; border-radius: 8px; padding: 12px 14px; background: #FAF8F5; }
-    .worker.krank { border-color: #fca5a5; background: #fef2f2; }
-    .worker.urlaub { border-color: #fde047; background: #fefce8; }
-    .worker-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
 
     .badge { padding: 4px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; background: #E2ECE9; color: #1E3A3A; display: inline-block; }
     .badge-open { background: #fef08a; color: #854d0e; }
@@ -174,7 +168,7 @@
         <span class="sk-pikto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         </span>
-        <span>Start / Übersicht<span class="sk-nav-sub">Tagesblick &amp; Radar</span></span>
+        <span>Start / Übersicht<span class="sk-nav-sub">6-Monats-Auslastung</span></span>
       </button>
 
       <!-- 1. KALLE KALK -->
@@ -296,7 +290,7 @@
             </div>
           </div>
 
-          <!-- EINZIGE RUHIGE STATUSZEILE (OHNE GROSSE KACHELN) -->
+          <!-- EINZIGE RUHIGE STATUSZEILE -->
           <div class="sk-status-line">
             <span class="sk-status-item" onclick="waehleCockpitModul('rechnungen')">💶 Offen: <b id="kpi-reoffen">–</b> <span id="kpi-reueber"></span></span>
             <span class="sk-status-dot">•</span>
@@ -313,7 +307,7 @@
             <span class="sk-status-item" onclick="rechnungsNummerAnpassen()">🔢 RE-Nr.: <b id="kpi-renr">–</b> ✏️</span>
           </div>
 
-          <!-- NEUES PROJEKT / ANGEBOT ANLEGEN (KLAPPBAR, DAMIT DIE STARTSEITE NOCH RUHIGER IST) -->
+          <!-- NEUES PROJEKT / ANGEBOT ANLEGEN (KLAPPBAR) -->
           <div id="neues-projekt-card" class="card hidden" style="border-top: 4px solid #1E3A3A;">
             <div class="card-head">
               <h2>🆕 Neues Angebot / Projekt anlegen (immer in 02_Angebote · inkl. Stammdaten)</h2>
@@ -380,21 +374,17 @@
             </div>
           </div>
 
-          <!-- 6-MONATS-AUSLASTUNGS-DASHBOARD (26 KW) -->
+          <!-- EIGENE KARTE: 6-MONATS-AUSLASTUNGS-DASHBOARD (OHNE KANBAN-KARTEN UNTENDRUNTER) -->
           <div class="card" style="border-top: 4px solid #1E3A3A;">
             <div class="card-head">
               <h2>📊 6-Monats-Auslastungs-Dashboard (26 Kalenderwochen · 🟢 Beauftragt | 🟡 Angebot | Brücken Kalle Sub &amp; Zeug)</h2>
-              <span id="cockpit-radar-stand" style="font-size:12px; color:#64748b;"></span>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span id="cockpit-radar-stand" style="font-size:12px; color:#64748b;"></span>
+                <button type="button" class="sk-btn-calm" onclick="waehleCockpitModul('einsatzplan')">👷 Wer macht was? (Kalle Bau) →</button>
+              </div>
             </div>
             <div id="cockpit-radar-hinweis"></div>
             <div id="cockpit-kw-grid" class="kw-grid"></div>
-          </div>
-
-          <!-- WER MACHT WAS? -->
-          <div class="card">
-            <div class="card-head"><h2>👷 Wer macht was? (Heute, 5 Einzelkalender, Urlaub &amp; Krank)</h2></div>
-            <div id="kalender-heute-box" style="margin-bottom:12px;"></div>
-            <div class="team-grid" id="wer-macht-was"></div>
           </div>
         </div>
 
@@ -1181,34 +1171,6 @@
       document.getElementById('kpi-tic').innerText = d.dashboard.offeneTickets + ' / ' + d.tickets.length;
 
       render6MonatsRadarCockpit(d.vorschau6M);
-
-      var topBanner = [];
-      if (d.abwesendHeute && d.abwesendHeute.length > 0) {
-        topBanner.push('<b>🚨 Urlaub / Krank heute:</b> ' + d.abwesendHeute.map(function(a) {
-          var cls = a.titel.toLowerCase().indexOf('krank') !== -1 ? 'badge-high' : 'badge-open';
-          return '<span class="badge ' + cls + '" style="margin:2px;">' + a.titel + '</span>';
-        }).join(' '));
-      }
-      if (d.kalenderHeute && d.kalenderHeute.length > 0) {
-        topBanner.push('<b>📅 Heutige Einsätze:</b> ' + d.kalenderHeute.map(function(ev) {
-          return '<span class="badge" style="margin:2px;">' + ev.zeit + ': ' + ev.titel + '</span>';
-        }).join(' '));
-      }
-      document.getElementById('kalender-heute-box').innerHTML = topBanner.length > 0
-        ? '<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.8;">' + topBanner.join('<br>') + '</div>'
-        : '';
-
-      var wHtml = '';
-      d.dashboard.werMachtWas.forEach(function(w) {
-        var cardCls = w.statusTyp === 'krank' ? 'worker krank' : (w.statusTyp === 'urlaub' ? 'worker urlaub' : 'worker');
-        var bCls = w.statusTyp === 'krank' ? 'badge badge-high' : (w.statusTyp === 'urlaub' ? 'badge badge-open' : 'badge');
-        wHtml += '<div class="' + cardCls + '">' +
-          '<div class="worker-top"><b>' + w.name + '</b><span class="' + bCls + '">' + w.team + '</span></div>' +
-          '<div style="font-size:13px; color:#1E3A3A; margin-bottom:4px;">🏗️ <b>' + w.baustelle + '</b></div>' +
-          '<div style="font-size:12px; color:#475569;">' + w.aufgabe + ' (' + w.datum + ')</div>' +
-          '</div>';
-      });
-      document.getElementById('wer-macht-was').innerHTML = wHtml || '<span style="color:#64748b;">Keine Einträge für heute.</span>';
 
       var hBox = '<tr><th>Box-ID</th><th>Datum</th><th>Baustelle / Kunde</th><th>Menge & Material</th><th>Fahrzeug</th><th>Standzeit</th><th>Netto</th><th>Status</th><th>Aktion</th></tr>';
       (d.containerListe || []).forEach(function(c) {

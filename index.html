@@ -2027,21 +2027,15 @@
     });
     document.getElementById('abw-modal').style.display = 'flex';
   }
-  async function speichereAbwesenheitModal() {
+async function speichereAbwesenheitModal() {
     const gewaehlt = Array.from(document.querySelectorAll('.abw-chip.active-abw')).map(c => c.getAttribute('data-name'));
     const datum = document.getElementById('abw-datum').value.trim();
     if (!gewaehlt.length) { alert('Bitte mindestens einen Mitarbeiter antippen.'); return; }
     const btn = document.getElementById('abw-save-btn');
     btn.disabled = true; btn.innerText = '⏳ Speichere...';
     try {
-      const apiUrl = (typeof COCKPIT_API_URL !== 'undefined') ? COCKPIT_API_URL : API_URL;
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'meldeAbwesenheitAusCockpit', typ: ABW_TYP, mitarbeiterListe: gewaehlt, datumStr: datum })
-      }).then(r => r.json());
-      if (!res.ok) throw new Error(res.error || 'Fehler');
-      alert(res.data || res.message || 'Gespeichert!');
+      const msg = await callApi('meldeAbwesenheitAusCockpit', { typ: ABW_TYP, mitarbeiterListe: gewaehlt, datumStr: datum });
+      alert(msg || '✅ Gespeichert!');
       document.getElementById('abw-modal').style.display = 'none';
     } catch (e) {
       alert('Fehler: ' + e.message);

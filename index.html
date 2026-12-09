@@ -421,6 +421,8 @@
                 <button class="sk-btn-calm" onclick="oeffneAuftragModal('', '', 'Thomas Schreiber', '', '', 'Transporter: ')">➕ Thomas</button>
                 <button class="sk-btn-calm" onclick="oeffneAuftragModal('', '', 'Tilo Bau', '', '', 'Transporter: ')">➕ Tilo</button>
                 <button class="sk-btn-calm" style="background:#fef3c7;border-color:#d97706;color:#92400e;" onclick="oeffneAuftragModal(0, '', '', 'Tilo Bau, 14t MAN', '', '07:30 Uhr · Transport / Bagger fahren: ', '14t MAN / 3-Achs Volvo · Lieferscheine in Kalle Box')">🚛 + Transport</button>
+                <button class="sk-btn-calm" style="background:#fee2e2;border-color:#dc2626;color:#991b1b;" onclick="oeffneAbwesenheitModal('krank')">🤒 + Krank</button>
+<button class="sk-btn-calm" style="background:#e0f2fe;border-color:#0284c7;color:#075985;" onclick="oeffneAbwesenheitModal('schlechtwetter')">🌧️ + Schlechtwetter</button>
                 <button class="sk-btn-calm primary" onclick="auftraegeAnChatPosten()">✅ Geprüft &amp; in 5 Einzelkalender freigeben</button>
               </div>
             </div>
@@ -1990,5 +1992,63 @@
       }
     }
   </script>
+  <div id="abw-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;align-items:center;justify-content:center;padding:14px;">
+  <div style="background:#fff;max-width:440px;width:100%;border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,0.25);">
+    <h3 id="abw-titel" style="margin:0 0 12px;font-size:18px;">🤒 Krankmeldung eintragen</h3>
+    <label style="display:block;font-weight:bold;font-size:13px;margin-bottom:4px;">Datum (TT.MM.JJJJ):</label>
+    <input id="abw-datum" type="text" style="width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;margin-bottom:12px;">
+    <label style="display:block;font-weight:bold;font-size:13px;margin-bottom:6px;">Wer ist betroffen? (Mehrfachauswahl möglich):</label>
+    <div id="abw-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+      <button type="button" class="sk-btn-calm abw-chip" data-name="Philipp Sturm" onclick="this.classList.toggle('active-abw')">Philipp Sturm</button>
+      <button type="button" class="sk-btn-calm abw-chip" data-name="Frank Geisler" onclick="this.classList.toggle('active-abw')">Frank Geisler</button>
+      <button type="button" class="sk-btn-calm abw-chip" data-name="Jürgen Gerhardt" onclick="this.classList.toggle('active-abw')">Jürgen Gerhardt</button>
+      <button type="button" class="sk-btn-calm abw-chip" data-name="Thomas Schreiber" onclick="this.classList.toggle('active-abw')">Thomas Schreiber</button>
+      <button type="button" class="sk-btn-calm abw-chip" data-name="Tilo Keller" onclick="this.classList.toggle('active-abw')">Tilo Keller</button>
+      <button type="button" class="sk-btn-calm" onclick="document.querySelectorAll('.abw-chip').forEach(c=>c.classList.add('active-abw'))">👥 Alle auswählen</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="sk-btn-calm" onclick="document.getElementById('abw-modal').style.display='none'">Abbrechen</button>
+      <button type="button" id="abw-save-btn" class="sk-btn-calm primary" onclick="speichereAbwesenheitModal()">✅ In Kalender speichern</button>
+    </div>
+  </div>
+</div>
+<style>
+  .abw-chip.active-abw { background:#0f172a !important; color:#fff !important; border-color:#0f172a !important; }
+</style>
+<script>
+  let ABW_TYP = 'krank';
+  function oeffneAbwesenheitModal(typ) {
+    ABW_TYP = typ;
+    document.getElementById('abw-titel').innerText = typ === 'schlechtwetter' ? '🌧️ Schlechtwetter eintragen' : '🤒 Krankmeldung eintragen';
+    const m = new Date(); m.setDate(m.getDate() + 1);
+    document.getElementById('abw-datum').value = String(m.getDate()).padStart(2,'0') + '.' + String(m.getMonth()+1).padStart(2,'0') + '.' + m.getFullYear();
+    document.querySelectorAll('.abw-chip').forEach(c => {
+      c.classList.toggle('active-abw', typ === 'schlechtwetter');
+    });
+    document.getElementById('abw-modal').style.display = 'flex';
+  }
+  async function speichereAbwesenheitModal() {
+    const gewaehlt = Array.from(document.querySelectorAll('.abw-chip.active-abw')).map(c => c.getAttribute('data-name'));
+    const datum = document.getElementById('abw-datum').value.trim();
+    if (!gewaehlt.length) { alert('Bitte mindestens einen Mitarbeiter antippen.'); return; }
+    const btn = document.getElementById('abw-save-btn');
+    btn.disabled = true; btn.innerText = '⏳ Speichere...';
+    try {
+      const apiUrl = (typeof COCKPIT_API_URL !== 'undefined') ? COCKPIT_API_URL : API_URL;
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'meldeAbwesenheitAusCockpit', typ: ABW_TYP, mitarbeiterListe: gewaehlt, datumStr: datum })
+      }).then(r => r.json());
+      if (!res.ok) throw new Error(res.error || 'Fehler');
+      alert(res.data || res.message || 'Gespeichert!');
+      document.getElementById('abw-modal').style.display = 'none';
+    } catch (e) {
+      alert('Fehler: ' + e.message);
+    } finally {
+      btn.disabled = false; btn.innerText = '✅ In Kalender speichern';
+    }
+  }
+</script>
 </body>
 </html>

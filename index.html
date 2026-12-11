@@ -1226,9 +1226,9 @@
       html += '</tbody></table>';
       if (ganttBox) ganttBox.innerHTML = html;
     }
-
-    function ganttDragStart(ev, projektName) {
+function ganttDragStart(ev, projektName) {
       GANTT_DRAG_PROJEKT = projektName;
+      document.querySelectorAll('.gantt-bar').forEach(function(b) { b.style.pointerEvents = 'none'; });
       if (ev.dataTransfer) {
         ev.dataTransfer.effectAllowed = 'move';
         ev.dataTransfer.setData('text/plain', projektName);
@@ -1237,6 +1237,7 @@
 
     function ganttDragOver(ev, cell) {
       ev.preventDefault();
+      if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
       if (cell) cell.classList.add('drag-over');
     }
 
@@ -1246,14 +1247,18 @@
 
     function ganttDropAufKw(ev, cell, rowProjekt, zielStartIso, zielKwName) {
       ev.preventDefault();
-      if (cell) cell.classList.remove('drag-over');
+      ev.stopPropagation();
+      document.querySelectorAll('.gantt-bar').forEach(function(b) { b.style.pointerEvents = 'auto'; });
+      document.querySelectorAll('.gantt-cell-drop.drag-over').forEach(function(el) { el.classList.remove('drag-over'); });
+
       var gezogenesProjekt = GANTT_DRAG_PROJEKT || (ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : '') || rowProjekt;
+      GANTT_DRAG_PROJEKT = "";
       if (!gezogenesProjekt) return;
       var p = GANTT_PROJEKTE_MAP[gezogenesProjekt];
       var tage = (p && p.gesamtTage) ? p.gesamtTage : 5;
       var pausenStr = (p && p.pausenKws && p.pausenKws.length > 0) ? p.pausenKws.join(', ') : '';
 
-      meldung('🚚 Verschiebe "' + gezogenesProjekt + '" auf ' + zielKwName + '...');
+      meldung('🚚 Verschiebe "' + gezogenesProjekt + '" (' + formatDauerLabel(tage) + ') auf ' + zielKwName + '...');
       callBackend('aktualisiereGanttProjektImCockpit', [gezogenesProjekt, zielStartIso, tage, pausenStr], function(res) {
         meldung(res.meldung || res);
         if (res && res.vorschau6M) {

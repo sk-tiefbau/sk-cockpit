@@ -1319,3 +1319,805 @@
         }
       });
     }
+    function laden(forceRefresh) {
+      meldung(forceRefresh ? '🔄 Aktualisiere Live-Daten...' : '⚡ Lade Kalle Chef...');
+      callBackend('ladeCockpitDatenSchnell', [Boolean(forceRefresh)], function(d) {
+        render(d);
+      }, function(err) {
+        alert('Fehler beim Laden der Daten: ' + err.message);
+      });
+    }
+
+    function render(d) {
+      if (d.naechsteProjektNr) {
+        AKTUELLE_PROJEKT_NR = d.naechsteProjektNr;
+        var lblPnr = document.getElementById('lbl-naechste-pnr');
+        if (lblPnr) lblPnr.innerText = d.naechsteProjektNr;
+        aktualisiereVorschau();
+      }
+      if (d.links) {
+        document.getElementById('lnk-uebergabe').href = d.links.uebergabe;
+        document.getElementById('lnk-personal').href = d.links.personal;
+        document.getElementById('lnk-urlaub').href = d.links.urlaub;
+        if (d.links.tickets) document.getElementById('lnk-tickets').href = d.links.tickets;
+        if (d.links.rechnungsbuch) {
+          document.getElementById('lnk-rechnungsbuch').href = d.links.rechnungsbuch;
+          document.getElementById('lnk-rechnungsbuch-top').href = d.links.rechnungsbuch;
+        }
+        if (d.links.generator) document.getElementById('lnk-generator').href = d.links.generator;
+        if (d.links.boxSheet) document.getElementById('lnk-box-sheet').href = d.links.boxSheet;
+        if (d.links.boxWebApp) {
+          var webBtn = document.getElementById('lnk-box-webapp');
+          webBtn.href = d.links.boxWebApp;
+          webBtn.classList.remove('hidden');
+        }
+      }
+
+      if (d.rechInfo) {
+        AKTUELLE_RE_NR = d.rechInfo.naechsteReNr;
+        document.getElementById('kpi-renr').innerText = d.rechInfo.naechsteReNr;
+        document.getElementById('kpi-reoffen').innerText = d.rechInfo.offenBrutto;
+        document.getElementById('kpi-reueber').innerText = '(Überfällig: ' + d.rechInfo.ueberfaellig + ')';
+      }
+
+      document.getElementById('kpi-url').innerText = d.dashboard.offeneUrlaube;
+      document.getElementById('kpi-tic').innerText = d.dashboard.offeneTickets + ' / ' + d.tickets.length;
+
+      render6MonatsGanttCockpit(d.vorschau6M);
+
+      var hBox = '<tr><th>Box-ID</th><th>Datum</th><th>Baustelle / Kunde</th><th>Menge & Material</th><th>Fahrzeug</th><th>Standzeit</th><th>Netto</th><th>Status</th><th>Aktion</th></tr>';
+      (d.containerListe || []).forEach(function(c) {
+        var bId = c['Box-ID'] || '';
+        var st = c['Status'] || '';
+        var badgeCls = c._istAktiv ? (c._tage > 5 ? 'badge-high' : 'badge-open') : 'badge-done';
+        var standTxt = c._istAktiv ? (c._tage + ' / 5 Tage') : '–';
+        var abholBtn = c._istAktiv ? '<button class="btn btn-green" onclick="containerAbholen(' + c._row + ', \'' + bId + '\')">✅ Abgeholt</button>' : '';
+        hBox += '<tr><td><b>' + bId + '</b></td><td>' + (c['Datum'] || '') + '</td><td><b>' + (c['Baustelle / Kunde'] || '') + '</b></td>' +
+          '<td>' + (c['Containergröße / Menge'] || '') + ' · ' + (c['Material / Abfallart'] || '') + '</td><td>' + (c['Fahrzeug'] || '') + '</td>' +
+          '<td>' + standTxt + '</td><td><b>' + (c['Betrag Netto'] || '') + '</b></td><td><span class="badge ' + badgeCls + '">' + st + '</span></td>' +
+          '<td>' + abholBtn + '</td></tr>';
+      });
+      document.getElementById('tbl-container').innerHTML = (d.containerListe && d.containerListe.length > 0) ? hBox : '<tr><td style="padding:16px;color:#64748b;">Keine Container-Vorgänge.</td></tr>';
+
+      if (d.einsatzSheetUrl) document.getElementById('lnk-einsatz-sheet').href = d.einsatzSheetUrl;
+      var auswahlHtml = '';
+      (d.einsatzAuswahl || []).forEach(function(p) {
+        var pClean = (p.projekt || '').replace(/'/g, "");
+        var bClean = (p.beschreibung || '').replace(/'/g, "");
+        var beauftragtBtn = (p.bereich === '02_Angebote')
+          ? '<button type="button" class="btn btn-green" style="padding:4px 8px; min-height:30px; font-size:11.5px; white-space:nowrap;" onclick="angebotJetztBeauftragen(\'' + pClean + '\')">✅ Beauftragt</button>'
+          : '';
+        auswahlHtml += '<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; background:#FAF8F5; border:1px solid #DCD7CC; padding:10px 12px; border-radius:8px;">' +
+          '<label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; flex:1;">' +
+          '<input type="checkbox" class="chk-projekt-14t" value="' + p.projekt + '" ' + (p.aktiv ? 'checked' : '') + ' style="width:20px; height:20px; margin-top:2px; accent-color:#16a34a;">' +
+          '<div><div style="font-weight:bold; font-size:14px;">' + p.projekt + '</div>' +
+          '<div style="font-size:11.5px; color:#64748b;">' + p.bereich + ' · Stand: ' + p.stand + '</div>' +
+          (p.beschreibung ? '<div style="font-size:12px; color:#1E3A3A; margin-top:3px;">📝 ' + p.beschreibung + '</div>' : '') +
+          '</div></label>' +
+          '<div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">' +
+          beauftragtBtn +
+          '<button type="button" class="btn btn-gray" style="padding:4px 8px; min-height:30px; font-size:12px;" onclick="projektInfoBearbeiten(\'' + pClean + '\', \'' + bClean + '\')">✏️</button>' +
+          '</div></div>';
+      });
+      document.getElementById('projekt-auswahl-liste').innerHTML = auswahlHtml;
+
+      var dlBau = document.getElementById('dl-baustellen');
+      if (dlBau) dlBau.innerHTML = (d.einsatzAuswahl || []).map(function(p) { return '<option value="' + p.projekt + '">'; }).join('');
+
+      var avBox = document.getElementById('av-vorlagen-liste');
+      if (avBox) {
+        var avListe = d.avVorlagen || [];
+        avBox.innerHTML = avListe.length > 0 ? avListe.map(function(v) {
+          var pClean = (v.projekt || '').replace(/'/g, "");
+          var bClean = (v.beschreibung || '').replace(/'/g, "");
+          return '<div style="background:#FAF8F5; border:1px solid #DCD7CC; border-radius:8px; padding:11px;">' +
+            '<div style="font-weight:bold; font-size:14px; margin-bottom:4px;">' + v.projekt + '</div>' +
+            '<div style="font-size:12px; color:#475569; margin-bottom:8px;">' + (v.protokoll || v.beschreibung) + '</div>' +
+            '<button class="btn btn-green" style="width:100%;" onclick="avInMontagUebernehmen(\'' + pClean + '\', \'' + bClean + '\')">📅 Für Montag übernehmen</button></div>';
+        }).join('') : '<span style="color:#64748b; font-size:13px;">Keine AV-Dateien gefunden.</span>';
+      }
+
+      var hPlan = '<tr><th>Datum</th><th>Tag</th><th>Mitarbeiter / Transport</th><th>Baustelle</th><th>Arbeitsauftrag</th><th>Werkzeug / Material</th><th>Aktion</th></tr>';
+      (d.einsatzAuftraege || []).forEach(function(a) {
+        var dat = (a['Datum'] || '').replace(/'/g, "");
+        var tag = (a['Tag'] || '').replace(/'/g, "");
+        var kol = (a['Kolonne / Transport'] || '').replace(/'/g, "");
+        var bau = (a['Baustelle'] || '').replace(/'/g, "");
+        var auf = (a['Kurzer Arbeitsauftrag'] || '').replace(/'/g, "");
+        var wkz = (a['Transporter-Werkzeug / Material / Ladeliste'] || '').replace(/'/g, "");
+        hPlan += '<tr><td><b>' + dat + '</b></td><td>' + tag + '</td><td><span class="badge">' + kol + '</span></td><td><b>' + bau + '</b></td>' +
+          '<td>' + auf + '</td><td style="font-size:12.5px;">' + wkz + '</td>' +
+          '<td style="white-space:nowrap;"><button class="btn btn-amber" onclick="oeffneAuftragModal(' + a._row + ', \'' + dat + '\', \'' + tag + '\', \'' + kol + '\', \'' + bau + '\', \'' + auf + '\', \'' + wkz + '\')">✏️</button>' +
+          '<button class="btn btn-red" onclick="arbeitsauftragLoeschen(' + a._row + ')">🗑️</button></td></tr>';
+      });
+      document.getElementById('tbl-einsatzplan').innerHTML = hPlan;
+
+      var hRech = '<tr><th>RE-Nr.</th><th>Datum</th><th>Fällig</th><th>Projekt</th><th>Kunde</th><th>Art</th><th>Netto</th><th>Brutto</th><th>Status</th><th>Aktionen</th></tr>';
+      (d.rechnungen || []).forEach(function(r) {
+        var st = r['Zahlungsstatus'] || '';
+        var reNr = r['Rechnungs-Nr.'] || '';
+        var isAnker = r._row === 2;
+        var badgeCls = st === 'Bezahlt' ? 'badge-done' : (st === 'Storno' ? 'badge-high' : 'badge-open');
+        var pdfBtn = r['PDF-Link'] ? '<a class="btn btn-gray" href="' + r['PDF-Link'] + '" target="_blank">📄</a>' : '';
+        var pNrClean = String(r['Projekt-Nr.'] || '').replace(/'/g, "");
+        var pNameClean = String(r['Projektname'] || '').replace(/'/g, "");
+        var aktionen = isAnker ? '<span style="font-size:11.5px;color:#64748b;">Anker</span>' :
+          '<div style="display:flex;gap:4px;">' + pdfBtn +
+          '<button class="btn" onclick="pdfAusSheetNeuErstellen(' + r._row + ', \'' + reNr + '\', \'' + pNrClean + '\', \'' + pNameClean + '\')">🔄 PDF neu</button>' +
+          '<button class="btn" style="background:#1b365d;" onclick="sendeAnFastBill(\'' + pNrClean + ' ' + pNameClean + '\',\'' + reNr + '\',this)">📤 FastBill</button>' +
+          (st !== 'Bezahlt' && st !== 'Storno' ? '<button class="btn btn-green" onclick="rechnungBezahlt(' + r._row + ')">💶 Bezahlt</button>' : '') +
+          '</div>';
+        hRech += '<tr><td><b>' + reNr + '</b></td><td>' + r['Rechnungsdatum'] + '</td><td>' + r['Fällig am'] + '</td>' +
+          '<td><b>' + r['Projekt-Nr.'] + '</b> ' + r['Projektname'] + '</td><td>' + r['Kunde / Empfänger'] + '</td><td>' + r['Rechnungsart'] + '</td>' +
+          '<td>' + r['Netto (€)'] + '</td><td><b>' + r['Brutto (€)'] + '</b></td><td><span class="badge ' + badgeCls + '">' + st + '</span></td><td>' + aktionen + '</td></tr>';
+      });
+      document.getElementById('tbl-rechnungen').innerHTML = hRech;
+
+      var h1 = '<tr><th>ID / Zeit</th><th>Projekt / Bauvorhaben</th><th>Info &amp; Summe</th><th>Status</th><th>PDF</th><th>Kundenübergabe</th></tr>';
+      d.auftraege.slice().reverse().forEach(function(r) {
+        var mod = String(r['Modul (KALK / BAU / KASSE)'] || '').toUpperCase();
+        if (mod.indexOf('KALK') === -1 && mod.indexOf('ANG') === -1 && String(r['Auftrags-ID'] || '').indexOf('ANG') === -1) return;
+
+        var st = String(r['Prüf-Status'] || r['Ausführungs-Status'] || '').trim();
+        var stUp = st.toUpperCase();
+        var istVersendet = stUp.indexOf('VERSENDET') !== -1;
+        var istEntwurf = stUp.indexOf('ENTWURF') !== -1;
+        var badgeCls = istVersendet ? 'badge-done' : (stUp.indexOf('WARNUNG') !== -1 ? 'badge-high' : 'badge-open');
+        var pdfUrl = r['Link Ergebnis-PDF / Sheet'] || '';
+        var pdfLink = pdfUrl ? '<a class="btn btn-gray" href="' + pdfUrl + '" target="_blank">📄 PDF</a>' : '–';
+        var projClean = String(r['Projekt / Baustelle'] || '').replace(/'/g, "");
+
+        var statusBadgeHtml = '<span class="badge ' + badgeCls + '" style="cursor:pointer;" title="Klicken zum Status-Wechsel" onclick="statusKlickWechseln(' + r._row + ', \'' + st.replace(/'/g, "") + '\')">' + st + ' ✏️</span>';
+        var versandBtn = istVersendet
+          ? '<button class="btn btn-gray" style="padding:5px 8px;font-size:11.5px;" onclick="auftragSenden(' + r._row + ', \'' + projClean + '\')">🔁 Nochmal</button>'
+          : (istEntwurf
+              ? '<button class="btn btn-green" onclick="statusKlickWechseln(' + r._row + ', \'ENTWURF\')">✅ Als Versendet markieren</button>'
+              : '<button class="btn btn-green" onclick="auftragSenden(' + r._row + ', \'' + projClean + '\')">✉️ Senden</button>');
+        var delBtn = '<button class="btn btn-red" onclick="auftragZeileLoeschen(' + r._row + ', \'' + projClean + '\')">🗑️</button>';
+
+        h1 += '<tr>' +
+          '<td><b>' + (r['Auftrags-ID'] || '') + '</b><br><span style="font-size:11px;color:#64748b;">' + (r['Zeitstempel'] || '') + '</span></td>' +
+          '<td><b>' + (r['Projekt / Baustelle'] || '') + '</b></td>' +
+          '<td style="font-size:12.5px;">' + (r['Befehl / Notiz aus Chat'] || r['Prüf-Protokoll'] || '') + '</td>' +
+          '<td>' + statusBadgeHtml + '</td>' +
+          '<td>' + pdfLink + '</td>' +
+          '<td style="white-space:nowrap;">' + versandBtn + ' ' + delBtn + '</td>' +
+        '</tr>';
+      });
+      document.getElementById('tbl-auftraege').innerHTML = h1;
+
+      var h2 = '<tr><th>Mitarbeiter</th><th>Team</th><th>Tage</th><th>Produktiv</th><th>Krank</th><th>Urlaub</th><th>Gesamt</th><th>VMA</th><th>Nachweis</th></tr>';
+      d.lohnListe.forEach(function(r) {
+        h2 += '<tr><td><b>' + r['Mitarbeiter'] + '</b></td><td>' + r['Team / Bereich'] + '</td><td>' + r['Baustellen-Tage'] + '</td>' +
+          '<td>' + r['Produktiv-Std.'] + '</td><td>' + r['Krankheit (h)'] + '</td><td>' + r['Urlaub (h)'] + '</td>' +
+          '<td><b>' + r['Gesamt Abrechnung (h)'] + '</b></td><td>' + r['VMA Tage (>8h)'] + '</td>' +
+          '<td><button class="btn" onclick="nachweisSenden(\'' + r['Mitarbeiter'] + '\')">✉️ Mailen</button></td></tr>';
+      });
+      document.getElementById('tbl-personal').innerHTML = h2;
+
+      var hTages = '<tr><th>Datum</th><th>Mitarbeiter</th><th>Baustelle / Einsatzort</th><th>Von–Bis</th><th>Netto</th><th>Besonderheiten</th><th>Bearbeiten</th></tr>';
+      d.kontrolle.forEach(function(k) {
+        var ort = (k['Baustelle / Einsatzort'] || '').replace(/'/g, "");
+        var std = k['Netto (h)'] || '';
+        var notiz = (k['Besonderheiten / Status'] || '').replace(/'/g, "");
+        hTages += '<tr><td>' + k['Datum'] + '</td><td><b>' + k['Mitarbeiter'] + '</b></td><td>' + ort + '</td>' +
+          '<td>' + (k['Von'] || '') + ' – ' + (k['Bis'] || '') + '</td><td><b>' + std + ' h</b></td><td>' + notiz + '</td>' +
+          '<td><button class="btn btn-amber" onclick="tagesstundeAendern(' + k._row + ', \'' + ort + '\', \'' + std + '\', \'' + notiz + '\')">✏️ Ändern</button></td></tr>';
+      });
+      document.getElementById('tbl-tagesstd').innerHTML = hTages;
+
+      var hVma = '<tr><th>Mitarbeiter</th><th>VMA</th><th>Fahrtstrecke</th><th>Gesamt</th><th>Versand</th></tr>';
+      d.nachweise.forEach(function(n) {
+        var treffer = d.lohnListe.filter(function(l) { return l['Mitarbeiter'].indexOf(n.vorname) === 0; })[0];
+        var vollname = treffer ? treffer['Mitarbeiter'] : n.vorname;
+        hVma += '<tr><td><b>' + vollname + '</b></td><td>' + n.vma + '</td><td>' + n.fahrt + '</td><td><b>' + n.gesamt + '</b></td>' +
+          '<td><button class="btn" onclick="nachweisSenden(\'' + vollname + '\')">✉️ Senden</button></td></tr>';
+      });
+      document.getElementById('tbl-vma').innerHTML = hVma;
+
+      var h3 = '<tr><th>Mitarbeiter</th><th>Art</th><th>Von</th><th>Bis</th><th>Tage</th><th>Status</th><th>Aktion</th></tr>';
+      d.urlaube.forEach(function(r) {
+        h3 += '<tr><td><b>' + r['Name des Mitarbeiters'] + '</b></td><td>' + r['Art der Abwesenheit'] + '</td>' +
+          '<td>' + r['Erster freier Tag ( Von)'] + '</td><td>' + r['Letzter freier Tag ( Bis)'] + '</td>' +
+          '<td>' + r['Anzahl der Arbeitstage'] + '</td><td>' + r['Status'] + '</td>' +
+          '<td style="white-space:nowrap;"><button class="btn btn-green" onclick="urlaubAktion(' + r._row + ', \'Genehmigt\')">✅</button>' +
+          '<button class="btn btn-red" onclick="urlaubAktion(' + r._row + ', \'Abgelehnt\')">❌</button></td></tr>';
+      });
+      document.getElementById('tbl-urlaub').innerHTML = h3;
+
+      var h4 = '<tr><th>Datum</th><th>Uhrzeit</th><th>Mitarbeiter</th><th>Aktion</th><th>Baustelle</th><th>GPS</th></tr>';
+      d.stempel.forEach(function(r) {
+        h4 += '<tr><td>' + r['Datum'] + '</td><td>' + r['Uhrzeit'] + '</td><td><b>' + r['Mitarbeiter'] + '</b></td><td>' + r['Aktion'] + '</td><td>' + r['Baustelle (Kalender)'] + '</td><td><a href="' + r['Google Maps Link'] + '" target="_blank">📍 Karte</a></td></tr>';
+      });
+      document.getElementById('tbl-stempel').innerHTML = h4;
+
+      var hK = '<tr><th>Datum</th><th>Mitarbeiter</th><th>Baustelle</th><th>Netto</th><th>Fotos?</th><th>Bericht?</th><th>Status</th></tr>';
+      d.kontrolle.slice(0, 15).forEach(function(k) {
+        hK += '<tr><td>' + k['Datum'] + '</td><td><b>' + k['Mitarbeiter'] + '</b></td><td>' + k['Baustelle / Einsatzort'] + '</td><td>' + k['Netto (h)'] + '</td><td>' + k['Fotos ok? (Zollstock)'] + '</td><td>' + k['Tagesbericht?'] + '</td><td>' + k['Besonderheiten / Status'] + '</td></tr>';
+      });
+      document.getElementById('tbl-kontrolle-info').innerHTML = hK;
+
+      function parseDeDatum(str) {
+        var m = String(str || '').match(/(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})/);
+        if (!m) return 0;
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5])).getTime();
+      }
+      function formatLaufzeit(msStart) {
+        if (!msStart) return '–';
+        var diffMin = Math.max(1, Math.floor((Date.now() - msStart) / 60000));
+        var tage = Math.floor(diffMin / 1440);
+        var std = Math.floor((diffMin % 1440) / 60);
+        var min = diffMin % 60;
+        var txt = tage > 0 ? (tage + 'd ' + std + 'h') : (std > 0 ? (std + 'h ' + min + 'm') : (min + ' Min.'));
+        var cls = tage >= 3 ? 'badge-high' : (tage >= 1 ? 'badge-open' : 'badge-done');
+        return '<span class="badge ' + cls + '" title="Offen seit Anlage">⏱️ ' + txt + '</span>';
+      }
+
+      var ticketsSortiert = (d.tickets || []).slice().sort(function(a, b) {
+        var offA = String(a['Status'] || '').toUpperCase() === 'OFFEN' ? 0 : 1;
+        var offB = String(b['Status'] || '').toUpperCase() === 'OFFEN' ? 0 : 1;
+        if (offA !== offB) return offA - offB;
+        return parseDeDatum(a['Erstellt am']) - parseDeDatum(b['Erstellt am']);
+      });
+
+      var offeneCount = 0;
+      var h5 = '<tr><th>ID / Datum</th><th>Offen seit</th><th>Projekt / Bereich</th><th>Prio</th><th>Aufgabe / Mangel</th><th>Zuständig</th><th>Foto</th><th>Status</th><th>Aktion</th></tr>';
+      ticketsSortiert.forEach(function(t) {
+        var st = String(t['Status'] || '').toUpperCase();
+        var istOffen = st === 'OFFEN';
+        if (istOffen) offeneCount++;
+        var badgeCls = st === 'ERLEDIGT' ? 'badge-done' : (t['Priorität'] === 'HOCH' ? 'badge-high' : 'badge-open');
+        var laufzeitHtml = istOffen ? formatLaufzeit(parseDeDatum(t['Erstellt am'])) : '<span class="badge badge-done">✔ Erledigt</span>';
+        var fotoUrl = String(t['Foto_URL'] || '').trim();
+        var tid = String(t['Ticket-ID'] || '').replace(/'/g, "");
+        var fotoHtml = fotoUrl
+          ? '<a class="btn btn-gray" href="' + fotoUrl + '" target="_blank">📸 Foto</a>'
+          : '<label class="btn btn-gray" style="cursor:pointer;margin:0;" title="Foto nachreichen">➕📸<input type="file" accept="image/*" style="display:none;" onchange="ticketFotoHochladen(\'' + tid + '\', this)"></label>';
+        var aktionBtn = st === 'ERLEDIGT'
+          ? '<span style="color:#16a34a;font-weight:bold;">✔ Erledigt</span>'
+          : '<button class="btn btn-green" onclick="ticketErledigen(' + t._row + ')">✅ Abhaken</button>';
+
+        h5 += '<tr style="' + (istOffen ? 'background:#fffbeb;' : 'opacity:0.75;') + '">' +
+          '<td><b>' + tid + '</b><br><span style="font-size:11px;color:#64748b;">' + (t['Erstellt am'] || '') + '</span></td>' +
+          '<td>' + laufzeitHtml + '</td>' +
+          '<td><b>' + (t['Projekt / Objekt'] || '') + '</b><br><span style="font-size:11px;color:#475569;">' + (t['Kategorie'] || '') + '</span></td>' +
+          '<td>' + (t['Priorität'] || '') + '</td>' +
+          '<td>' + (t['Aufgabe / Mangel / Reklamation'] || '') + '</td>' +
+          '<td>' + (t['Zuständig'] || '') + '</td>' +
+          '<td>' + fotoHtml + '</td>' +
+          '<td><span class="badge ' + badgeCls + '">' + st + '</span></td>' +
+          '<td>' + aktionBtn + '</td></tr>';
+      });
+      var badgeEl = document.getElementById('badge-offene-tickets');
+      if (badgeEl) badgeEl.innerText = offeneCount;
+      document.getElementById('tbl-tickets').innerHTML = h5;
+    }
+
+    function containerAbholen(row, boxId) {
+      var gew = prompt("Container " + boxId + " abgeholt! Wiegeschein-Gewicht in Tonnen (leer lassen für Pauschale):", "");
+      if (gew === null) return;
+      callBackend('containerAbgeholtImCockpit', [row, gew.trim()], function(res) { meldung(res); laden(true); });
+    }
+
+    function auswahlSpeichern() {
+      var ausgewaehlt = Array.from(document.querySelectorAll('.chk-projekt-14t:checked')).map(function(cb) { return cb.value; });
+      callBackend('speichereProjektAuswahlImCockpit', [ausgewaehlt], function(res) { meldung(res); laden(true); });
+    }
+
+    function wocheAutoPlanen() {
+      var ausgewaehlt = Array.from(document.querySelectorAll('.chk-projekt-14t:checked')).map(function(cb) { return cb.value; });
+      if (ausgewaehlt.length === 0) return alert('Bitte zuerst mindestens ein Projekt anhaken!');
+      meldung('🤖 Kalle plant Woche aus ' + ausgewaehlt.length + ' Projekten...');
+      callBackend('planeWocheAutomatischAusAuswahl', [ausgewaehlt], function(res) { meldung(res); laden(true); });
+    }
+
+    function baustelleGewaehltAutoLv() {
+      var bau = document.getElementById('mod-baustelle').value.trim();
+      if (!bau) return;
+      callBackend('holeAutoAvFuerBaustelle', [bau], function(av) {
+        if (av.auftrag && !document.getElementById('mod-auftrag').value.trim()) document.getElementById('mod-auftrag').value = av.auftrag;
+        if (av.werkzeug) document.getElementById('mod-werkzeug').value = av.werkzeug;
+      });
+    }
+
+    function arbeitsauftragLoeschen(row) {
+      if (!confirm("Diesen Arbeitsauftrag wirklich löschen?")) return;
+      callBackend('loescheArbeitsauftragImCockpit', [row], function(res) { meldung(res); laden(true); });
+    }
+
+    function auftraegeAnChatPosten() {
+      if (!confirm("Alle Arbeitsaufträge jetzt in die 5 Einzelkalender eintragen?")) return;
+      callBackend('posteArbeitsauftraegeAusCockpit', [], function(res) { meldung(res); });
+    }
+
+    function rechnungBezahlt(row) {
+      callBackend('markiereRechnungBezahlt', [row], function(res) { meldung(res); laden(true); });
+    }
+
+    function rechnungsNummerAnpassen() {
+      var neu = prompt("Welche 9-stellige Rechnungsnummer (JJJJMMNNN) soll als NÄCHSTES vergeben werden?", AKTUELLE_RE_NR);
+      if (!neu) return;
+      callBackend('setzeNaechsteRechnungsnummerImCockpit', [neu], function(res) { meldung(res); laden(true); });
+    }
+
+    function ticketErledigen(row) {
+      callBackend('schliesseCockpitTicket', [row], function(res) { meldung(res); laden(true); });
+    }
+
+    function ticketFotoHochladen(ticketId, inputEl) {
+      var file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      meldung('⏳ Foto für ' + ticketId + ' wird hochgeladen...');
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var c = document.createElement('canvas'), maxW = 1280, scale = Math.min(1, maxW / img.width);
+          c.width = img.width * scale; c.height = img.height * scale;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          var b64 = c.toDataURL('image/jpeg', 0.82).split(',')[1];
+          callBackend('ticketFotoNachreichenImCockpit', [ticketId, b64, 'image/jpeg', ticketId + '.jpg'], function(res) {
+            meldung(res);
+            laden(true);
+          });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function neuesTicketDialog() {
+      var projekt = prompt("Projekt / Objekt:", "Allgemein");
+      if (projekt === null) return;
+      var aufgabe = prompt("Aufgabe / Mangel beschreiben:");
+      if (!aufgabe) return;
+      callBackend('erstelleCockpitTicket', [projekt, "Baustelle / Restarbeit", "MITTEL", aufgabe, "Büro / Bauleitung"], function(res) { meldung(res); laden(true); });
+    }
+
+    function tagesstundeAendern(row, ortAlt, stdAlt, notizAlt) {
+      var ort = prompt("Baustelle / Einsatzort:", ortAlt);
+      if (ort === null) return;
+      var std = prompt("Netto-Stunden:", stdAlt);
+      if (std === null) return;
+      var notiz = prompt("Besonderheiten:", notizAlt);
+      if (notiz === null) return;
+      callBackend('bearbeiteTagesstunde', [row, ort, std, notiz], function(res) { meldung(res); laden(true); });
+    }
+
+    function auftragZeileLoeschen(row, projekt) {
+      if (!confirm("Diesen Eintrag für '" + projekt + "' wirklich löschen?")) return;
+      callBackend('loescheAuftragZeileImCockpit', [row], function(res) {
+        meldung(res);
+        laden(true);
+      });
+    }
+
+    var GEWAEHLTE_DRIVE_ANHAENGE = [];
+    var DRIVE_BROWSER_HISTORY = [];
+    var DRIVE_ROOT_ANGEBOTE_ID = "";
+
+    function statusKlickWechseln(row, aktuellerStatus) {
+      var up = String(aktuellerStatus || '').toUpperCase();
+      var zielStatus = "✉️ GEPRÜFT & VERSENDET";
+      if (up.indexOf("WARNUNG") !== -1) {
+        zielStatus = "✅ GEPRÜFT (BEREIT)";
+      } else if (up.indexOf("VERSENDET") !== -1) {
+        if (!confirm("Status wieder auf 'BEREIT ZUM VERSAND' zurücksetzen?")) return;
+        zielStatus = "BEREIT ZUM VERSAND";
+      }
+      callBackend('setzeAuftragStatusImCockpit', [row, zielStatus], function(res) {
+        meldung(res);
+        laden(true);
+      });
+    }
+
+    function auftragSenden(row, projekt) {
+      GEWAEHLTE_DRIVE_ANHAENGE = [];
+      DRIVE_BROWSER_HISTORY = [];
+      document.getElementById('ang-vers-row').value = row;
+      document.getElementById('ang-vers-projekt').value = projekt;
+      document.getElementById('ang-vers-titel').innerText = "✉️ Angebot versenden: " + projekt;
+      document.getElementById('ang-vers-mail').value = "";
+      document.getElementById('ang-vers-betreff').value = "SK Erd- und Tiefbau GmbH – Angebot " + projekt;
+      document.getElementById('ang-vers-text').value =
+        "Sehr geehrte Damen und Herren,\n\nanbei erhalten Sie unser Angebot sowie die zugehörigen Unterlagen zu Ihrem Bauvorhaben " + projekt + ".\n\nFür Rückfragen stehen wir Ihnen gerne zur Verfügung.\n\nMit freundlichen Grüßen\nSK Erd- und Tiefbau GmbH\nSören Grüneberg";
+      document.getElementById('drive-picker-box').classList.add('hidden');
+      renderGewaehlteAnhaengeListe();
+      document.getElementById('angebot-versand-modal').classList.remove('hidden');
+
+      callBackend('ermittleKundenMailFuerProjekt', [projekt], function(mail) {
+        if (mail && !document.getElementById('ang-vers-mail').value) {
+          document.getElementById('ang-vers-mail').value = mail;
+        }
+      }, function() {});
+    }
+
+    function schliesseAngebotVersandModal() {
+      document.getElementById('angebot-versand-modal').classList.add('hidden');
+    }
+
+    function oeffneDriveAnhangBrowser() {
+      var projekt = document.getElementById('ang-vers-projekt').value;
+      document.getElementById('drive-picker-box').classList.remove('hidden');
+      DRIVE_BROWSER_HISTORY = [];
+      ladeDriveOrdnerImBrowser(projekt, "");
+    }
+
+    function ladeDriveOrdnerImBrowser(projektName, ordnerId) {
+      document.getElementById('drive-picker-pfad').innerText = "⏳ Lade Google Drive Ordner...";
+      document.getElementById('drive-picker-inhalt').innerHTML = "<div style='padding:10px;color:#64748b;'>Bitte warten...</div>";
+      callBackend('ladeDriveOrdnerStrukturFuerAnhang', [projektName, ordnerId], function(res) {
+        if (res.rootAngeboteId) DRIVE_ROOT_ANGEBOTE_ID = res.rootAngeboteId;
+        if (DRIVE_BROWSER_HISTORY.length === 0 || DRIVE_BROWSER_HISTORY[DRIVE_BROWSER_HISTORY.length - 1].id !== res.ordnerId) {
+          DRIVE_BROWSER_HISTORY.push({ id: res.ordnerId, name: res.ordnerName });
+        }
+        document.getElementById('drive-picker-pfad').innerText = "📂 " + res.ordnerName;
+
+        var html = "";
+        (res.ordner || []).forEach(function(o) {
+          var oClean = o.name.replace(/'/g, "");
+          html += "<div onclick=\"ladeDriveOrdnerImBrowser('', '" + o.id + "')\" style='padding:7px 8px;border-bottom:1px solid #e2e8f0;cursor:pointer;font-weight:bold;color:#1d4ed8;'>📁 " + oClean + " ▸</div>";
+        });
+        (res.dateien || []).forEach(function(f) {
+          var istDrin = GEWAEHLTE_DRIVE_ANHAENGE.some(function(x) { return x.id === f.id; });
+          var fClean = f.name.replace(/'/g, "");
+          html += "<label style='display:flex;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px;'>" +
+            "<input type='checkbox' " + (istDrin ? "checked" : "") + " onchange=\"toggleDriveAnhang('" + f.id + "', '" + fClean + "', this.checked)\" style='width:17px;height:17px;accent-color:#16a34a;'>" +
+            "<span style='flex:1;'>📎 " + fClean + "</span>" +
+            "<span style='font-size:11px;color:#64748b;'>" + (f.datum || "") + "</span></label>";
+        });
+        document.getElementById('drive-picker-inhalt').innerHTML = html || "<div style='padding:10px;color:#64748b;'>Ordner ist leer.</div>";
+      });
+    }
+
+    function driveBrowserZurueck() {
+      if (DRIVE_BROWSER_HISTORY.length > 1) {
+        DRIVE_BROWSER_HISTORY.pop();
+        var prev = DRIVE_BROWSER_HISTORY.pop();
+        ladeDriveOrdnerImBrowser("", prev.id);
+      } else {
+        driveBrowserZuAlleProjekte();
+      }
+    }
+
+    function driveBrowserZuAlleProjekte() {
+      DRIVE_BROWSER_HISTORY = [];
+      ladeDriveOrdnerImBrowser("", DRIVE_ROOT_ANGEBOTE_ID);
+    }
+
+    function toggleDriveAnhang(id, name, checked) {
+      GEWAEHLTE_DRIVE_ANHAENGE = GEWAEHLTE_DRIVE_ANHAENGE.filter(function(x) { return x.id !== id; });
+      if (checked) GEWAEHLTE_DRIVE_ANHAENGE.push({ id: id, name: name });
+      renderGewaehlteAnhaengeListe();
+    }
+
+    function renderGewaehlteAnhaengeListe() {
+      var box = document.getElementById('ang-vers-anhaenge-liste');
+      if (GEWAEHLTE_DRIVE_ANHAENGE.length === 0) {
+        box.innerHTML = "<span style='color:#64748b;'>Keine weiteren Anhänge ausgewählt.</span>";
+        return;
+      }
+      box.innerHTML = GEWAEHLTE_DRIVE_ANHAENGE.map(function(a) {
+        return "<span class='badge badge-done' style='margin:2px;'>📎 " + a.name + " <b style='cursor:pointer;margin-left:4px;' onclick=\"toggleDriveAnhang('" + a.id + "', '', false)\">✖</b></span>";
+      }).join(" ");
+    }
+
+    function angebotJetztAbsenden() {
+      var row = Number(document.getElementById('ang-vers-row').value);
+      var mail = document.getElementById('ang-vers-mail').value.trim();
+      var betreff = document.getElementById('ang-vers-betreff').value.trim();
+      var text = document.getElementById('ang-vers-text').value;
+      if (!mail) return alert("Bitte eine Empfänger-E-Mail-Adresse eingeben!");
+
+      var ids = GEWAEHLTE_DRIVE_ANHAENGE.map(function(x) { return x.id; });
+      schliesseAngebotVersandModal();
+      meldung("⏳ Versende Angebot + " + ids.length + " Anhang/Anhänge...");
+      callBackend('versendeAuftragEinzeln', [row, mail, betreff, text, ids], function(res) {
+        meldung(res);
+        laden(true);
+      });
+    }
+
+    function nachweisSenden(name) {
+      if (!confirm("Monats-Nachweis jetzt an " + name + " senden?")) return;
+      callBackend('versendeMitarbeiterNachweis', [name], function(res) { meldung(res); });
+    }
+
+    function steuerbueroSenden() {
+      if (!confirm("Monatsübersicht jetzt an das Steuerbüro senden?")) return;
+      callBackend('versendeSteuerbueroUebersicht', [], function(res) { meldung(res); });
+    }
+
+    function urlaubAktion(row, status) {
+      callBackend('bearbeiteUrlaubsantrag', [row, status], function(res) { meldung(res); laden(true); });
+    }
+
+    function formatDatumDe_(d) {
+      return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear();
+    }
+
+    function toggleEinheitChip(btn) {
+      var aktiv = btn.classList.contains('btn-blue');
+      btn.classList.toggle('btn-blue', !aktiv);
+      btn.classList.toggle('btn-gray', aktiv);
+      aktualisiereEinheitAusChips();
+    }
+
+    function aktualisiereEinheitAusChips() {
+      var gewaehlt = [];
+      document.querySelectorAll('#mod-kolonne-chips button.btn-blue').forEach(function(b) {
+        gewaehlt.push(b.getAttribute('data-val'));
+      });
+      document.getElementById('mod-kolonne').value = gewaehlt.join(', ');
+    }
+
+    function setzeChipsAusText(kolText) {
+      var low = String(kolText || '').toLowerCase();
+      document.querySelectorAll('#mod-kolonne-chips button').forEach(function(b) {
+        var val = b.getAttribute('data-val').toLowerCase();
+        var vorname = val.split(' ')[0];
+        var match = (low.indexOf(val) !== -1) ||
+                    (vorname.length >= 4 && low.indexOf(vorname) !== -1);
+        b.classList.toggle('btn-blue', match);
+        b.classList.toggle('btn-gray', !match);
+      });
+      aktualisiereEinheitAusChips();
+    }
+
+    function oeffneAuftragModal(row, dat, tag, kol, bau, auf, wkz) {
+      var startTag = new Date();
+      startTag.setDate(startTag.getDate() + 1);
+      if (startTag.getDay() === 6) startTag.setDate(startTag.getDate() + 2);
+      if (startTag.getDay() === 0) startTag.setDate(startTag.getDate() + 1);
+
+      var tageNamen = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+      var btnsHtml = '';
+      var dLauf = new Date(startTag.getFullYear(), startTag.getMonth(), startTag.getDate());
+      var anzahl = 0;
+      while (anzahl < 5) {
+        if (dLauf.getDay() !== 0 && dLauf.getDay() !== 6) {
+          var dStr = formatDatumDe_(dLauf);
+          var tKurz = tageNamen[dLauf.getDay()];
+          btnsHtml += '<button type="button" class="btn btn-gray" style="padding:5px 9px; min-height:32px; font-size:12px;" onclick="document.getElementById(\'mod-datum\').value=\'' + dStr + '\'; document.getElementById(\'mod-tag\').value=\'' + tKurz + '\';">' + tKurz + ' ' + dStr.substring(0, 5) + '</button>';
+          anzahl++;
+        }
+        dLauf.setDate(dLauf.getDate() + 1);
+      }
+
+      document.getElementById('mod-tage-btns').innerHTML = btnsHtml;
+      document.getElementById('mod-row').value = row || 0;
+      document.getElementById('mod-datum').value = dat || formatDatumDe_(startTag);
+      document.getElementById('mod-tag').value = (tag && tageNamen.indexOf(tag) !== -1) ? tag : tageNamen[startTag.getDay()];
+      setzeChipsAusText(kol || 'Philipp Sturm');
+      document.getElementById('mod-baustelle').value = bau || '';
+      document.getElementById('mod-auftrag').value = auf || '';
+      document.getElementById('mod-werkzeug').value = wkz || 'Transporter: ';
+      document.getElementById('auftrag-modal').classList.remove('hidden');
+    }
+
+    function schliesseAuftragModal() {
+      document.getElementById('auftrag-modal').classList.add('hidden');
+    }
+
+    function speichereAuftragAusModal() {
+      var row = Number(document.getElementById('mod-row').value || 0);
+      var dat = document.getElementById('mod-datum').value.trim();
+      var tag = document.getElementById('mod-tag').value.trim();
+      var kol = document.getElementById('mod-kolonne').value;
+      var bau = document.getElementById('mod-baustelle').value.trim();
+      var auf = document.getElementById('mod-auftrag').value.trim();
+      var wkz = document.getElementById('mod-werkzeug').value.trim();
+      if (!dat || !bau) return alert('Bitte mindestens Datum und Baustelle angeben.');
+      schliesseAuftragModal();
+      callBackend('bearbeiteArbeitsauftragImCockpit', [row, dat, tag, kol, bau, auf, wkz], function(res) { meldung(res); laden(true); });
+    }
+
+    function avInMontagUebernehmen(projekt, beschreibung) {
+      callBackend('holeAvDetailsZuProjekt', [projekt], function(av) {
+        oeffneAuftragModal(0, '', 'Mo', 'Philipp Sturm, Frank Geisler', projekt, av.auftrag || beschreibung, av.material || 'Transporter: ');
+      });
+    }
+
+    function projektInfoBearbeiten(projektName, altText) {
+      var neu = prompt("Kurzbeschreibung für '" + projektName + "':", altText || "");
+      if (neu === null) return;
+      callBackend('speichereProjektKurzbeschreibungImCockpit', [projektName, neu], function(res) { meldung(res); laden(true); });
+    }
+
+    function angebotJetztBeauftragen(projektName) {
+      if (!confirm("Angebot '" + projektName + "' als BEAUFTRAGT übernehmen und kompletten Ordner von 02_Angebote nach 01_Ausfuehrung verschieben?")) return;
+      meldung("🚚 Verschiebe '" + projektName + "' nach 01_Ausfuehrung...");
+      callBackend('angebotBeauftragtVerschiebenImCockpit', [projektName], function(res) {
+        meldung(res);
+        laden(true);
+      });
+    }
+
+    function pdfAusSheetNeuErstellen(rowIndex, reNr, projektNr, projektName) {
+      callBackend('ladeRechnungsPositionenFuerMaske', [projektNr, projektName], function(res) {
+        document.getElementById('re-mod-titel').innerText = '✏️ RE ' + reNr + ' bearbeiten';
+        document.getElementById('re-mod-sheet-link').href = res.sheetUrl || '#';
+        document.getElementById('re-mod-row').value = rowIndex;
+        document.getElementById('re-mod-renr').value = reNr;
+        document.getElementById('re-mod-pnr').value = projektNr;
+        document.getElementById('re-mod-pname').value = projektName;
+        document.getElementById('re-mod-colm').value = res.colMenge;
+        document.getElementById('re-mod-colep').value = res.colEp;
+        document.getElementById('re-mod-colgp').value = res.colGp;
+
+        document.getElementById('re-mod-tbody').innerHTML = (res.positionen || []).map(function(p) {
+          return '<tr data-row="' + p.row + '"><td><b>' + p.pos + '</b></td><td>' + p.text + '</td>' +
+            '<td><input type="number" step="0.01" class="re-inp-menge" value="' + p.menge + '" oninput="berechneRechnungModalLive()" style="width:85px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;"></td>' +
+            '<td>' + p.einheit + '</td>' +
+            '<td><input type="number" step="0.01" class="re-inp-ep" value="' + p.ep + '" oninput="berechneRechnungModalLive()" style="width:95px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;"></td>' +
+            '<td class="re-cell-gp" style="text-align:right;font-weight:bold;">0,00 €</td></tr>';
+        }).join('');
+        berechneRechnungModalLive();
+        document.getElementById('rechnung-modal').classList.remove('hidden');
+      });
+    }
+
+    function berechneRechnungModalLive() {
+      var netto = 0;
+      document.querySelectorAll('#re-mod-tbody tr').forEach(function(tr) {
+        var m = parseFloat(tr.querySelector('.re-inp-menge').value) || 0;
+        var ep = parseFloat(tr.querySelector('.re-inp-ep').value) || 0;
+        var gp = Math.round(m * ep * 100) / 100;
+        netto += gp;
+        tr.querySelector('.re-cell-gp').innerText = gp.toFixed(2).replace('.', ',') + ' €';
+      });
+      var steuer = Number(document.getElementById('re-mod-steuer').value);
+      var mwst = steuer === 0 ? 0 : Math.round(netto * 0.19 * 100) / 100;
+      var brutto = Math.round((netto + mwst) * 100) / 100;
+      document.getElementById('re-mod-netto').innerText = netto.toFixed(2).replace('.', ',') + ' €';
+      document.getElementById('re-mod-mwst').innerText = mwst.toFixed(2).replace('.', ',') + ' €';
+      document.getElementById('re-mod-brutto').innerText = brutto.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function schliesseRechnungModal() {
+      document.getElementById('rechnung-modal').classList.add('hidden');
+    }
+
+    function speichereRechnungAusModal() {
+      var rowIndex = Number(document.getElementById('re-mod-row').value);
+      var reNr = document.getElementById('re-mod-renr').value;
+      var projektNr = document.getElementById('re-mod-pnr').value;
+      var projektName = document.getElementById('re-mod-pname').value;
+      var colMenge = Number(document.getElementById('re-mod-colm').value);
+      var colEp = Number(document.getElementById('re-mod-colep').value);
+      var colGp = Number(document.getElementById('re-mod-colgp').value);
+      var steuerSatz = Number(document.getElementById('re-mod-steuer').value);
+      var positionen = Array.from(document.querySelectorAll('#re-mod-tbody tr')).map(function(tr) {
+        return {
+          row: Number(tr.getAttribute('data-row')),
+          menge: parseFloat(tr.querySelector('.re-inp-menge').value) || 0,
+          ep: parseFloat(tr.querySelector('.re-inp-ep').value) || 0
+        };
+      });
+      schliesseRechnungModal();
+      callBackend('speichereRechnungsMaskeUndErzeugePdf', [rowIndex, reNr, projektNr, projektName, colMenge, colEp, colGp, positionen, steuerSatz], function(res) {
+        meldung(res.meldung);
+        if (res.pdfUrl) window.open(res.pdfUrl, '_blank');
+        laden(true);
+      });
+    }
+
+    function kalleRegelBeibringen() {
+      var bereich = prompt("Bereich / Baustelle:", "Allgemein");
+      if (bereich === null) return;
+      var regel = prompt("Was soll Kalle-Bau ab sofort lernen?", "");
+      if (!regel) return;
+      callBackend('speichereManuelleLernregelImCockpit', [bereich, regel], function(res) { meldung(res); });
+    }
+
+    selectSkUser(SK_AUTH_USER);
+    zeigeTageszeitBegruessung(SK_AUTH_PIN ? SK_AUTH_USER : "");
+    if (SK_AUTH_PIN) {
+      submitSkLogin(true);
+    }
+
+    async function sendeAnFastBill(projektName, rechnungsNr, btn) {
+      if (!confirm("Rechnung " + rechnungsNr + " (" + projektName.trim() + ") als Entwurf inkl. PDF an FastBill übergeben?")) return;
+
+      var altText = btn.innerHTML;
+      btn.disabled = true;
+      btn.style.background = "#e65100";
+      btn.innerHTML = "⏳ Läuft...";
+
+      var altBanner = document.getElementById("fb-ladebalken");
+      if (altBanner) altBanner.remove();
+      var banner = document.createElement("div");
+      banner.id = "fb-ladebalken";
+      banner.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#1b365d;color:#fff;padding:15px 20px;font-family:sans-serif;font-size:15px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.35);text-align:center;";
+      banner.innerHTML = "⏳ Übergabe an FastBill läuft (" + rechnungsNr + " · " + projektName.trim() + ") – Kunde, Positionen & PDF werden übertragen...";
+      document.body.appendChild(banner);
+
+      try {
+        var resp = await fetch("https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec", {
+          method: "POST",
+          body: JSON.stringify({
+            aktion: "fastbill_uebergeben",
+            projekt: projektName.replace(/\s+_/g, "_").trim(),
+            rechnungsNr: rechnungsNr
+          })
+        });
+        var text = await resp.text();
+        var res;
+        try {
+          res = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error("Server-Antwort kein JSON: " + text.substring(0, 120));
+        }
+
+        if (res.ok) {
+          btn.style.background = "#16a34a";
+          btn.innerHTML = "✅ FB OK";
+          banner.style.background = "#16a34a";
+          banner.innerHTML = "✅ Fertig! Rechnung " + (res.rechnungsNr || rechnungsNr) + " wurde als Entwurf inkl. PDF an FastBill übergeben" + (res.fastbillInvoiceId ? " (FB-ID: " + res.fastbillInvoiceId + ")" : "") + ".";
+          setTimeout(function() { if (banner) banner.remove(); }, 8000);
+        } else {
+          throw new Error(res.fehler || res.error || "Unbekannter Fehler bei FastBill-Übergabe");
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.style.background = "#1b365d";
+        btn.innerHTML = altText;
+        banner.style.background = "#dc2626";
+        banner.innerHTML = "❌ FastBill-Fehler: " + e.message;
+        setTimeout(function() { if (banner) banner.remove(); }, 12000);
+      }
+    }
+  </script>
+  <div id="abw-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;align-items:center;justify-content:center;padding:14px;">
+    <div style="background:#fff;max-width:440px;width:100%;border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,0.25);">
+      <h3 id="abw-titel" style="margin:0 0 12px;font-size:18px;">🤒 Krankmeldung eintragen</h3>
+      <label style="display:block;font-weight:bold;font-size:13px;margin-bottom:4px;">Datum (TT.MM.JJJJ):</label>
+      <input id="abw-datum" type="text" style="width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;margin-bottom:12px;">
+      <label style="display:block;font-weight:bold;font-size:13px;margin-bottom:6px;">Wer ist betroffen? (Mehrfachauswahl möglich):</label>
+      <div id="abw-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+        <button type="button" class="sk-btn-calm abw-chip" data-name="Philipp Sturm" onclick="this.classList.toggle('active-abw')">Philipp Sturm</button>
+        <button type="button" class="sk-btn-calm abw-chip" data-name="Frank Geisler" onclick="this.classList.toggle('active-abw')">Frank Geisler</button>
+        <button type="button" class="sk-btn-calm abw-chip" data-name="Jürgen Gerhardt" onclick="this.classList.toggle('active-abw')">Jürgen Gerhardt</button>
+        <button type="button" class="sk-btn-calm abw-chip" data-name="Thomas Schreiber" onclick="this.classList.toggle('active-abw')">Thomas Schreiber</button>
+        <button type="button" class="sk-btn-calm abw-chip" data-name="Tilo Keller" onclick="this.classList.toggle('active-abw')">Tilo Keller</button>
+        <button type="button" class="sk-btn-calm" onclick="document.querySelectorAll('.abw-chip').forEach(c=>c.classList.add('active-abw'))">👥 Alle auswählen</button>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="sk-btn-calm" onclick="document.getElementById('abw-modal').style.display='none'">Abbrechen</button>
+        <button type="button" id="abw-save-btn" class="sk-btn-calm primary" onclick="speichereAbwesenheitModal()">✅ In Kalender speichern</button>
+      </div>
+    </div>
+  </div>
+  <style>
+    .abw-chip.active-abw { background:#0f172a !important; color:#fff !important; border-color:#0f172a !important; }
+  </style>
+  <script>
+    let ABW_TYP = 'krank';
+    function oeffneAbwesenheitModal(typ) {
+      ABW_TYP = typ;
+      document.getElementById('abw-titel').innerText = typ === 'schlechtwetter' ? '🌧️ Schlechtwetter eintragen' : '🤒 Krankmeldung eintragen';
+      const m = new Date(); m.setDate(m.getDate() + 1);
+      document.getElementById('abw-datum').value = String(m.getDate()).padStart(2,'0') + '.' + String(m.getMonth()+1).padStart(2,'0') + '.' + m.getFullYear();
+      document.querySelectorAll('.abw-chip').forEach(c => {
+        c.classList.toggle('active-abw', typ === 'schlechtwetter');
+      });
+      document.getElementById('abw-modal').style.display = 'flex';
+    }
+    function speichereAbwesenheitModal() {
+      const gewaehlt = Array.from(document.querySelectorAll('.abw-chip.active-abw')).map(c => c.getAttribute('data-name'));
+      const datum = document.getElementById('abw-datum').value.trim();
+      if (!gewaehlt.length) { alert('Bitte mindestens einen Mitarbeiter antippen.'); return; }
+      const btn = document.getElementById('abw-save-btn');
+      btn.disabled = true; btn.innerText = '⏳ Speichere...';
+      callBackend('meldeAbwesenheitAusCockpit', [ABW_TYP, gewaehlt, datum], function(r) {
+        btn.disabled = false; btn.innerText = '✅ In Kalender speichern';
+        alert(r || '✅ Gespeichert!');
+        document.getElementById('abw-modal').style.display = 'none';
+      }, function(e) {
+        btn.disabled = false; btn.innerText = '✅ In Kalender speichern';
+        alert('Fehler: ' + e.message);
+      });
+    }
+  </script>
+</body>
+</html>

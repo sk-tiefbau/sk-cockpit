@@ -226,6 +226,13 @@
         </span>
         <span>Kalle Kasse<span class="sk-nav-sub">Rechnungen &amp; Kasse</span></span>
       </button>
+      <!-- 6b. KALLE GELD (ZUGFeRD & RECHNUNGSBUCH) -->
+      <a class="sk-nav-item" href="https://script.google.com/a/macros/sk-tiefbau.de/s/AKfycbx70Z4uieS-oidrcXA_90CUkuIUdhWMBYNuupeqh2aQq-GGkst8Qux6Ff20NkFpzcbE2A/exec" target="_blank">
+        <span class="sk-pikto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+        </span>
+        <span>Kalle Geld<span class="sk-nav-sub">ZUGFeRD &amp; Rechnungen ↗</span></span>
+      </a>
 
       <!-- 7. KALLE TIC -->
       <button type="button" class="sk-nav-item" data-modul="tickets" onclick="waehleCockpitModul('tickets')">
@@ -1064,9 +1071,10 @@
       if (!bar) return;
 
       if (name === 'rechnungen') {
-        bar.innerHTML = '<div><b>💶 Kalle Kasse &amp; Rechnungen</b><div style="font-size:12px;color:#526666;">Rechnungsausgangsbuch, VOB-Abrechnung &amp; FastBill-Übergabe</div></div>' +
+        bar.innerHTML = '<div><b>💶 Kalle Kasse &amp; Kalle Geld</b><div style="font-size:12px;color:#526666;">VOB-Aufmaß (Kalle Kasse) &amp; ZUGFeRD-Rechnungsbuch (Kalle Geld)</div></div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<a class="sk-btn-calm primary" href="https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec" target="_top">🚀 Kalle Kasse App öffnen</a>' +
+          '<a class="sk-btn-calm primary" href="https://script.google.com/macros/s/AKfycbwkojWvLa2a30uKLsOfajnAQsexvmb_ulwt5PcDmcsB0y1DHylH-J5779yQrZcdygMROw/exec" target="_top">🚀 Kalle Kasse öffnen</a>' +
+          '<a class="sk-btn-calm" style="background:#1B4332;color:#fff;border-color:#1B4332;" href="https://script.google.com/a/macros/sk-tiefbau.de/s/AKfycbx70Z4uieS-oidrcXA_90CUkuIUdhWMBYNuupeqh2aQq-GGkst8Qux6Ff20NkFpzcbE2A/exec" target="_blank">🏦 Kalle Geld öffnen (ZUGFeRD)</a>' +
           '<button class="sk-btn-calm" onclick="rechnungsNummerAnpassen()">🔢 RE-Nr. anpassen</button>' +
           '</div>';
         bar.classList.remove('hidden');
@@ -1449,7 +1457,7 @@ function ganttDragStart(ev, projektName) {
         var aktionen = isAnker ? '<span style="font-size:11.5px;color:#64748b;">Anker</span>' :
           '<div style="display:flex;gap:4px;">' + pdfBtn +
           '<button class="btn" onclick="pdfAusSheetNeuErstellen(' + r._row + ', \'' + reNr + '\', \'' + pNrClean + '\', \'' + pNameClean + '\')">🔄 PDF neu</button>' +
-          '<button class="btn" style="background:#1b365d;" onclick="sendeAnFastBill(\'' + pNrClean + ' ' + pNameClean + '\',\'' + reNr + '\',this)">📤 FastBill</button>' +
+          '<a class="btn btn-green" style="background:#1B4332;" href="https://script.google.com/a/macros/sk-tiefbau.de/s/AKfycbx70Z4uieS-oidrcXA_90CUkuIUdhWMBYNuupeqh2aQq-GGkst8Qux6Ff20NkFpzcbE2A/exec?projekt=' + encodeURIComponent((pNrClean + ' ' + pNameClean).trim()) + '" target="_blank">🏦 Kalle Geld</a>' +
           (st !== 'Bezahlt' && st !== 'Storno' ? '<button class="btn btn-green" onclick="rechnungBezahlt(' + r._row + ')">💶 Bezahlt</button>' : '') +
           '</div>';
         hRech += '<tr><td><b>' + reNr + '</b></td><td>' + r['Rechnungsdatum'] + '</td><td>' + r['Fällig am'] + '</td>' +
